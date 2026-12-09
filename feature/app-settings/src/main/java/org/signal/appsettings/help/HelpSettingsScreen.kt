@@ -150,6 +150,7 @@ private fun LegalNotice() {
   ) {
     TextAndLabel(
       label = listOf(
+        stringResource(R.string.vernam_help_based_on), // VERNAM: modified-by and not-affiliated notice (AGPL section 5a)
         stringResource(R.string.HelpFragment__copyright_signal_messenger),
         stringResource(R.string.HelpFragment__licenced_under_the_agplv3),
         stringResource(R.string.HelpSettingsFragment__signal_is_a_501c3)

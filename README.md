@@ -1,3 +1,27 @@
+# Vernam for Android
+
+Vernam is an open-source Signal client with a one-time-pad layer. The pads come from a camera
+true random number generator, through the Rust core in `vernam` (`crates/vernam-ffi`).
+Build notes, the push design and open items: [VERNAM.md](VERNAM.md).
+
+**Modified version.** This is a modified version of Signal for Android
+(https://github.com/signalapp/Signal-Android), forked at tag `v8.37.3`. It was changed by the
+Vernam project starting on 2026-12-09 (GNU AGPLv3, section 5a). Every change to an upstream
+file is marked `VERNAM:`; the one-time-pad code is in the `vernam/` module and
+`app/src/main/java/im/vernam/`.
+
+**Not affiliated.** Vernam is not affiliated with, endorsed by, or supported by Signal Messenger,
+LLC or the Signal Foundation. "Signal" is a trademark of Signal Messenger, LLC. Do not report
+Vernam problems to Signal.
+
+- Security issues: see [SECURITY.md](SECURITY.md) (security@usevernam.com).
+- Legal notices: [LEGAL.md](LEGAL.md).
+- Website: TODO(andrew) (https://usevernam.invalid is a placeholder).
+
+The upstream README follows, unchanged.
+
+---
+
 # Signal Android
 
 Signal is a simple, powerful, and secure messenger that uses your phone's data connection (WiFi/4G/5G) to communicate securely.
