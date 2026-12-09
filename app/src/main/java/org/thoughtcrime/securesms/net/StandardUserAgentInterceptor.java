@@ -9,7 +9,7 @@ import org.thoughtcrime.securesms.BuildConfig;
  */
 public class StandardUserAgentInterceptor extends UserAgentInterceptor {
 
-  public static final String USER_AGENT = "Signal-Android/" + BuildConfig.VERSION_NAME + " Android/" + Build.VERSION.SDK_INT;
+  public static final String USER_AGENT = im.vernam.VernamUserAgent.build(BuildConfig.VERSION_NAME, Build.VERSION.SDK_INT); // VERNAM: Signal's format plus " Vernam/<version>"
 
   public StandardUserAgentInterceptor() {
     super(USER_AGENT);
