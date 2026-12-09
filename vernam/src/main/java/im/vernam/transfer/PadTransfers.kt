@@ -22,6 +22,10 @@ import im.vernam.ffi.sendPadQr
 import im.vernam.ffi.wifiHint
 import im.vernam.pad.PadDirs
 import java.io.File
+import java.util.concurrent.Callable
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.ExecutorCompletionService
+import java.util.concurrent.Executors
 
 /**
  * The SPEC-v0 5 transfers over local TCP (QR and code; peer pad and party-internal device copy)
@@ -45,6 +49,11 @@ object PadTransfers {
     val words: List<String> get() = pending.verify().words
     val digits: String get() = pending.verify().digits
 
+    /** The local link the transfer used ([onLocalLink]); "wired" only when it is a cable link. */
+    var link: LocalNet.Link? = null
+      internal set
+    val wired: Boolean get() = link?.kind == LocalNet.Kind.WIRED
+
     /** The users said the codes match: make the pad live and bind it to the chat. */
     fun confirm(): VernamPad {
       val pad = pending.confirm()
@@ -66,6 +75,18 @@ object PadTransfers {
 
   private fun setup(context: Context, dirName: String, ids: Identities) =
     PadSetup(PadDirs.dir(context, dirName).absolutePath, ids.mine, ids.peer)
+
+  /** This phone has no Wi-Fi, hotspot or cable link with a usable address. Nothing was sent. */
+  class NoLocalLink : Exception("no local link")
+
+  /** A VPN is up. A pad never goes through one (SPEC-v0 5.11), and a VPN on a private range passes the core's address check. */
+  class VpnUp : Exception("a VPN is up")
+
+  /**
+   * The typed address is on none of this phone's local links, or the finished transfer's local
+   * address was not on one (a VPN or a mobile network carried it). A finished pad was shredded.
+   */
+  class OffLink : Exception("not on a local link")
 
   /** The receiver refused a pad because the phone lacks room for it. Nothing was stored. */
   class NotEnoughSpace(val need: Long, val free: Long) : Exception("pad of $need bytes, $free free")
@@ -118,15 +139,60 @@ object PadTransfers {
   }
 
   /**
-   * The receiver side over TCP (QR or code). Binds `0.0.0.0:0` at once, so [hints] and
-   * [qrText] are ready to show. [hotspot], when given, is put in the QR as a Wi-Fi hint.
+   * Refuses a transfer whose route is not on a local link of [links], and records the link for the
+   * "wired" label. Runs after the stream ended, so the pad is shredded here: the bytes were
+   * ciphertext, but a pad that crossed a VPN or a mobile network is not used (SPEC-v0 5.11).
    */
-  class Receiver(private val context: Context, private val ids: Identities, private val peerAci: String, hotspot: LocalNet.Hotspot?) {
-    private val listener: TransferListener = TransferListener.bind("0.0.0.0:0")
-    val port: Int = listener.port().toInt()
-    val hints: List<String> = LocalNet.hints(port)
+  private fun onLocalLink(p: Pending, links: List<LocalNet.Link>): Pending {
+    val link = p.pending.route()?.let { LocalNet.linkOf(links, it.localAddress) }
+    if (link == null) {
+      runCatching { p.discard() }
+      throw OffLink()
+    }
+    p.link = link
+    return p
+  }
+
+  private fun requireNoVpn(context: Context) {
+    if (LocalNet.vpnUp(context)) throw VpnUp()
+  }
+
+  /** Sender options: the interface indexes for an IPv6 link-local hint (a cable), cable first. */
+  private fun senderOptions(links: List<LocalNet.Link>) = TransferOptions(linkLocalScopes = LocalNet.linkLocalScopes(links))
+
+  /**
+   * The receiver side over local TCP (QR or code). Binds this phone's local addresses at once
+   * (Wi-Fi, [hotspot], cable: [LocalNet.links]), never `0.0.0.0`, so nothing listens on a mobile
+   * or VPN interface; [hints] and [qrText] are then ready to show. QR mode binds every local
+   * address (up to 6) on one port and takes the first sender; code mode binds only the first one
+   * (cable, else hotspot, else Wi-Fi), because each connection is one guess at the code.
+   * [hotspot], when given, is put in the QR as a Wi-Fi hint. Throws [NoLocalLink].
+   */
+  class Receiver(private val context: Context, private val ids: Identities, private val peerAci: String, hotspot: LocalNet.Hotspot?, code: Boolean) {
+    private val listeners: List<Pair<TransferListener, LocalNet.Endpoint>>
+    val hints: List<String>
     val wifi: Pair<String, String>? = hotspot?.let { it.ssid to it.passphrase }
-    private val pairing: ReceiverPairing = ReceiverPairing(listOfNotNull(hotspot?.let { wifiHint(it.ssid, it.passphrase) }) + hints)
+    private val pairing: ReceiverPairing
+
+    init {
+      val links = waitForLinks(context, hotspot != null)
+      val endpoints = LocalNet.endpoints(links).let { if (code) it.take(1) else it }
+      val bound = ArrayList<Pair<TransferListener, LocalNet.Endpoint>>()
+      var port = 0
+      for (e in endpoints) {
+        try {
+          val l = TransferListener.bind(e.bind(port))
+          if (port == 0) port = l.port().toInt()
+          bound += l to e
+        } catch (ex: TransferException) {
+          // The address went away, or the port is taken on it: skip that address.
+        }
+      }
+      if (bound.isEmpty()) throw NoLocalLink()
+      listeners = bound
+      hints = bound.map { it.second.hint(port) }
+      pairing = ReceiverPairing(listOfNotNull(hotspot?.let { wifiHint(it.ssid, it.passphrase) }) + hints)
+    }
 
     /** The QR text. It holds the pairing secret: show it, never log it. */
     val qrText: String get() = pairing.qrText()
@@ -134,36 +200,88 @@ object PadTransfers {
     /** The 10-digit code for code mode, shown here and typed on the sender. One attempt each. */
     val code: String = generatePairingCode()
 
-    fun receiveQr(progress: TransferProgress, options: TransferOptions = TransferOptions()): Pending {
-      val dir = PadDirs.newUnconfirmed(context)
-      val p = observed(context, dir, progress) { listener.receiveQrObserved(pairing, setup(context, dir, ids), options, VernamChats.vault(context), it) }
-      return Pending(context, p, dir, peerAci)
-    }
+    /** The links the listeners are on, cable first. */
+    val links: List<LocalNet.Link> get() = listeners.map { it.second.link }.distinct()
 
-    fun receiveCode(progress: TransferProgress, options: TransferOptions = TransferOptions()): Pending {
-      val dir = PadDirs.newUnconfirmed(context)
-      val p = observed(context, dir, progress) { listener.receiveCodeObserved(code, setup(context, dir, ids), options, VernamChats.vault(context), it) }
-      return Pending(context, p, dir, peerAci)
+    fun receiveQr(progress: TransferProgress, options: TransferOptions = TransferOptions()): Pending =
+      race(progress) { l, dir, obs -> l.receiveQrObserved(pairing, setup(context, dir, ids), options, VernamChats.vault(context), obs) }
+
+    fun receiveCode(progress: TransferProgress, options: TransferOptions = TransferOptions()): Pending =
+      race(progress) { l, dir, obs -> l.receiveCodeObserved(code, setup(context, dir, ids), options, VernamChats.vault(context), obs) }
+
+    /**
+     * Runs the receive on every listener and keeps the first one that ends (a pad or an error);
+     * the others are cancelled and their unconfirmed directories removed.
+     */
+    private fun race(progress: TransferProgress, block: (TransferListener, String, TransferObserver) -> PendingPad): Pending {
+      val one = { l: TransferListener ->
+        val dir = PadDirs.newUnconfirmed(context)
+        val p = observed(context, dir, progress) { block(l, dir, it) }
+        Pending(context, p, dir, peerAci)
+      }
+      if (listeners.size == 1) return onLocalLink(one(listeners[0].first), links)
+      val pool = Executors.newFixedThreadPool(listeners.size)
+      try {
+        val done = ExecutorCompletionService<Pending>(pool)
+        val futures = listeners.map { (l, _) -> done.submit(Callable { one(l) }) }
+        val first = done.take()
+        val winner = futures.indexOf(first)
+        listeners.forEachIndexed { i, (l, _) -> if (i != winner) l.cancel() }
+        futures.forEachIndexed { i, f ->
+          // The pairing is spent by the first pad, so a second pad cannot normally arrive; shred one if it does.
+          if (i != winner) runCatching { f.get() }.getOrNull()?.let { runCatching { it.discard() } }
+        }
+        val p = try {
+          first.get()
+        } catch (e: ExecutionException) {
+          throw (e.cause as? Exception) ?: e
+        }
+        return onLocalLink(p, links)
+      } finally {
+        pool.shutdownNow()
+      }
     }
 
     /** Stops a waiting or running receive. Final. */
-    fun cancel() = listener.cancel()
+    fun cancel() = listeners.forEach { it.first.cancel() }
   }
 
-  /** Sender, QR mode: [qrText] was scanned from the receiver's screen. */
+  /** The links, after waiting up to 3 s for a just-started hotspot to get its address. */
+  private fun waitForLinks(context: Context, hotspot: Boolean): List<LocalNet.Link> {
+    var links = LocalNet.links(context)
+    val until = System.currentTimeMillis() + 3_000
+    while ((links.isEmpty() || (hotspot && links.none { it.kind == LocalNet.Kind.HOTSPOT })) && System.currentTimeMillis() < until) {
+      Thread.sleep(250)
+      links = LocalNet.links(context)
+    }
+    return links
+  }
+
+  /**
+   * Sender, QR mode: [qrText] was scanned from the receiver's screen. Refuses with [VpnUp] while a
+   * VPN is up; the core refuses a QR whose hints are not local (`TransferException.NotLocal`).
+   */
   @JvmStatic
   fun sendQr(context: Context, qrText: String, source: PadSource, ids: Identities, peerAci: String, progress: TransferProgress): Pending {
+    requireNoVpn(context)
+    val links = LocalNet.links(context)
+    if (links.isEmpty()) throw NoLocalLink()
     val dir = PadDirs.newUnconfirmed(context)
-    val p = guarded(context, dir) { sendPadQr(qrText, source, setup(context, dir, ids), TransferOptions(), VernamChats.vault(context), progress) }
-    return Pending(context, p, dir, peerAci)
+    val p = guarded(context, dir) { sendPadQr(qrText, source, setup(context, dir, ids), senderOptions(links), VernamChats.vault(context), progress) }
+    return onLocalLink(Pending(context, p, dir, peerAci), links)
   }
 
-  /** Sender, code mode: the code and the receiver's `ip:port` were typed. */
+  /** Sender, code mode: the code and the receiver's `ip:port` were typed. Only addresses on a local link of this phone are tried ([OffLink]). */
   @JvmStatic
   fun sendCode(context: Context, code: String, hints: List<String>, source: PadSource, ids: Identities, peerAci: String, progress: TransferProgress): Pending {
+    requireNoVpn(context)
+    val links = LocalNet.links(context)
+    if (links.isEmpty()) throw NoLocalLink()
+    val local = hints.filter { LocalNet.onLink(links, it) }
+    if (local.isEmpty()) throw OffLink()
     val dir = PadDirs.newUnconfirmed(context)
-    val p = guarded(context, dir) { sendPadCode(code, hints, source, setup(context, dir, ids), TransferOptions(), VernamChats.vault(context), progress) }
-    return Pending(context, p, dir, peerAci)
+    val p = guarded(context, dir) { sendPadCode(code, local, source, setup(context, dir, ids), senderOptions(links), VernamChats.vault(context), progress) }
+    return onLocalLink(Pending(context, p, dir, peerAci), links)
   }
 
   // ---- party-internal copy (SPEC-v0 2.10) ---------------------------------------------------
@@ -173,17 +291,28 @@ object PadTransfers {
    * user's own computer, which shows the QR code or the 10-digit code (Desktop pad panel). The
    * export is marked durably once per device number: after any failure, revoke the number and
    * assign a new one. The result is the verify code; both screens show it, and the computer
-   * confirms. Nothing on this phone waits for the compare. The computer listens on the LAN, so no
-   * hotspot is involved.
+   * confirms. Nothing on this phone waits for the compare. The computer listens on the LAN or a
+   * cable, so no hotspot is involved. The same local-only rules apply: no VPN, local hints only.
+   * The core returns no route for a device copy, so there is no "wired" label or route check here.
    */
 
   /** Device copy, QR mode: [qrText] was scanned from the computer's screen. */
   @JvmStatic
-  fun sendDeviceByQr(qrText: String, pad: VernamPad, device: UInt, ids: Identities, progress: TransferProgress): VerifyCode =
-    sendDeviceQr(qrText, pad, device, ids.mine, ids.peer, TransferOptions(), progress)
+  fun sendDeviceByQr(context: Context, qrText: String, pad: VernamPad, device: UInt, ids: Identities, progress: TransferProgress): VerifyCode {
+    requireNoVpn(context)
+    val links = LocalNet.links(context)
+    if (links.isEmpty()) throw NoLocalLink()
+    return sendDeviceQr(qrText, pad, device, ids.mine, ids.peer, senderOptions(links), progress)
+  }
 
   /** Device copy, code mode: the computer's code and one of its `ip:port` addresses were typed. */
   @JvmStatic
-  fun sendDeviceByCode(code: String, hints: List<String>, pad: VernamPad, device: UInt, ids: Identities, progress: TransferProgress): VerifyCode =
-    sendDeviceCode(code, hints, pad, device, ids.mine, ids.peer, TransferOptions(), progress)
+  fun sendDeviceByCode(context: Context, code: String, hints: List<String>, pad: VernamPad, device: UInt, ids: Identities, progress: TransferProgress): VerifyCode {
+    requireNoVpn(context)
+    val links = LocalNet.links(context)
+    if (links.isEmpty()) throw NoLocalLink()
+    val local = hints.filter { LocalNet.onLink(links, it) }
+    if (local.isEmpty()) throw OffLink()
+    return sendDeviceCode(code, local, pad, device, ids.mine, ids.peer, senderOptions(links), progress)
+  }
 }

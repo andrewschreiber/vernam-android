@@ -84,7 +84,7 @@
     <!-- Pad transfer: send -->
     <string name="vernam_xfer_send_heading">Send the pad</string>
     <string name="vernam_xfer_send_first">Start \"Receive a pad\" on the other phone first.</string>
-    <string name="vernam_xfer_send_scan">Scan its QR code (Wi-Fi or its hotspot)</string>
+    <string name="vernam_xfer_send_scan">Scan its QR code (Wi-Fi, its hotspot, or a cable)</string>
     <string name="vernam_xfer_send_code">Type its code and address (no camera)</string>
     <string name="vernam_xfer_code_heading">Code and address from the receiving phone</string>
     <string name="vernam_xfer_code_label">Code (10 digits)</string>
@@ -94,16 +94,14 @@
 
     <!-- Pad transfer: receive -->
     <string name="vernam_xfer_receive_heading">Receive a pad</string>
-    <string name="vernam_xfer_receive_qr">Show a QR code (same Wi-Fi)</string>
+    <string name="vernam_xfer_receive_qr">Show a QR code (same Wi-Fi, or a cable)</string>
     <string name="vernam_xfer_receive_qr_hotspot">Show a QR code with a hotspot (no shared Wi-Fi)</string>
     <string name="vernam_xfer_receive_code">Show a code (other phone has no camera)</string>
     <string name="vernam_xfer_scan_this">Scan this with the sending phone</string>
     <string name="vernam_xfer_qr_secret">The QR code is a secret: show it only to the other phone.</string>
     <string name="vernam_xfer_type_this">Type this on the sending phone</string>
     <string name="vernam_xfer_address">Address: %1$s</string>
-    <string name="vernam_xfer_address_none">none found. Connect to Wi-Fi or use a hotspot.</string>
     <string name="vernam_xfer_hotspot_on">Hotspot \"%1$s\" is on. The sending phone joins it from the QR code. Password: %2$s</string>
-    <string name="vernam_xfer_no_address">This phone has no network address. Connect to Wi-Fi, or go back and use a hotspot.</string>
     <string name="vernam_xfer_waiting">Waiting for the other phone…</string>
 
     <!-- Pad transfer: progress -->
@@ -128,6 +126,17 @@
     <string name="vernam_xfer_err_too_large">The pad is larger than this phone accepts.</string>
     <string name="vernam_xfer_err_spent">This pairing was already used. Make a new one.</string>
     <string name="vernam_xfer_err_failed">The transfer failed (%1$s).</string>
+    <string name="vernam_xfer_err_not_local">That address is not on a local network. A pad moves only over Wi-Fi, a hotspot or a cable, never over the internet.</string>
+    <string name="vernam_xfer_err_no_local_link">This phone has no Wi-Fi, hotspot or cable connection. Connect one, or use a hotspot.</string>
+    <string name="vernam_xfer_err_vpn">Turn off the VPN first. A pad never goes through a VPN.</string>
+    <string name="vernam_xfer_err_off_link">The transfer did not stay on Wi-Fi, a hotspot or a cable, so the pad was shredded. Check that both phones are on the same Wi-Fi, hotspot or cable, then try again.</string>
+
+    <!-- Local links only (SPEC-v0 5.11) and the cable (5.12) -->
+    <string name="vernam_xfer_local_only">A pad moves only between two phones that are together: on the same Wi-Fi, on a hotspot, or on a cable. It never goes over the internet.</string>
+    <string name="vernam_xfer_cable_how">To use a cable, connect the phones with a USB-C Ethernet adapter on each side and a network cable, or turn on USB tethering on one phone. Then come back to this screen.</string>
+    <string name="vernam_xfer_wired">Wired: a cable is connected</string>
+    <string name="vernam_xfer_airplane_hint">For a cable-only transfer, turn on airplane mode and keep Wi-Fi off. A USB-C Ethernet adapter keeps working in airplane mode.</string>
+    <string name="vernam_xfer_went_wired">Wired: this pad went over the cable.</string>
 
     <!-- Pad transfer: the verify-code compare (SPEC-v0 5.8) -->
     <string name="vernam_verify_compare">Compare these words with %1$s</string>

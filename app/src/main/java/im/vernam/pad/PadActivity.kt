@@ -131,10 +131,12 @@ class PadActivity : AppCompatActivity() {
                 onRevokeShare = { vm.revokeShare(it) },
               )
               Stage.ChooseSend -> ChooseSend(
+                state = state,
                 onScan = { scanFor = ScanFor.NETWORK; scan.launch(Unit) },
                 onCode = { vm.enterCode() },
               )
               Stage.ChooseReceive -> ChooseReceive(
+                state = state,
                 onQr = { vm.startReceive(code = false, withHotspot = false) },
                 onQrHotspot = { vm.startReceive(code = false, withHotspot = true) },
                 onCode = { vm.startReceive(code = true, withHotspot = false) },
@@ -321,20 +323,38 @@ private fun BudgetCard(title: String, d: PadBudgets.Direction) {
 }
 
 @Composable
-private fun ChooseSend(onScan: () -> Unit, onCode: () -> Unit) {
+private fun ChooseSend(state: PadViewModel.UiState, onScan: () -> Unit, onCode: () -> Unit) {
   Heading(stringResource(VernamR.string.vernam_xfer_send_heading))
+  Body(stringResource(VernamR.string.vernam_xfer_local_only))
+  WiredNote(state)
   Body(stringResource(VernamR.string.vernam_xfer_send_first))
   Button(onClick = onScan, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_scan)) }
   OutlinedButton(onClick = onCode, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_code)) }
 }
 
 @Composable
-private fun ChooseReceive(onQr: () -> Unit, onQrHotspot: () -> Unit, onCode: () -> Unit) {
+private fun ChooseReceive(state: PadViewModel.UiState, onQr: () -> Unit, onQrHotspot: () -> Unit, onCode: () -> Unit) {
   Heading(stringResource(VernamR.string.vernam_xfer_receive_heading))
+  Body(stringResource(VernamR.string.vernam_xfer_local_only))
+  WiredNote(state)
   Button(onClick = onQr, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_qr)) }
   OutlinedButton(onClick = onQrHotspot, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_qr_hotspot)) }
   OutlinedButton(onClick = onCode, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_code)) }
 }
+
+/** "Wired" when a cable link is up, and the airplane-mode hint while airplane mode is off (SPEC-v0 5.12). */
+@Composable
+private fun WiredNote(state: PadViewModel.UiState) {
+  if (!state.wired) {
+    Body(stringResource(VernamR.string.vernam_xfer_cable_how))
+    return
+  }
+  WiredLabel()
+  if (!state.airplaneMode) Body(stringResource(VernamR.string.vernam_xfer_airplane_hint))
+}
+
+@Composable
+private fun WiredLabel() = Text(stringResource(VernamR.string.vernam_xfer_wired), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
 
 @Composable
 private fun QrBox(text: String) {
@@ -352,6 +372,7 @@ private fun QrBox(text: String) {
 
 @Composable
 private fun Receiving(stage: Stage.Receiving) {
+  if (stage.wired) WiredLabel()
   if (stage.qrText != null) {
     Heading(stringResource(VernamR.string.vernam_xfer_scan_this))
     QrBox(stage.qrText)
@@ -360,13 +381,10 @@ private fun Receiving(stage: Stage.Receiving) {
   if (stage.code != null) {
     Heading(stringResource(VernamR.string.vernam_xfer_type_this))
     Text(stage.code, fontFamily = FontFamily.Monospace, fontSize = 32.sp, fontWeight = FontWeight.Bold)
-    Body(stringResource(VernamR.string.vernam_xfer_address, stage.hints.joinToString(", ").ifEmpty { stringResource(VernamR.string.vernam_xfer_address_none) }))
+    Body(stringResource(VernamR.string.vernam_xfer_address, stage.hints.joinToString(", ")))
   }
   stage.wifi?.let { (ssid, pass) ->
     Body(stringResource(VernamR.string.vernam_xfer_hotspot_on, ssid, pass))
-  }
-  if (stage.qrText != null && stage.hints.isEmpty() && stage.wifi == null) {
-    Body(stringResource(VernamR.string.vernam_xfer_no_address))
   }
   Body(stringResource(VernamR.string.vernam_xfer_waiting))
 }
@@ -397,6 +415,7 @@ private fun ProgressStage(stage: Stage.Progress, onCancel: () -> Unit) {
 
 @Composable
 private fun VerifyStage(stage: Stage.Verify, peer: String, onMatch: () -> Unit, onNoMatch: () -> Unit) {
+  if (stage.wired) Body(stringResource(VernamR.string.vernam_xfer_went_wired))
   Heading(stringResource(VernamR.string.vernam_verify_compare, peer))
   Body(stringResource(VernamR.string.vernam_verify_how))
   Card(modifier = Modifier.fillMaxWidth()) {

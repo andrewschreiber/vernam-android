@@ -79,13 +79,13 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     data object ChooseReceive : Stage
     data object EnterCode : Stage
 
-    /** Receiver over TCP: a QR, or a code with the addresses to type. */
-    data class Receiving(val qrText: String?, val code: String?, val hints: List<String>, val wifi: Pair<String, String>?) : Stage
+    /** Receiver over local TCP: a QR, or a code with the addresses to type. [wired]: a cable link is one of them. */
+    data class Receiving(val qrText: String?, val code: String?, val hints: List<String>, val wifi: Pair<String, String>?, val wired: Boolean) : Stage
 
     data class Progress(val label: String, val done: ULong = 0uL, val total: ULong = 0uL) : Stage
 
-    /** The verify-code compare (SPEC-v0 5.8). */
-    data class Verify(val words: List<String>, val digits: String) : Stage
+    /** The verify-code compare (SPEC-v0 5.8). [wired]: the transfer went over a cable link. */
+    data class Verify(val words: List<String>, val digits: String, val wired: Boolean) : Stage
 
     /** Primary: choose the share and the method for Signal linked device [signalDevice] (SPEC-v0 2.10). */
     data class DeviceCopy(val signalDevice: VernamLinkedShares.SignalDevice, val name: String, val percent: Int) : Stage
@@ -108,6 +108,9 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     val signalDevices: List<SignalDeviceView>? = null,
     val stage: Stage = Stage.Main,
     val message: String? = null,
+    /** A cable link (Ethernet adapter, USB tethering, USB network) is up with an address. */
+    val wired: Boolean = false,
+    val airplaneMode: Boolean = false,
   )
 
   private val _state = mutableStateOf(UiState())
@@ -140,6 +143,7 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     viewModelScope.launch {
       val s = withContext(Dispatchers.IO) { load() }
       _state.value = s.copy(stage = _state.value.stage, message = _state.value.message ?: s.message, signalDevices = _state.value.signalDevices)
+      refreshLinks()
       if (s.pad.status == PadView.Status.ACTIVE && s.pad.device == 0u) loadSignalDevices()
     }
   }
@@ -238,8 +242,23 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
 
   // ---- navigation ----------------------------------------------------------------------
 
-  fun chooseSend() = update { it.copy(stage = Stage.ChooseSend) }
-  fun chooseReceive() = update { it.copy(stage = Stage.ChooseReceive) }
+  fun chooseSend() {
+    update { it.copy(stage = Stage.ChooseSend) }
+    refreshLinks()
+  }
+
+  fun chooseReceive() {
+    update { it.copy(stage = Stage.ChooseReceive) }
+    refreshLinks()
+  }
+
+  /** The "Wired" label and the airplane-mode hint (SPEC-v0 5.12). */
+  fun refreshLinks() {
+    viewModelScope.launch {
+      val (wired, airplane) = withContext(Dispatchers.IO) { LocalNet.wiredUp(app) to LocalNet.airplaneModeOn(app) }
+      update { it.copy(wired = wired, airplaneMode = airplane) }
+    }
+  }
   fun enterCode() = update { it.copy(stage = Stage.EnterCode) }
 
   /** Back from any stage: cancels a running transfer and discards an unconfirmed pad. */
@@ -275,7 +294,7 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
 
   private fun toVerify(p: PadTransfers.Pending) {
     pending = p
-    update { it.copy(stage = Stage.Verify(p.words, p.digits)) }
+    update { it.copy(stage = Stage.Verify(p.words, p.digits, p.wired)) }
   }
 
   private fun describe(e: Exception): String = when (e) {
@@ -290,6 +309,10 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     is TransferException.IdentityMismatch -> app.getString(VernamR.string.vernam_xfer_err_identity)
     is TransferException.PadTooLarge -> app.getString(VernamR.string.vernam_xfer_err_too_large)
     is TransferException.Spent -> app.getString(VernamR.string.vernam_xfer_err_spent)
+    is TransferException.NotLocal -> app.getString(VernamR.string.vernam_xfer_err_not_local)
+    is PadTransfers.NoLocalLink -> app.getString(VernamR.string.vernam_xfer_err_no_local_link)
+    is PadTransfers.VpnUp -> app.getString(VernamR.string.vernam_xfer_err_vpn)
+    is PadTransfers.OffLink -> app.getString(VernamR.string.vernam_xfer_err_off_link)
     else -> app.getString(VernamR.string.vernam_xfer_err_failed, e.javaClass.simpleName)
   }
 
@@ -316,9 +339,10 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
   private fun listen(ids: PadTransfers.Identities, peerAci: String, code: Boolean, h: LocalNet.Hotspot?) {
     viewModelScope.launch {
       try {
-        val r = withContext(Dispatchers.IO) { PadTransfers.Receiver(app, ids, peerAci, h) }
+        val r = withContext(Dispatchers.IO) { PadTransfers.Receiver(app, ids, peerAci, h, code) }
         receiver = r
-        update { it.copy(stage = Stage.Receiving(if (code) null else r.qrText, if (code) r.code else null, r.hints, r.wifi)) }
+        val wired = r.links.any { it.kind == LocalNet.Kind.WIRED }
+        update { it.copy(stage = Stage.Receiving(if (code) null else r.qrText, if (code) r.code else null, r.hints, r.wifi, wired)) }
         val p = withContext(Dispatchers.IO) {
           if (code) r.receiveCode(progress(app.getString(VernamR.string.vernam_xfer_receiving))) else r.receiveQr(progress(app.getString(VernamR.string.vernam_xfer_receiving)))
         }
@@ -421,7 +445,7 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
   /** Device copy after scanning the computer's QR, over local TCP. */
   fun sendDeviceScanned(qrText: String) {
     val copy = _state.value.stage as? Stage.DeviceCopy ?: return
-    sendDeviceCopy(copy) { pad, device, ids, progress -> PadTransfers.sendDeviceByQr(qrText, pad, device, ids, progress) }
+    sendDeviceCopy(copy) { pad, device, ids, progress -> PadTransfers.sendDeviceByQr(app, qrText, pad, device, ids, progress) }
   }
 
   /** Device copy, code mode: the code and an address as the computer shows them. */
@@ -429,7 +453,7 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     val copy = (_state.value.stage as? Stage.EnterDeviceCode)?.copy ?: return
     val hints = address.split(',', ' ', '\n').map { it.trim() }.filter { it.isNotEmpty() }
     if (hints.isEmpty()) return update { it.copy(message = app.getString(VernamR.string.vernam_xfer_type_address)) }
-    sendDeviceCopy(copy) { pad, device, ids, progress -> PadTransfers.sendDeviceByCode(code, hints, pad, device, ids, progress) }
+    sendDeviceCopy(copy) { pad, device, ids, progress -> PadTransfers.sendDeviceByCode(app, code, hints, pad, device, ids, progress) }
   }
 
   /**
