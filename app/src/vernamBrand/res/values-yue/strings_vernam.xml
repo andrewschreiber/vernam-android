@@ -83,6 +83,7 @@
     <string name="KeyCachingService_lock">鎖定 Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">驗證完先再繼續喺 Vernam 發訊息。</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">係咪要閂咗聯絡人加入 Vernam 嘅通知？您可以喺 Vernam &gt; 設定 &gt; 通知 度再啟用返。</string>
+    <string name="NotificationChannel_contact_joined_signal">聯絡人開咗 Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam 要攞「儲存裝置」權限先可以儲存到外置儲存裝置，但權限已被永久拒絕。請到呢個 app 嘅設定版面，揀選「權限」，然後啟用「儲存裝置」。</string>
     <string name="AttachmentSaver__media_offloaded_message">因為部機開咗「優化 Vernam 儲存空間」功能，呢個媒體已經由你部機度卸載咗。你可以逐個逐個咁去下載，或者閂咗「優化 Vernam 儲存空間」功能，將全部媒體下載去你部機。</string>
     <string name="AttachmentSaver__some_media_offloaded_message">因為部機開咗「優化 Vernam 儲存空間」功能，你揀咗嘅媒體已經由你部機度卸載咗。你可以逐個逐個咁去儲存，或者閂咗「優化 Vernam 儲存空間」功能，將全部媒體下載去你部機度。</string>
@@ -103,6 +104,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">對於用電話冧把聯絡嘅聯絡人，Vernam 會進行一個叫「金鑰透明度」嘅程序，自動確認聯絡對象係咪安全。如果想更加保險，你可以繼續用返二維碼或者安全碼人手驗證聯絡人。</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android 支援請求</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">提交 Vernam Android 除錯紀錄</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Gemini 之類嘅 AI 助理 APP 可以掃描你個 Vernam 入面嘅內容。為咗防止呢個情況發生，我哋已經啟用咗遮掩畫面功能。咁仲會停用埋畫面截圖。</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">如果閂咗呢個功能， Vernam 入面嘅內容可能會俾 Google Gemini 等 AI 助理掃描，然後用咗去啲冇保護私隱嘅功能度。</string>
     <string name="preferences__donate_to_signal">課金 Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">用 Vernam 去傳送同接收 MobileCoin：佢係一種新嘅兼著重私隱嘅電子貨幣。啟用開始使用。</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">停用付款嘅話，您將唔能夠喺 Vernam 度收發 MobileCoin 㗎喇。</string>

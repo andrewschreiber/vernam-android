@@ -88,6 +88,7 @@
     <string name="KeyCachingService_lock">Lock Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Verify to continue messaging on Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Turn off contact joined Vernam notifications? You can enable them again in Vernam > Settings > Notifications.</string>
+    <string name="NotificationChannel_contact_joined_signal">Contact joined Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam needs the Storage permission in order to save to external storage, but it has been permanently denied. Please continue to app settings, select \"Permissions\", and enable \"Storage\".</string>
     <string name="AttachmentSaver__media_offloaded_message">This media has been offloaded from your device because \"Optimize Vernam storage\" is turned on. You can download items one-by-one, or turn off \"Optimize Vernam storage\" to download all media to your device.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Some media you\'ve selected has been offloaded from your device because \"Optimize Vernam storage\" is turned on. You can save items one-by-one, or turn off \"Optimize Vernam storage\" to download all media to your device.</string>
@@ -108,6 +109,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">For contacts you’re connected to by phone number, Vernam can automatically confirm whether the connection is secure using a process called key transparency. For added security, you can still verify connections manually using a QR code or safety number.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android Support Request</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android Debug Log Submission</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">AI assistant apps like Gemini can scan your Vernam content. To prevent this, screen security has been enabled. This will also disable screenshots.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">If turned off, this may allow AI assistants such as Google Gemini to scan Vernam content and use it for features that may not be private.</string>
     <string name="preferences__donate_to_signal">Donate to Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Use Vernam to send and receive MobileCoin, a new privacy focused digital currency. Activate to get started.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">You will not be able to send or receive MobileCoin in Vernam if you deactivate payments.</string>
@@ -185,6 +188,7 @@
     <string name="preferences_account_update_signal">Update Vernam</string>
     <string name="ExportAccountDataFragment__report_not_stored_disclaimer">Your report is generated only at the time of export and is not stored by Vernam on your device.</string>
     <string name="preferences_language_change_download_confirmation_message">Vernam will download the language pack and then restart the app to apply the new language setting.</string>
+    <string name="preferences_language_change_download_failed_play_unavailable_message">Google Play can\'t download language packs for this copy of Vernam.</string>
     <string name="ScreenLockSettingsFragment__your_android_device">Your Android device lock settings will be required to unlock Vernam when you leave or switch apps. When locked, notification previews will not show message content.</string>
     <string name="ScreenLockSettingsFragment__use_signal_screen_lock">Use Vernam screen lock</string>
     <string name="ScreenLockSettingsFragment__turn_off_signal_lock">Turn off Vernam screen lock</string>
@@ -223,6 +227,7 @@
     <string name="MediaSendViewModel__signal_needs_the_storage_permission">Vernam needs the Storage permission in order to save to external storage, but it has been permanently denied. Please continue to app settings, select \"Permissions\", and enable \"Storage\".</string>
     <string name="ReRegistrationScannedDialog__the_device_you_are_transferring_to_is_out_of_date">The device you\'re transferring to is out of date. Update Vernam on that device and try again.</string>
     <string name="GrantPermissionsFragment__to_help_you_message_people_you_know">To help you message people you know, Vernam will request these permissions. </string>
+    <string name="PhoneNumberEntryScreen__contact_support_email_subject">Vernam Registration - Captcha Not Accepted for Android</string>
     <string name="VerificationCodeScreen__contact_support_email_subject">Vernam Registration - Verification Code for Android</string>
     <string name="VerificationCodeScreen__contact_support_email_filter" translatable="false">Vernam Registration - Verification Code for Android</string>
     <string name="WelcomeFragment_restore_action_reinstalling">Or you\'re reinstalling Vernam on the same device</string>
@@ -237,6 +242,7 @@
     <string name="LinkAccountScreen__open_signal_on_your_phone">Open Vernam on your phone</string>
     <string name="LinkAccountScreen__tap_your_profile_picture_to_open_signal_settings">Tap your profile picture to open Vernam Settings</string>
     <string name="LinkAccountScreen__dont_have_signal_on_another_device">Don\'t have Vernam on another device?</string>
+    <string name="LinkAccountScreen__you_are_attempting_to_link_a_different_account">You\'re attempting to link a different Signal account. If you continue, all Vernam data currently on this device will be deleted.</string>
     <string name="DeviceTransferInstructions__to_transfer_open_signal_on_your_old_android_device">To transfer your account, open Vernam on your old Android device and select Transfer Account.</string>
     <string name="DeviceTransferSetup__location_permission_required">Vernam needs the location permission to discover and connect with your old device.</string>
     <string name="DeviceTransferSetup__location_services_required">Vernam needs location services enabled to discover and connect with your old device.</string>

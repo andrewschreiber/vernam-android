@@ -160,10 +160,10 @@ object SaveAttachmentUtil {
 
     if (Build.VERSION.SDK_INT > 28) {
       val relativePath = when {
-        contentType.startsWith("image/") -> Environment.DIRECTORY_PICTURES + "/Signal"
-        contentType.startsWith("video/") -> Environment.DIRECTORY_MOVIES + "/Signal"
-        contentType.startsWith("audio/") -> Environment.DIRECTORY_MUSIC + "/Signal"
-        else -> Environment.DIRECTORY_DOWNLOADS + "/Signal"
+        contentType.startsWith("image/") -> Environment.DIRECTORY_PICTURES + "/" + VERNAM_FOLDER
+        contentType.startsWith("video/") -> Environment.DIRECTORY_MOVIES + "/" + VERNAM_FOLDER
+        contentType.startsWith("audio/") -> Environment.DIRECTORY_MUSIC + "/" + VERNAM_FOLDER
+        else -> Environment.DIRECTORY_DOWNLOADS + "/" + VERNAM_FOLDER
       }
       contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath)
     }
@@ -217,7 +217,7 @@ object SaveAttachmentUtil {
       if (e is IllegalArgumentException || e.cause is IllegalArgumentException) {
         Log.w(TAG, "Unable to create uri in $outputUri with mimeType [$mimeType]")
         if (Build.VERSION.SDK_INT > 28) {
-          contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Signal")
+          contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/" + VERNAM_FOLDER)
         }
         CreateMediaUriResult(StorageUtil.getDownloadUri(), AppDependencies.application.contentResolver.insert(StorageUtil.getDownloadUri(), contentValues))
       } else {
@@ -226,12 +226,15 @@ object SaveAttachmentUtil {
     }
   }
 
+  // VERNAM: saved media goes in a folder named Vernam (upstream: Signal).
+  private const val VERNAM_FOLDER = "Vernam"
+
   private fun getExternalPathForType(contentType: String): String? {
     val storage: File? = when {
-      contentType.startsWith("video/") -> File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Signal")
-      contentType.startsWith("audio/") -> File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), "Signal")
-      contentType.startsWith("image/") -> File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Signal")
-      else -> File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "Signal")
+      contentType.startsWith("video/") -> File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), VERNAM_FOLDER)
+      contentType.startsWith("audio/") -> File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), VERNAM_FOLDER)
+      contentType.startsWith("image/") -> File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), VERNAM_FOLDER)
+      else -> File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), VERNAM_FOLDER)
     }
 
     return storage?.let { ensureExternalPath(storage) }?.absolutePath

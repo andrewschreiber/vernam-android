@@ -83,6 +83,7 @@
     <string name="KeyCachingService_lock">Lukusta Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Sõnumite saatmise jätkamiseks Vernamis kinnita</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Kas lülitada Vernamiga liitumise teavitused välja? Neid saab uuesti lubada, valides Vernam &gt; Seaded &gt; Teavitused.</string>
+    <string name="NotificationChannel_contact_joined_signal">Kontakt liitus Vernamiga</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam vajab mäluruumi luba, et salvestada välismällu, ent see on püsivalt keelatud. Palun jätka rakenduse seadetes, vali \"Load\" ja luba \"Mäluruum\".</string>
     <string name="AttachmentSaver__media_offloaded_message">See meedia on su seadmest seadmevälisesse varukoopiasse teisaldatud, sest „Optimeeri Vernami salvestusruumi“ on sisse lülitatud. Saad üksusi ühekaupa alla laadida või lülitada „Optimeeri Vernami salvestusruumi“ välja, et kogu meedia oma seadmesse laadida.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Osa su valitud meediast on su seadmest seadmevälisesse varukoopiasse teisaldatud, sest „Optimeeri Vernami salvestusruumi“ on sisse lülitatud. Saad üksusi ühekaupa salvestada või lülitada „Optimeeri Vernami salvestusruumi“ välja, et kogu meedia oma seadmesse laadida.</string>
@@ -103,6 +104,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Kontaktide puhul, kellega lõid ühenduse telefoninumbri kaudu, kinnitab Vernam automaatselt, kas ühendus on turvaline, kasutades protsessi nimega võtme läbipaistvus. Täiendava turvalisuse eesmärgil saab ühendusi endiselt kinnitada ka käsitsi QR-koodi või turvanumbri abil.</string>
     <string name="HelpFragment__signal_android_support_request">Vernami Androidi kasutajatoetaotlus</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android silumislogi esitamine</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">AI-assistendi äpid nagu Gemini võivad su Vernami sisu skannida. Selle vältimiseks on sisse lülitatud ekraaniturvalisus. See keelab ka kuvatõmmised.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Kui see on välja lülitatud, võivad AI-assistendid nagu Google Gemini Vernami sisu skannida ja kasutada seda funktsioonide tarbeks, mis ei pruugi olla privaatsed.</string>
     <string name="preferences__donate_to_signal">Anneta Vernamile</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Kasuta Vernamit uue privaatsusele keskendunud digitaalse valuuta MobileCoin saatmiseks ja vastuvõtmiseks. Aktiveeri, et proovida.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Kui deaktiveerid maksed, siis pole sul enam võimalik MobileCoine Vernami kaudu saata ega saada.</string>

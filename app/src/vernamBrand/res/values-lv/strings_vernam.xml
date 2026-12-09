@@ -85,6 +85,7 @@
     <string name="KeyCachingService_lock">Noslēgt Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Pārbaudiet, lai turpinātu ziņapmaiņu lietotnē Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Vai izslēgt paziņojumus par kontaktpersonām, kas sākušās lietot Vernam? Paziņojumus var atkal iespējot sadaļā Vernam &gt; Iestatījumi &gt; Paziņojumi.</string>
+    <string name="NotificationChannel_contact_joined_signal">Kontakts pievienojās Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam ir nepieciešama pieejas atļauja krātuvei, lai varētu saglabāt datus ārējā krātuvē, bet tā tiek pastāvīgi liegta. Dodieties uz lietotnes iestatījumiem, izvēlieties \"Atļaujas\" un iespējojiet \"Krātuve\".</string>
     <string name="AttachmentSaver__media_offloaded_message">Šī multivide tika pārlikta no jūsu ierīces, jo ir ieslēgta funkcija “Optimizēt Vernam krātuvi”. Varat lejupielādēt failus pa vienam vai izslēgt funkciju “Optimizēt Vernam krātuvi”, lai lejupielādētu visu multividi savā ierīcē.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Daļa jūsu atlasītā multivides satura tika pārlikta no jūsu ierīces, jo ir ieslēgta funkcija “Optimizēt Vernam krātuvi”. Varat saglabāt vienumus pa vienam vai izslēgt funkciju “Optimizēt Vernam krātuvi”, lai lejupielādētu visu multividi savā ierīcē.</string>
@@ -105,6 +106,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Vernam automātiski pārbaudīs savienojuma drošību kontaktpersonām, kas pievienotas ar tālruņa numuru, izmantojot procesu, ko sauc par atslēgu caurskatāmību. Papildu drošībai savienojumus joprojām varat verificēt manuāli, izmantojot QR kodu vai drošības numuru.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android atbalsta pieprasījums</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android atkļūdošanas žurnāla nosūtīšana</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">MI asistentu lietotnes, kā Gemini, var analizēt jūsu Vernam saturu. Lai to novērstu, ir ieslēgta ekrāna aizsardzība. Šī funkcija vienlaikus atspējo arī ekrānuzņemšanu.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Ja šī opcija ir izslēgta, MI asistenti, kā Google Gemini, var piekļūt Vernam saturam un izmantot to funkcijām, kas, iespējams, nenodrošina privātumu.</string>
     <string name="preferences__donate_to_signal">Ziedot Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Izmantojiet lietotni Vernam, lai nosūtītu un saņemtu MobileCoin — jaunu, uz privātumu vērstu digitālo valūtu. Aktivizējiet, lai sāktu.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Deaktivizējot maksājumus, jūs nevarēsiet nosūtīt vai saņemt MobileCoin lietotnē Vernam.</string>

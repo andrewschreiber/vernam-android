@@ -76,6 +76,7 @@
     <string name="KeyCachingService_lock">Vernam نى قۇلۇپلاش</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Vernam دا ئۇچۇر يوللاشنى داۋاملاشتۇرۇش ئۈچۈن دەلىللەش زۆرۈر.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">ئالاقەداشلار Vernam غا قوشۇلغانلىق ئۇقتۇرۇشىنى تاقامسىز؟ سىز Vernam &gt; تەڭشەكلەر&gt;ئۇقتۇرۇشتىن قايتا قوزغىتالايسىز.</string>
+    <string name="NotificationChannel_contact_joined_signal">ئالاقاداش Vernam غا قېتىلدى</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">ھۆججەتنى سىرتقا ساقلىغۇچقا ساقلاش ئۈچۈن Vernam ساقلاش ھوقۇقىغا ئېھتىياجلىق، ئەمما ئۇ مەڭگۈلۈك چەكلەنگەن، ئەپ تەڭشىكىدىن، «ھوقۇقلار» نى تاللاپ، «ساقلاش» نى قوزغىتىڭ.</string>
     <string name="AttachmentSaver__media_offloaded_message">بۇ مېدىيا «Vernam ساقلاش بوشلۇقىنى ئەلالاشتۇرۇش» ئىقتىدارى قوزغىتىلغانلىقى سەۋەپلىك، ئۈسكىنىڭىزدىن چۈشۈرۈۋېتىلگەن. مەزمۇنلارنى بىرمۇ-بىر چۈشۈرەلەيسىز، ۋەياكى ھەممە مېدىيانى ئۈسكۈنىڭىزگە چۈشۈرۈش ئۈچۈن «Vernam ساقلاش بوشلۇقىنى ئەلالاشتۇرۇش» ئىقتىدارىنى تاقىۋېتىڭ.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">سىز تللىغان بەزى مېدىيالار «Vernam ساقلاش بوشلۇقىنى ئەلالاشتۇرۇش» ئىقتىدارى قوزغىتىلغانلىقى سەۋەپلىك، ئۈسكىنىڭىزدىن چۈشۈرۈۋېتىلگەن. مەزمۇنلارنى بىرمۇ-بىر ساقلىيالايسىز، ۋەياكى ھەممە مېدىيانى ئۈسكۈنىڭىزگە چۈشۈرۈش ئۈچۈن «Vernam ساقلاش بوشلۇقىنى ئەلالاشتۇرۇش» ئىقتىدارىنى تاقىۋېتىڭ.</string>
@@ -95,6 +96,8 @@
     <string name="VerifyAutomaticallyEducationSheet__title">Vernam ھازىر شىفىرلاشتۇرۇشنى ئاپتوماتىك دەلىللىيەلەيدۇ</string>
     <string name="VerifyAutomaticallyEducationSheet__body">تېلېفون نومۇرى ئارقىلىق باغلانغان ئالاقىلاشقۇچىلىرىڭىز ئۈچۈن، Vernam، ئاچقۇچ ئاشكارىلىقى دەپ ئاتىلىدىغان جەريان ئارقىلىق ئۇلىنىشنىڭ بىخەتەر ياكى ئەمەسلىكىنى ئاپتوماتىك جەزملەشتۈرەلەيدۇ. بىخەتەرلىكنى ئاشۇرۇش ئۈچۈن، سىز يەنىلا QR كودى ياكى بىخەتەرلىك نومۇرى ئارقىلىق ئۇلىنىشلارنى قولدا دەلىللىيەلەيسىز.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android قوللاش ئىلتىماسى</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Google Gemini غا ئوخشاش سۈنئىي ئەقىل ياردەمچى ئەپلىرى Vernam دىكى مەزمۇنلارنى تەكشۈرۈرەلەيدۇ. بۇنىڭ ئالدىنى ئېلىش ئۈچۈن، ئېكران بىخەتەرلىكى قوزغىتىلدى. بۇ يەنە ئېكران رەسىمى تارتىش ئىقتىدارىنىمۇ چەكلەيدۇ.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">ئەگەر بۇ ئىقتىدار ئۆچۈرۈلسە، Google Gemini غا ئوخشاش سۈنئىي ئەقىل ياردەمچىلىرىنىڭ Vernam دىكى مەزمۇنلارنى تەكشۈرۈشىگە ۋە شەخسىي مەخپىيەتلىككە كىرمەيدىغان ئىقتىدارلارنى ئىشلىتىشىگە يول قويۇلۇشى مۇمكىن.</string>
     <string name="preferences__donate_to_signal">‫Vernam غا ئىئانە قىلىڭ</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">سىز Vernam دا MobileCoin يوللاپ ۋە قوبۇللىيالايسىز، ئۇ شەخسىيەت گەۋدىلەندۈرۈلگەن يېڭى رەقەملىك پۇل. باشلاش ئۈچۈن ئاكتىپلاڭ.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">ئەگەر چىقىم قىلىشنى چەكلىسىڭىز Vernam دا MobileCoin ئەۋەتىپ ياكى قوبۇللىيالمايسىز.</string>

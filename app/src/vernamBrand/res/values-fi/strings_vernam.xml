@@ -83,6 +83,7 @@
     <string name="KeyCachingService_lock">Lukitse Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Vahvista jatkaaksesi viestintää Vernamissa.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Poistetaanko Yhteystietosi liittyi Vernamiin -ilmoitukset käytöstä? Voit ottaa ne uudelleen käyttöön avaamalla Vernam &gt; Asetukset &gt; Ilmoitukset.</string>
+    <string name="NotificationChannel_contact_joined_signal">Yhteystieto liittyi Vernamiin</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam tarvitsee luvan käyttää laitteesi tallennustilaa tallentaakseen sinne, mutta tämä käyttöoikeus on pysyvästi evätty Vernamilta. Voit muuttaa tätä menemällä sovellusten asetuksiin, valitsemalla \"Sovelluksen käyttöoikeudet\" ja laittamalla päälle \"Tallennustila\".</string>
     <string name="AttachmentSaver__media_offloaded_message">Mediasisältö on siirretty sivuun laitteelta, koska Vernamin tallennustilan optimointi on päällä. Voit tallentaa kohteet yksittäin. Laittamalla Vernamin tallennustilan optimoinnin pois päältä voit ladata kaiken median laitteellesi.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Osa valitsemastasi mediasisällöstä on siirretty sivuun laitteelta, koska Vernamin tallennustilan optimointi on päällä. Voit tallentaa kohteet yksittäin. Laittamalla Vernamin tallennustilan optimoinnin pois päältä voit ladata kaiken median laitteellesi.</string>
@@ -103,6 +104,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Kun yhteys toiseen käyttäjään perustuu puhelinnumeroon, Vernam voi vahvistaa yhteyden suojauksen automaattisesti avaimen läpinäkyvyydeksi kutsutulla prosessilla. Lisäturvan saamiseksi voit edelleen vahvistaa yhteydet manuaalisesti QR-koodilla tai turvanumerolla.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android -tukipyyntö</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Androidin virheenkorjauslokin lähetys</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Tekoälyavustajat, kuten Google Gemini, voivat skannata Vernam-sisältöäsi. Tämän estämiseksi näytön suojaus on kytketty päälle. Toiminto estää myös näyttökuvan ottamisen.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Jos toiminto on pois päältä, tekoälyavustajat, kuten Google Gemini, voivat skannata Vernam-sisältöä ja käyttää sitä ominaisuuksiin, jotka eivät välttämättä ole yksityisiä.</string>
     <string name="preferences__donate_to_signal">Lahjoita Vernamille</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Voit lähettää ja vastaanottaa Vernamissa uutta, yksityisyyteen panostavaa digitaalista MobileCoin-valuuttaa. Aloita ottamalla se käyttöön.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">MobileCoin-maksuja ei voi lähettää tai vastaanottaa Vernamissa, jos maksut poistetaan käytöstä.</string>

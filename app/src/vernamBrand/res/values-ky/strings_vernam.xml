@@ -84,6 +84,7 @@
     <string name="KeyCachingService_lock">Vernam\'ды кулпулоо</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Vernam\'да жазышууну улантуу үчүн текшерүүдөн өтүңүз.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">«Vernam\'га байланыш кошулду» деген билдирмени өчүрөсүзбү? Аны кайра Vernam\'дан &gt; Тууралоо &gt; Билдирмелер бөлүмүнөн иштете аласыз.</string>
+    <string name="NotificationChannel_contact_joined_signal">Vernam\'га байланыш кошулду</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Тышкы сактагычка сактоо үчүн Vernam колдонмосуна сактагычты колдонууга уруксат беришиңиз керек, бирок сиз андан баш тарткансыз. Колдонмонун параметрлерине кирүү үчүн \"Улантуу\" дегенди басып, \"Уруксаттар\" дегенди тандап, \"Сактагыч\" дегенди иштетиңиз.</string>
     <string name="SingleRecipientNotificationBuilder_signal">Vernam</string>
     <string name="UnauthorizedReminder_this_is_likely_because_you_registered_your_phone_number_with_Signal_on_a_different_device">Бул түзмөк каттоодон чыгарылды. Телефон номериңизди Vernam\'га башка түзмөктөн каттаган окшойсуз.</string>
@@ -102,6 +103,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Телефон номери аркылуу байланышкан адамдар үчүн Vernam байланыштын коопсуздугун \"ачкычтын ачык-айкындыгы\" деген процесс менен текшерет. Кааласаңыз, байланыштарды QR код же коопсуздук номери аркылуу кол менен текшерсеңиз болот.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android Кардарларын колдоо өтүнүчү</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android мүчүлүштүктөрдү аныктоо журналын жөнөтүү</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Gemini сыяктуу ЖИ жардамчыларына Vernam колдонмосундагы нерселериңиз жеткиликтүү болууда. Аларды коргоо үчүн экранды коргоо функциясы күйгүзүлдү. Муну менен кошо скриншоттор да өчөт.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Эгер бул функцияны өчүрсөңүз, Google Gemini сыяктуу ЖИ жардамчыларына Vernam колдонмосундагы нерселериңиз жеткиликтүү болуп, купуялык сакталбаган башка кызматтарда колдонулуп калышы мүмкүн.</string>
     <string name="preferences__donate_to_signal">Vernam\'га колдоо көрсөтүү</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Коопсуздук максатында, MobileCoin жаңы санарип акчасын жөнөтүү жана алуу үчүн Vernam\'ды колдонуңуз. Баштоо үчүн иштетиңиз.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Төлөмдөрдү өчүрсөңүз, Vernam\'дагы MobileCoin жөнөтө албай же ала албайсыз.</string>

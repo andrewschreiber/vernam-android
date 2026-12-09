@@ -84,6 +84,7 @@
     <string name="KeyCachingService_lock">Lås Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Verifiser for å fortsette å sende meldinger på Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Skru av varsling når kontakter tar i bruk Vernam? Du kan skru de på igjen i Vernam&gt; Innstillinger &gt; Varsler.</string>
+    <string name="NotificationChannel_contact_joined_signal">Når kontakt installerer Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam krever tillatelse fra systemet for å kunne lagre på ekstern lagringsenhet, men du har valgt å avslå dette permanent. Gå til «Apper»-menyen, velg «Tillatelser», og slå på «Lagring».</string>
     <string name="AttachmentSaver__media_offloaded_message">Denne mediefilen har blitt avlastet fra enheten din fordi «Optimal lagring på Vernam» er slått på. Du kan laste ned én mediefil om gangen, eller slå av «Optimal lagring på Vernam» for å laste ned alle filene på én gang.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Enkelte av filene du har valgt, har blitt avlastet fra enheten din fordi «Optimal lagring på Vernam» er slått på. Du kan lagre én mediefil om gangen, eller slå av «Optimal lagring på Vernam» for å lagre alle filene på én gang.</string>
@@ -104,6 +105,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Når du har lagt til en kontakt med telefonnummer, kan Vernam automatisk bekrefte om forbindelsen er sikker via noe som kalles «key transparency». Du kan også bekrefte tilkoblingene manuelt med en QR-kode eller et sikkerhetsnummer.</string>
     <string name="HelpFragment__signal_android_support_request">Kontakt Vernam Android support</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Innsending av feilsøkingslogg for Vernam på Android</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">KI-assistenter, som Gemini, kan skanne innholdet ditt på Vernam. Skjermsikkerhet ble aktivert for å forhindre dette. Dette deaktiverer samtidig muligheten til å ta skjermbilder.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Når dette er slått av, kan KI-assistenter som Google Gemini skanne innholdet ditt på Vernam og bruke det til formål som ikke er private.</string>
     <string name="preferences__donate_to_signal">Gi penger til Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Bruk Vernam til å sende og motta MobileCoins — en ny, digital valuta med personvern i fokus. Aktiver funksjonen for å komme i gang.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Du vil ikke kunne sende eller motta MobileCoin i Vernam hvis du deaktiverer betalinger.</string>

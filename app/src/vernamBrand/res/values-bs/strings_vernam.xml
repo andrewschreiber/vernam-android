@@ -85,6 +85,7 @@
     <string name="KeyCachingService_lock">Zaključaj Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Potvrdite da biste nastavili slanje poruka kroz Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Isključiti obavještenja o tome da se kontakt prijavio na Vernam? Možete ih ponovo aktivirati kroz Vernam &gt; Podešavanja &gt; Obavještenja.</string>
+    <string name="NotificationChannel_contact_joined_signal">Kontakt je počeo koristiti Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernamu je potrebno dopuštenje da pristupi memoriji uređaja kako bi mogao pohranjivati podatke, ali je ono trajno uskraćeno. Molimo nastavite do postavki aplikacije, odaberite \"Dozvole\" i aktivirajte stavku \"Prostor za pohranu\".</string>
     <string name="AttachmentSaver__media_offloaded_message">Ovaj medijski sadržaj je premješten s vašeg uređaja jer je opcija \"Optimiziraj pohranu na Vernamu\" uključena. Možete sačuvati stavke jednu po jednu ili isključiti \"Optimiziraj pohranu na Vernamu\" kako biste preuzeli sve medije na uređaj.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Određeni medijski sadržaj koji ste odabrali je premješten s vašeg uređaja jer je opcija \"Optimiziraj pohranu na Vernamu\" uključena. Možete sačuvati stavke jednu po jednu ili isključiti \"Optimiziraj pohranu na Vernamu\" kako biste preuzeli sve medije na uređaj.</string>
@@ -105,6 +106,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Za kontakte s kojima ste povezani putem telefonskog broja, Vernam može automatski potvrditi da li je veza sigurna pomoću procesa koji se naziva transparentnost ključa. Za dodatnu sigurnost, i dalje možete ručno provjeriti veze pomoću QR koda ili sigurnosnog broja.</string>
     <string name="HelpFragment__signal_android_support_request">Zahtjev za pomoć (Vernam Android)</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android evidencija o otklanjanju grešaka</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Aplikacije AI asistenata poput Geminija mogu skenirati vaš sadržaj u Vernamu. Da bi se to spriječilo, uključena je zaštita ekrana. Time se onemogućava i snimanje ekrana.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Ako je isključite, AI asistenti poput Google Geminija mogli bi skenirati sadržaj Vernama i koristiti ga za funkcije koje možda ne štite vašu privatnost.</string>
     <string name="preferences__donate_to_signal">Donirajte za Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Koristite Vernam za slanje i primanje MobileCoina, nove digitalne valute s fokusom na privatnost. Aktivirajte da započnete.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Nećete moći slati ni primati MobileCoin preko Vernama ako deaktivirate plaćanja.</string>

@@ -84,6 +84,7 @@
     <string name="KeyCachingService_lock">Funga Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Thibitisha ili uendelee kutuma ujumbe kwenye Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Ungependa kuzima waasiliani waliojiunga kupitia arifa za Vernam? Unaweza kuwawezesha tena katika Vernam &gt; Mipangilio &gt; Arifa.</string>
+    <string name="NotificationChannel_contact_joined_signal">Mwasiliani amejiunga na Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam inahitaji ruhusa ya Hifadhi ili kuhifadhi kwenye hifadhi ya nje, lakini imekataliwa kabisa. Tafadhali endelea kwenye mipangilio ya programu, chagua \"Ruhusa\", na uwezeshe \"Uhifadhi\".</string>
     <string name="AttachmentSaver__media_offloaded_message">Picha na video hizi zimehamishwa kutoka kwenye kifaa chako kwa sababu kipengele cha “Boresha hifadhi ya Vernam” kimewashwa. Unaweza kupakua kipengee kimoja baada ya kingine au uzime kipengele cha “Boresha hifadhi ya Vernam” ili upakue picha na video zote kwenye kifaa chako.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Baadhi ya picha na video ulizochagua zimehamishwa kutoka kwenye kifaa chao kwa sababu kipengele cha \"Boresha hifadhi ya Vernam\" kimewashwa. Unaweza kuhifadhi kipengee kimoja baada ya kingine au uzime kipengele cha “Boresha hifadhi ya Vernam” ili upakue picha na video zote kwenye kifaa chako.</string>
@@ -104,6 +105,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Kwa wawasiliani uliounganishwa nao kupitia namba ya simu, Vernam inaweza kuthibitisha kiotomatiki iwapo muunganisho huo ni salama kwa kutumia mchakato unaoitwa uwazi wa funguo. Kwa usalama wa ziada, bado unaweza kuthibitisha miunganisho yako mwenyewe ukitumia kodi ya QR au namba.</string>
     <string name="HelpFragment__signal_android_support_request">Ombi la Usaidizi wa Vernam Android</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Kutuma Ombi la Kumbukumbu za Utatuzi za Vernam Android</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Programu za viratibu vya AI kama vile Gemini vinaweza kuchanganua maudhui yako ya Vernam. Ili kuzuia hii, kipengele cha ulinzi wa skrini kimewashwa. Hatua hii pia itazima picha za skrini.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Ikizimwa, huenda hatua hii ikaruhusu viratibu vya AI kama vile Google Gemini kuchanganua maudhui ya Vernam na kuyatumia kwa vipengele ambavyo vinaweza visiwe vya faragha.</string>
     <string name="preferences__donate_to_signal">Changia Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Tumia Vernam kutuma na kupokea MobileCoin, sarafu mpya ya kidijitali inayozingatia faragha. Wezesha ili uanze.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Hutaweza kutuma au kupokea MobileCoin katika Vernam ukizima malipo.</string>

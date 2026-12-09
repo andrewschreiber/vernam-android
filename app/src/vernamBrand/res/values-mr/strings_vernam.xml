@@ -82,6 +82,7 @@
     <string name="KeyCachingService_lock">Vernam लॉक करा</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Vernam वर संदेश पाठवणे सुरू ठेवण्यासाठी सत्यापित करा.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">संपर्क Vernam मध्ये सामील झाला सूचना बंद करायच्या? आपण त्यांना पुन्हा Vernam &gt; सेटिंग &gt; सूचना मधून सक्षम करू शकता.</string>
+    <string name="NotificationChannel_contact_joined_signal">संपर्क Vernam मध्ये सामील झाला</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">बाह्य संचयनात जतन करण्यासाठी Vernam ला संचयन परवानगीची आवश्यकता असते, पण ती कायमची नाकारली गेली आहे. कृपया अॅप सेटिंग मेनू मध्ये सुरू ठेवा, \"परवानग्या\" निवडा, आणि \"संचयन\" सक्षम करा.</string>
     <string name="AttachmentSaver__media_offloaded_message">हा मीडिया तुमच्या डिव्हाईसवरून ऑफलोड केलेला आहे कारण \"Vernam साठवण ऑप्टिमाईझ करा\" सुरु केलेले आहे. तुम्ही एक-एक करून आयटम डाऊनलोड करू शकता, किंवा तुमच्या डिव्हाईसवर सगळा मीडिया डाऊनलोड करण्यासाठी \"Vernam साठवण ऑप्टिमाईझ करा\" बंद करू शकता.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">तुम्ही निवडलेला थोडा मीडिया तुमच्या डिव्हाईसवरून ऑफलोड केला आहे कारण \"Vernam साठवण ऑप्टिमाईझ करा\" सुरु केलेले आहे. तुम्ही एक-एक करून आयटम जतन करू शकता, किंवा तुमच्या डिव्हाईसवर सगळा मीडिया डाऊनलोड करण्यासाठी \"Vernam साठवण ऑप्टिमाईझ करा\" बंद करू शकता.</string>
@@ -102,6 +103,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">तुम्ही ज्या संंपर्कांशी फोन नंबरद्वारे जोडलेले आहात, त्यांच्याशी असलेली जोडणी सुरक्षित आहे की नाही याची निश्चिती Vernam की पारदर्शकता नावाची प्रक्रिया वापरून आपोआप करू शकते. अधिक सुरक्षेसाठी, तुम्ही तरीही स्वतः QR कोड किंवा सुरक्षितता क्रमांक वापरून जोडण्यांची पडताळणी करू शकता.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android सपोर्ट विनंती</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android डीबग लॉग सबमिशन</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Gemini सारखी AI सहायक ॲप्स तुमचा Vernam मजकूर स्कॅन करू शकतात. हे टाळण्यासाठी, स्क्रीन सुरक्षा सुरु करण्यात आली आहे. यामुळे स्क्रीनशॉट्ससुद्धा काढता येणार नाहीत.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">जर बंद केले, तर यामुळे Google Gemini सारख्या AI सहायकांना Vernam मजकूर स्कॅन करता येईल आणि गोपनीय नसणाऱ्या वैशिष्ट्यांसाठी वापरता येईल.</string>
     <string name="preferences__donate_to_signal">Vernam ला देणगी द्या</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">नवीन गोपनीयता केंद्रित डिजिटल चलन, MobileCoin पाठवण्यासाठी आणि प्राप्त करण्यासाठी Vernam वापरा. सुरू करण्यासाठी सक्रिय करा.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">आपण पेमेंट निष्क्रिय केल्यास आपल्याला Vernam मध्ये MobileCoin पाठवता किंवा प्राप्त करता येणार नाही.</string>

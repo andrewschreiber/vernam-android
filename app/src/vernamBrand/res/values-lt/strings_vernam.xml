@@ -86,6 +86,7 @@
     <string name="KeyCachingService_lock">Užrakinti Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Patvirtinkite, norėdami tęsti susirašinėjimą per Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Išjungti pranešimus apie tai, kad adresatai prisijungė prie Vernam? Galėsite ir vėl įjungti šiuos pranešimus, perėję į Vernam &gt; Nustatymai &gt; Pranešimai.</string>
+    <string name="NotificationChannel_contact_joined_signal">Adresatas prisijungė prie Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Norint įrašyti į išorinę saugyklą, Vernam reikia saugyklos leidimo, tačiau jis buvo visam laikui uždraustas. Pereikite į programėlės nustatymus, pasirinkite „Leidimai“ ir įjunkite „Saugyklą“.</string>
     <string name="AttachmentSaver__media_offloaded_message">Šis įrašas buvo perkeltas iš jūsų įrenginio, nes įjungtas pasirinkimas „Optimizuoti „Vernam“ saugyklą“. Galite atsisiųsti elementus po vieną arba išjungti „Optimizuoti „Vernam“ saugyklą“, kad atsisiųstumėte visus įrašus į savo įrenginį.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Kai kurie jūsų pasirinkti įrašai buvo perkelti iš jūsų įrenginio, nes įjungtas pasirinkimas „Optimizuoti „Vernam“ saugyklą“. Galite išsaugoti elementus po vieną arba išjungti „Optimizuoti „Vernam“ saugyklą“, kad atsisiųstumėte visus įrašus į savo įrenginį.</string>
@@ -106,6 +107,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Jei su adresatais bendraujate naudodami telefono numerius, „Vernam“ automatiškai patvirtins, ar ryšys saugus, pagal rakto skaidrumo procesą. Dėl papildomo saugumo ryšius vis dar galite patvirtinti patys, naudodami QR kodą arba saugumo numerį.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam „Android“ palaikymo užklausa</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">„Vernam“ „Android“ derinimo žurnalo pateikimas</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">DI asistentų programėlės, pvz., „Gemini“ gali nuskaityti jūsų „Vernam“ turinį. Norint to išvengti įjungta ekrano saugumo funkcija. Ji taip pat neleis daryti ekrano kopijų.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Jei ši funkcija bus išjungta, tai gali leisti DI asistentams, pvz., „Google Gemini“, nuskaityti „Vernam“ turinį ir jį naudoti funkcijoms, kurios gali būti nekonfidencialios.</string>
     <string name="preferences__donate_to_signal">Paremk „Vernam“</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Su „Vernam“ siųsk ir gauk „MobileCoin“ – naują į privatumą orientuotą skaitmeninę valiutą. Įjunk ir pradėk.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Pasyvinę mokėjimus, negalėsite Vernam programėlėje siųsti ar gauti „MobileCoin“ valiutą.</string>

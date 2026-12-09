@@ -86,6 +86,7 @@
     <string name="KeyCachingService_lock">Заблокувати Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Пройдіть перевірку, щоб продовжувати спілкуватись у Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Вимкнути сповіщення про приєднання контактів до Vernam? Їх можна знов увімкнути в налаштуваннях («Сповіщення»).</string>
+    <string name="NotificationChannel_contact_joined_signal">Контакт приєднався до Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam потребує доступу до пам\'яті, щоб зберігати файли, але його не надано. Перейдіть у налаштування застосунку, відкрийте «Дозволи» та виберіть «Пам\'ять».</string>
     <string name="AttachmentSaver__media_offloaded_message">Ці медіафайли було вивантажено з пристрою, оскільки ви ввімкнули оптимізацію сховища Vernam. Щоб завантажити на пристрій усі медіафайли, завантажте кожен файл окремо або вимкніть параметр «Оптимізувати сховище Vernam».</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Деякі з вибраних медіафайлів було вивантажено з пристрою, оскільки ви ввімкнули оптимізацію сховища Vernam. Щоб завантажити на пристрій усі медіафайли, завантажте кожен файл окремо або вимкніть параметр «Оптимізувати сховище Vernam».</string>
@@ -106,6 +107,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Vernam може автоматично підтверджувати надійність з\'єднання з контактами, з якими ви пов\'язані через номер телефону, за допомогою процесу, що називається прозорістю ключа. Для надійності ви все ще можете підтверджувати особу співрозмовника вручну за допомогою QR-коду або коду безпеки.</string>
     <string name="HelpFragment__signal_android_support_request">Звернення в службу підтримки щодо Vernam для Android</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Журнал налагодження Vernam для Android</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">ШІ-помічники, такі як Gemini, можуть сканувати вміст Vernam. Щоб цього не сталося, було ввімкнено захист екрана. Він також деактивує знімки екрана.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Якщо вимкнути, ШІ-помічники, такі як Google Gemini, можуть отримати можливість сканувати вміст Vernam і використовувати це для функцій, що можуть не бути конфіденційними.</string>
     <string name="preferences__donate_to_signal">Підтримати Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Використовуйте Vernam, щоб надсилати й отримувати MobileCoin — нову цифрову валюту підвищеної конфіденційності. Активуйте, щоб почати.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Ви не зможете ні надсилати, ні отримувати MobileCoin у Vernam, якщо деактивуєте платежі.</string>

@@ -84,6 +84,7 @@
     <string name="KeyCachingService_lock">Vergrendel Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Verifieer om door te kunnen gaan met het verzenden van berichten via Vernam</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Wil je meldingen over nieuwe personen die bereikbaar zijn via Vernam uitzetten? Je kunt ze opnieuw aanzetten in Vernam &gt; Instellingen &gt; Meldingen.</string>
+    <string name="NotificationChannel_contact_joined_signal">Nieuw persoon bereikbaar via Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam heeft toegang tot de opslagruimte nodig om iets te kunnen opslaan, maar je hebt dit geweigerd. Ga naar de app-instellingen in je telefooninstellingen, tik op ‘Machtigingen’ en schakel ‘Opslagruimte’ in.</string>
     <string name="AttachmentSaver__media_offloaded_message">Dit mediabestand is verplaatst van je apparaat omdat ‘Vernam-opslag optimaliseren’ is ingeschakeld. Je kunt items één voor één downloaden of je kunt ‘Vernam-opslag optimaliseren’ uitschakelen om alle media naar je apparaat te downloaden.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Sommige mediabestanden die je hebt geselecteerd zijn verplaatst van je apparaat omdat ‘Vernam-opslag optimaliseren’ is ingeschakeld. Je kunt items één voor één opslaan of je kunt ‘Vernam-opslag optimaliseren’ uitschakelen om alle media naar je apparaat te downloaden.</string>
@@ -104,6 +105,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Voor contacten waarmee je via een telefoonnummer bent verbonden, kan Vernam automatisch bevestigen of de verbinding veilig is met een proces dat sleuteltransparantie heet. Voor extra veiligheid kun je nog steeds handmatig verbindingen verifiëren met een QR-code of een veiligheidsnummer.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android ondersteuningsverzoek</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android-foutopsporingslog ingediend</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">AI-assistenten zoals Gemini kunnen de inhoud van Vernam scannen. Om dit te voorkomen, is schermbeveiliging ingeschakeld. Hierdoor kun je ook geen schermafbeeldingen maken.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Als je deze optie uitschakelt, kunnen AI-assistenten zoals Google Gemini mogelijk de inhoud van Vernam scannen en gebruiken voor functies die mogelijk niet privé zijn.</string>
     <string name="preferences__donate_to_signal">Aan Vernam doneren</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Je kunt Vernam ook gebruiken om een privacygerichte valuta genaamd MobileCoin te versturen en ontvangen. Activeer om te beginnen.</string>
     <string name="PaymentsHomeFragment__you_can_use_signal_to_send_and">Je kunt Vernam gebruiken om MobileCoin te verzenden en te ontvangen. Op alle betalingen zijn de gebruiksvoorwaarden voor MobileCoins en de MobileCoin Wallet van toepassing. Er kunnen zich problemen voordoen. Verloren betalingen en krediet kun je dan niet terugvorderen. </string>

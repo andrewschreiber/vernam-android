@@ -83,6 +83,7 @@
     <string name="KeyCachingService_lock">Vernamをロック</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Vernamでのメッセージ送受信を続けるため、認証してください。</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">連絡先のVernam参加時の通知を受け取らないようにしますか？この設定はあとでVernam &gt; 設定 &gt; 通知から元に戻せます。</string>
+    <string name="NotificationChannel_contact_joined_signal">連絡先のVernam参加時</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">外部ストレージにデータを保存するには、Vernamにストレージへのアクセス許可が必要ですが、無効になっています。アプリ設定メニューの「アプリの権限」で「ストレージ」を有効にしてください。</string>
     <string name="AttachmentSaver__media_offloaded_message">このメディアは、「Vernamのストレージを最適化」がオンになっているため端末からオフロードされました。個別にダウンロードするか、「Vernamのストレージを最適化」をオフにすると、すべてのメディアを端末にダウンロードできます。</string>
     <string name="AttachmentSaver__some_media_offloaded_message">選択した一部のメディアは、「Vernamのストレージを最適化」がオンになっているため端末からオフロードされました。個別に保存するか、「端末上のストレージの最適化」をオフにすると、すべてのメディアを端末にダウンロードできます。</string>
@@ -103,6 +104,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">電話番号を介して繋がっている連絡先の場合、Vernamはkey transparencyと呼ばれるプロセスを使用して、接続の安全性を自動的に確認します。セキュリティをさらに強化したい場合は、QRコードまたは安全番号を使って、今まで通り手動で接続を確認することもできます。</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Androidサポートリクエスト</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Androidデバッグログの提供</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">GeminiのようなAIアシスタントアプリがVernamのコンテンツをスキャンできる状態です。これを防ぐために、スクリーンセキュリティが有効になりました。有効になるとスクリーンショットもできなくなります。</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">オフにすると、Google GeminiなどのAIアシスタントがVernamコンテンツをスキャンできるようになり、プライバシーが保護されない恐れのある機能に利用される場合があります。</string>
     <string name="preferences__donate_to_signal">Vernamへの寄付</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Vernamを使って、プライバシーを重視した新しいデジタル通貨であるMobileCoinを送受信できます。利用するには機能を有効化してください。</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">決済機能を停止すると、VernamでMobileCoinを利用できなくなります。</string>

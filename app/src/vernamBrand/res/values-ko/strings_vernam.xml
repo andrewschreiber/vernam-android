@@ -82,6 +82,7 @@
     <string name="KeyCachingService_lock">Vernam 잠금 걸기</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Vernam에서 메시지를 계속 보내려면 인증해 주세요.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">연락처에 있는 사용자가 Vernam에 가입할 때 발송되는 알림을 끄시겠어요? Vernam &gt; 설정 &gt; 알림에서 다시 활성화하실 수 있습니다.</string>
+    <string name="NotificationChannel_contact_joined_signal">연락처에 있는 사용자가 Vernam에 가입함</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam에서 외부 저장 공간에 저장하려면 저장 공간 권한이 필요하지만, 현재 권한이 차단되어 있습니다. 앱 설정 메뉴에서 \'권한\'을 선택한 후 \'저장 공간\' 항목을 허용해 주세요.</string>
     <string name="AttachmentSaver__media_offloaded_message">\'Vernam 저장 공간 최적화\' 기능이 켜져 있어, 이 미디어가 기기에서 오프로드되었습니다. 항목을 한 번에 하나씩 저장하거나, \'Vernam 저장 공간 최적화\' 기능을 해제하여 모든 미디어를 한꺼번에 기기에 다운로드하세요.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">\'Vernam 저장 공간 최적화\' 기능이 켜져 있어, 선택한 미디어 중 일부가 기기에서 오프로드되었습니다. 항목을 한 번에 하나씩 저장하거나, \'Vernam 저장 공간 최적화\' 기능을 해제하여 모든 미디어를 한꺼번에 기기에 다운로드하세요.</string>
@@ -101,6 +102,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">전화번호를 통해 연결된 연락처의 경우, Vernam은 키 투명성이라는 프로세스를 사용하여 연결이 안전한지 자동으로 확인할 수 있습니다. 하지만 더 강력한 보안을 원한다면, QR 코드를 사용하거나 안전 번호를 사용하여 수동으로 연결을 인증하는 것도 가능합니다.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android 지원 요청</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android 디버그 로그 제출</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Gemini와 같은 AI 어시스턴트 앱이 Vernam 화면의 내용을 스캔할 수 있어, 이를 방지하기 위해 화면 보안이 활성화되었습니다. 이에 따라 스크린샷 기능도 함께 차단됩니다.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">이 설정을 끄면 Google Gemini 등의 AI 어시스턴트가 Vernam 화면을 스캔하여 개인정보가 보호되지 않는 기능에 사용할 위험이 있습니다.</string>
     <string name="preferences__donate_to_signal">Vernam 후원하기</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">개인정보 보호에 특화된 새로운 디지털 통화, MobileCoin을 Vernam에서 주고받아 보세요. 지금 활성화하여 시작할 수 있습니다.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">결제를 비활성화하면 Vernam에서 MobileCoin을 보내거나 받을 수 없습니다.</string>

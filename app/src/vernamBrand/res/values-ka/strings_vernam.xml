@@ -84,6 +84,7 @@
     <string name="KeyCachingService_lock">Vernam-ის დახურვა</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">გაიარე ვერიფიკაცია, რომ Vernam-ზე მიმოწერა გააგრძელო.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">გამოვრთოთ კონტაქტის Vernam-ში დამატების შეტყობინებები? მათი ხელახლა ჩართვა შეგიძლია Vernam &gt; პარამეტრები &gt; შეტყობინებები.</string>
+    <string name="NotificationChannel_contact_joined_signal">კონტაქტი Vernam-ს შემოუერთდა</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">გარე მეხსიერებაში შესანახად Vernam-ს შენახვის ნებართვა სჭირდება, მაგრამ ის სამუდამოდ იქნა უარყოფილი. გთხოვთ, შეხვიდე აპის პარამეტრებში, აირჩიო „ნებართვები“ და ჩართო „შენახვა“.</string>
     <string name="AttachmentSaver__media_offloaded_message">შენი მოწყობილობიდან ამ მედია ფაილის გადატანა მოხდა, რადგან \"Vernam-ის მეხსიერების ოპტიმიზაციაა\" ჩართული. შეგიძლია თითო-თითო ელემენტი გადმოწერო ან \"Vernam-ის მეხსიერების ოპტიმიზაცია\" გამორთო, რომ ყველა მედია ფაილი ერთიანად გადმოიწერო შენს მოწყობილობაზე.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">შენი მოწყობილობიდან შენ მიერ არჩეული ზოგიერთი მედია ფაილის გადატანა მოხდა, რადგან \"Vernam-ის მეხსიერების ოპტიმიზაციაა\" ჩართული. შეგიძლია თითო-თითო ელემენტი შეინახო ან \"Vernam-ის მეხსიერების ოპტიმიზაცია გამორთო, რომ ყველა მედია ფაილი ერთიანად გადმოიწერო შენს მოწყობილობაზე.</string>
@@ -104,6 +105,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Vernam-ს შეუძლია კონტაქტებისთვის, რომლებთანაც მობილურის ნომრით ხარ დაკავშირებული, კავშირის უსაფრთხოება ავტომატურად დაადასტუროს პროცესის დახმარებით, რომელსაც გასაღების გამჭვირვალობა ჰქვია. დამატებითი უსაფრთხოებისთვის, კავშირების ვერიფიკაცია ხელითაც შეგიძლია, QR კოდის ან ნომრის გამოყენებით.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android-ის მხარდაჭერის მოთხოვნა</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android-ის გამართვის ჟურნალის ატვირთვა</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">AI ასისტენტ აპლიკაციებს, როგორიცაა Gemini, შენი Vernam-ის კონტენტის სკანირება შეუძლიათ. ამის თავიდან ასაცილებლად, ეკრანის უსაფრთხოება გააქტიურებულია. ეს ასევე სქრინშოტებსაც გამორთავს.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">თუ ეს ფუნქცია გამოირთვება, AI ასისტენტებს, მაგალითად Google Gemini-ის, შესაძლოა Vernam-ის კონტენტის სკანირებისა და მისი ისეთი ფუნქციებისთვის გამოყენების საშუალება მიეცეს, რომლებიც, შესაძლოა, კონფიდენციალური არ იყოს.</string>
     <string name="preferences__donate_to_signal">Vernam-ისთვის დონაციის გაკეთება</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">გამოიყენე Vernam-ი ახალი, კონფიდენციალურობაზე ორიენტირებული, ციფრული ვალუტის MobileCoin-ის გასაგზავნად და მისაღებად. დასაწყებად გააქტიურე.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">შენ ვერ შეძლებ MobileCoin-ის Vernam-ში გაგზავანას ან მიღებას , თუ ტრანზაქციებს გამორთავ.</string>

@@ -79,6 +79,7 @@
     <string name="KeyCachingService_lock">Blocca Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Verifica per continuare a inviare messaggi su Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Disattivare le notifiche quando un contatto si unisce a Vernam? Puoi attivarle di nuovo in Vernam &gt; Impostazioni &gt; Notifiche.</string>
+    <string name="NotificationChannel_contact_joined_signal">Quando un contatto si unisce a Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam richiede l\'autorizzazione per salvare nella memoria esterna, ma questa è stata negata in modo permanente. Apri il menu delle impostazioni dell\'app, seleziona \"Autorizzazioni\" e abilita \"Archiviazione\".</string>
     <string name="AttachmentSaver__media_offloaded_message">Questo contenuto multimediale è stato trasferito dal tuo dispositivo su un backup remoto perché hai attivato l\'opzione \"Ottimizza lo spazio di archiviazione di Vernam\". Puoi scaricare gli elementi uno alla volta o disattivare questa opzione per scaricare tutti i contenuti multimediali sul tuo dispositivo.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Alcuni contenuti multimediali che hai selezionato sono stati trasferiti dal tuo dispositivo su un backup remoto perché hai attivato l\'opzione \"Ottimizza lo spazio di archiviazione di Vernam\". Puoi salvare gli elementi uno alla volta o disattivare questa opzione per scaricare tutti i contenuti multimediali sul tuo dispositivo.</string>
@@ -98,6 +99,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Per le chat avviate usando il numero di telefono, Vernam conferma automaticamente che la conversazione sia sicura tramite la \"trasparenza delle chiavi\". Per maggiore sicurezza, puoi comunque effettuare una verifica manuale scansionando un codice QR o un codice di sicurezza.</string>
     <string name="HelpFragment__signal_android_support_request">Richiesta di supporto Vernam Android</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Invio log di debug per Vernam Android</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">App di assistenti IA come Gemini possono scansionare i tuoi contenuti su Vernam. Per impedirlo, la funzione Sicurezza schermo è stata attivata. Così facendo, verrà disattivata anche la possibilità di fare screenshot.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Se disattivi quest\'opzione, gli assistenti IA come Gemini di Google potrebbero scansionare i contenuti su Vernam e usarli per funzioni che potrebbero non essere private.</string>
     <string name="preferences__donate_to_signal">Dona a Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Usa Vernam per inviare e ricevere MobileCoin, una nuova valuta digitale incentrata sulla privacy. Attiva per integrare questa funzione.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Non sarai in grado di inviare o ricevere MobileCoin in Vernam se disattivi i pagamenti.</string>

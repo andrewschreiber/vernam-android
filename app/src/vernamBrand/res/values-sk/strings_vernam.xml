@@ -86,6 +86,7 @@
     <string name="KeyCachingService_lock">Zamknúť Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Pre pokračovanie v zasielaní správ overte v Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Vypnúť upozornenia na to, že kontakt začal používať Vernam? Môžete ich znova zapnúť v Vernam &gt; Nastavenia &gt; Upozornenia.</string>
+    <string name="NotificationChannel_contact_joined_signal">Váš kontakt začal používať Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam potrebuje prístup k úložisku aby mohol ukladať dáta na externé úložisko, ale prístup bol natrvalo zakázaný. Zvoľte, prosím, v nastaveniach aplikácií \"Oprávnenia\", a povoľte \"Úložisko\".</string>
     <string name="AttachmentSaver__media_offloaded_message">Tieto médiá boli z vášho zariadenia presunuté, pretože je zapnutá možnosť „Optimalizovať úložisko Vernam“. Položky môžete stiahnuť jednu po druhej alebo vypnúť možnosť „Optimalizovať úložisko Vernam“ a stiahnuť si do zariadenia všetky médiá.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Niektoré médiá, ktoré ste vybrali, boli z vášho zariadenia presunuté, pretože je zapnutá možnosť „Optimalizovať úložisko Vernam“. Položky môžete ukladať jednu po druhej alebo vypnúť možnosť „Optimalizovať úložisko Vernam“ a stiahnuť si do zariadenia všetky médiá.</string>
@@ -106,6 +107,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">V prípade kontaktov, s ktorými ste prepojení prostredníctvom telefónneho čísla, dokáže Vernam automaticky overiť, či je pripojenie bezpečné, prostredníctvom procesu nazývaného transparentnosť kľúča. Pre vyššiu bezpečnosť môžete pripojenie overiť aj manuálne pomocou QR kódu alebo bezpečnostného čísla.</string>
     <string name="HelpFragment__signal_android_support_request">Žiadosť o podporu pre Vernam Android</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Odoslanie denníka ladenia Vernam Android</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Aplikácie s umelou inteligenciou ako Gemini dokážu skenovať váš obsah v aplikácii Vernam. Aby sme tomu zabránili, aktivovali sme zabezpečenie obrazovky. Tým sa zakážu aj snímky obrazovky.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Ak je táto funkcia vypnutá, môže to umožniť asistentom s umelou inteligenciou, ako napríklad Google Gemini, skenovať obsah v aplikácii Vernam a používať ho na funkcie, ktoré nemusia byť súkromné.</string>
     <string name="preferences__donate_to_signal">Prispieť na Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Pomocou Vernamu môžete odosielať a prijímať MobileCoin, novú digitálnu menu zameranú na súkromie. Ak chcete začať, spustite aktiváciu.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Ak deaktivujete platby, nebudete môcť odosielať ani prijímať MobileCoin v Vernam.</string>

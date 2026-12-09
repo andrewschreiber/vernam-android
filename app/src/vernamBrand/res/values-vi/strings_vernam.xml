@@ -82,6 +82,7 @@
     <string name="KeyCachingService_lock">Khoá Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Hãy xác minh để tiếp tục nhắn tin trên Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Tắt thông báo khi liên hệ bắt đầu sử dụng Vernam? Bạn có thể bật lại ở Vernam &gt; Cài đặt &gt; Thông báo.</string>
+    <string name="NotificationChannel_contact_joined_signal">Liên hệ bắt đầu dùng Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam cần quyền truy cập Bộ nhớ để lưu tệp vào bộ nhớ, nhưng đã bị từ chối vĩnh viễn. Vui lòng mở cài đặt ứng dụng, chọn \"Quyền\" và bật \"Bộ nhớ\".</string>
     <string name="AttachmentSaver__media_offloaded_message">Tập tin đa phương tiện này đã được giảm tải khỏi thiết bị của bạn vì tính năng \"Tối ưu hóa dung lượng của Vernam\" đang được bật. Bạn có thể tải xuống từng tập tin hoặc tắt \"Tối ưu hóa dung lượng của Vernam\" để tải tất cả tập tin đa phương tiện về thiết bị.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Một số tập tin đa phương tiện bạn chọn đã được giảm tải khỏi thiết bị của bạn vì tính năng \"Tối ưu hóa dung lượng của Vernam\" đang được bật. Bạn có thể lưu từng tập tin hoặc tắt \"Tối ưu hóa dung lượng của Vernam\" để tải tất cả tập tin đa phương tiện về thiết bị.</string>
@@ -102,6 +103,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Đối với các liên hệ bạn đã kết nối thông qua số điện thoại, Vernam có thể tự động xác nhận xem kết nối có an toàn hay không bằng cách sử dụng quy trình được gọi là độ minh bạch của mã khóa. Để tăng độ bảo mật, bạn vẫn có thể xác minh thủ công các kết nối bằng mã QR hoặc mã số an toàn.</string>
     <string name="HelpFragment__signal_android_support_request">Yêu cầu hỗ trợ về Vernam Android</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Gửi Nhật Ký Gỡ Lỗi Vernam Android</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Các ứng dụng trợ lý AI như Gemini có thể quét nội dung trên Vernam của bạn. Để ngăn điều này, tính năng An ninh màn hình đã được bật. Điều này cũng sẽ vô hiệu hóa thao tác chụp màn hình.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Nếu tắt, tùy chọn này có thể cho phép các trợ lý AI như Google Gemini quét nội dung trên Vernam và sử dụng cho các tính năng có thể không đảm bảo sự riêng tư.</string>
     <string name="preferences__donate_to_signal">Ủng hộ Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Sử dụng Vernam để nhận và gửi MobileCoin, một loại tiền điện tử mới tập trung vào sự riêng tư. Kích hoạt để bắt đầu.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Bạn sẽ không thể gửi hoặc nhận MobileCoin trong Vernam nếu bạn huỷ kích hoạt thanh toán.</string>

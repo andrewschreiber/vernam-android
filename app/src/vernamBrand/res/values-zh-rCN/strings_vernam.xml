@@ -83,6 +83,7 @@
     <string name="KeyCachingService_lock">锁定 Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">验证以继续在 Vernam 上发送消息。</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">关闭联系人加入 Vernam 的通知吗？您可以在 Vernam &gt; 设置 &gt; 通知 中再次启用。</string>
+    <string name="NotificationChannel_contact_joined_signal">联系人加入 Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam 需“存储”权限，来保存文件至外部存储，但该权限已永久禁用。请访问应用设置菜单，选择“权限”并启用“存储”。</string>
     <string name="AttachmentSaver__media_offloaded_message">由于“优化 Vernam 存储”已开启，此媒体已从您的设备中卸载。您可以逐个下载项目，或关闭“优化 Vernam 存储”，将所有媒体下载到您的设备。</string>
     <string name="AttachmentSaver__some_media_offloaded_message">由于“优化 Vernam 存储”已开启，您选择的一些媒体已从您的设备中卸载。您可以逐个保存项目，或关闭“优化 Vernam 存储”，将所有媒体下载到您的设备。</string>
@@ -103,6 +104,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">对于通过手机号码连接的联系人，Vernam 可以使用一个名为“密钥透明度”的流程自动确认连接是否安全。如要提高安全性，您还可以使用二维码或安全码手动验证连接。</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android支持请求</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android 调试日志提交</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Gemini 等 AI 助手应用可以扫描您的 Vernam 内容。为阻止扫描，屏幕安全功能已开启。此功能还会阻止屏幕截图操作。</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">关闭此功能可能会允许 Google Gemini 等 AI 助手扫描 Vernam 的内容，并将这些内容用于可能无法保障隐私的功能。</string>
     <string name="preferences__donate_to_signal">捐款给 Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">使用 Vernam 收发 MobileCoin，这是一种注重隐私的新款数字货币。启用以开始体验。</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">停用付款之后，将无法在 Vernam 中收发 MobileCoin。</string>

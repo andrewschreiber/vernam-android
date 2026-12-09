@@ -83,6 +83,7 @@
     <string name="KeyCachingService_lock">Vernam\'i Kilitle</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Vernam\'de ileti göndermeye devam etmek için doğrulamayı tamamlayın</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Kişi katıldı Vernam bildirimlerini kapatmak mı istiyorsunuz? Vernam &gt; Ayarlar &gt; Bildirimler kısmında tekrar açabilirsiniz.</string>
+    <string name="NotificationChannel_contact_joined_signal">Kontaklarınızdan biri Vernam\'e katıldı</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam, harici depolamaya kaydedebilmek için Depolama iznine ihtiyaç duyar, fakat bu izin kalıcı olarak reddedilmiş. Lütfen uygulama ayarları menüsüne girip \"İzinler\" kısmını seçin, ve \"Depolama\"yı etkinleştirin.</string>
     <string name="AttachmentSaver__media_offloaded_message">Bu medya cihazından kaldırıldı çünkü \"Vernam depolama alanını optimize et\" özelliği açık. Tüm medyayı cihazına indirmek için öğeleri teker teker indirebilir ya da \"Vernam depolama alanını optimize et\" özelliğini kapatabilirsin.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Seçtiğin bazı medyalar cihazından kaldırıldı çünkü \"Vernam depolama alanını optimize et\" özelliği açık. Tüm medyayı cihazına indirmek için öğeleri teker teker kaydedebilir ya da \"Vernam depolama alanını optimize et\" özelliğini kapatabilirsin.</string>
@@ -103,6 +104,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Telefon numarasıyla bağlandığın kişiler için Vernam, anahtar şeffaflığı adı verilen bir süreç kullanarak bağlantının güvenli olup olmadığını otomatik olarak onaylayabilir. İlave güvenlik için kare kod veya güvenlik numarası kullanarak bağlantıları manuel olarak doğrulamaya devam edebilirsin.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android Destek İsteği</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android Hata Ayıklama Günlüğü Gönderimi</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Gemini gibi AI asistan uygulamaları Vernam içeriğini tarayabilir. Bunu önlemek için ekran güvenliği etkinleştirilmiştir. Güvenlik, ekran resimlerini de devre dışı bırakacaktır.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Kapatılırsa, Google Gemini gibi AI asistanlarının Vernam içeriğini taramasına ve bunu gizli olmayabilecek özellikler için kullanmasına imkân tanıyabilir.</string>
     <string name="preferences__donate_to_signal">Vernam\'e Bağış Yap</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Yeni gizlilik odaklı dijital para birimi MobileCoin\'i alıp göndermek için Vernam\'i kullan. Başlamak için etkinleştir.</string>
     <string name="PaymentsHomeFragment__you_can_use_signal_to_send_and">MobileCoin göndermek ve almak için Vernam\'i kullanabilirsin. Tüm ödemeler MobileCoin ve MobileCoin Wallet Kullanım Koşullarına tabidir. Bazı sorunlarla karşılaşabilir ve kaybettiğin ödeme veya bakiyeyi geri alamayabilirsin. </string>

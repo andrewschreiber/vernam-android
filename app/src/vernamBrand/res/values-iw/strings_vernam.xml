@@ -86,6 +86,7 @@
     <string name="KeyCachingService_lock">נעל את Vernam</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">וודא כדי להמשיך להתכתב ב־Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">לכבות התראות של איש קשר הצטרף אל Vernam? אתה יכול לאפשר אותן שוב דרך Vernam &lt; הגדרות &lt; התראות.</string>
+    <string name="NotificationChannel_contact_joined_signal">איש קשר הצטרף אל Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Vernam צריך את הרשאת האחסון על מנת לשמור באחסון חיצוני, אבל היא נדחתה לצמיתות. אנא המשך אל הגדרות היישום, בחר \"הרשאות\" ואפשר את \"אחסון\".</string>
     <string name="AttachmentSaver__media_offloaded_message">המדיה הזו נוקתה מהמכשיר שלך בגלל שהאפשרות ״אופטימיזציה של אחסון Vernam״ מופעלת. אפשר להוריד כל פריט בנפרד, או לכבות את האפשרות ״אופטימיזציה של אחסון Vernam״ כדי להוריד את כל המדיה למכשיר שלך.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">חלק מהמדיה שבחרת נוקתה מהמכשיר שלך בגלל שהאפשרות ״אופטימיזציה של אחסון Vernam״ מופעלת. אפשר לשמור כל פריט בנפרד, או לכבות את האפשרות ״אופטימיזציה של אחסון Vernam״ כדי להוריד את כל המדיה למכשיר שלך.</string>
@@ -106,6 +107,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">עבור אנשי קשר שהחיבור אליהם נעשה באמצעות מספר טלפון, Vernam יכולה לאשר אוטומטית שהחיבור מאובטח באמצעות תהליך הנקרא שקיפות מפתחות. לאבטחה נוספת, עדיין ניתן לאמת חיבורים ידנית באמצעות קוד QR או מספר בטיחות.</string>
     <string name="HelpFragment__signal_android_support_request">בקשת תמיכה של Vernam Android</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">הגשת יומן ניפוי באגים של Vernam Android</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">אפליקציות עוזרי AI כמו Gemini יכולות לסרוק את התוכן שלך ב–Vernam. כדי למנוע זאת, אבטחת מסך הופעלה. זה ישבית גם את צילומי המסך.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">אם האפשרות תכובה, עוזרי AI כמו Google Gemini עשויים לסרוק תוכן ב-Vernam ולהשתמש בו לתכונות שייתכן שאינן פרטיות.</string>
     <string name="preferences__donate_to_signal">ביצוע תרומה ל–Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">משתמשים ב–Vernam כדי לשלוח ולקבל MobileCoin, מטבע דיגיטלי חדש ממוקד פרטיות. אפשר להפעיל כדי להתחיל.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">לא תוכל לשלוח או לקבל MobileCoin ב־Vernam אם תבטל הפעלת תשלומים.</string>

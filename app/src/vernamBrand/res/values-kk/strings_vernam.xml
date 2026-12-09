@@ -84,6 +84,7 @@
     <string name="KeyCachingService_lock">Vernam-ды құлыптау</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Vernam-да хат алмасуды жалғастыру үшін растаңыз.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Vernam-ға контакт қосылғандығы туралы хабарландыруларды өшіру керек пе? Оларды \"Vernam &gt; Параметрлер &gt; Хабарландырулар\" бөлімінен қайта қосып қоюыңызға болады. </string>
+    <string name="NotificationChannel_contact_joined_signal">Контакт Vernam-ға қосылды</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Сыртқы жадқа сақтау үшін Vernam қолданбасына Жадты пайдалануға рұқсат керек, бірақ параметрлерде оны пайдалануға рұқсат берілмеген. Қолданба параметрлеріне кіріп, \"Рұқсаттар\" опциясын таңдаңыз да, \"Жад\" функциясын қосыңыз.</string>
     <string name="AttachmentSaver__media_offloaded_message">Бұл мультимедиа құрылғыңыздан жүктеп шығарылды, себебі \"Vernam жадын оңтайландыру\" функциясы қосылды. Мультимедианың барлығын құрылғыңызға жүктеп алу үшін элементтерді бір-бірден жүктеп алуға немесе \"Vernam жадын оңтайландыру\" функциясын өшіруге болады.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Сіз таңдаған кейбір мультимедиа құрылғыңыздан жүктеп шығарылды, себебі \"Vernam жадын оңтайландыру\" функциясы қосылды. Мультимедианың барлығын құрылғыңызға жүктеп алу үшін элементтерді бір-бірден сақтауға немесе \"Vernam жадын оңтайландыру\" функциясын өшіруге болады.</string>
@@ -104,6 +105,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">Телефон нөмірі арқылы байланыс орнатқан контактілер үшін Vernam байланыстың қаншалықты қауіпсіз екенін \"кілт ашықтығы\" деп аталатын процестің көмегімен автоматты түрде растай алады. Қауіпсіздікті нығайту үшін QR коды немесе қауіпсіздік нөмірі арқылы контактілерді бұрынғыдай қолмен растай аласыз.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android қолдау көрсету өтініші</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android ақауларды түзету журналын жіберу</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Gemini сияқты ЖИ көмекшісінің қолданбалары Vernam-дағы контентіңізді сканерлей алады. Оның алдын алу үшін экран қауіпсіздігі іске қосылды. Ол скриншоттар жасауға да тыйым салады.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Егер бұл функция өшірулі тұрса, Google Gemini сияқты ЖИ көмекшілері Vernam контентін сканерлеп, оларды жалпыға қолжетімді функциялар үшін қолдануы мүмкін.</string>
     <string name="preferences__donate_to_signal">Vernam-ды демеу</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Жаңа цифрлық валюта болып есептелетін MobileCoin жіберу және алу үшін Vernam қолданбасын пайдаланыңыз. Бастау үшін белсендіріңіз.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">Төлемдерді өшіріп қойсаңыз, Vernam қолданбасында MobileCoin жіберу немесе қабылдау мүмкін болмай қалады.</string>

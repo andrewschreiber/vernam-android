@@ -87,6 +87,7 @@
     <string name="KeyCachingService_lock">Cuir Vernam faoi ghlas</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">Fíoraigh chun leanúint le cur teachtaireachtaí ar Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">Ar mhúch tú na fógraí gur thosaigh teagmhálaithe ag baint feidhm as Vernam? Is féidir leat iad a chumasú arís i Vernam &gt; Socruithe &gt; Fógraí.</string>
+    <string name="NotificationChannel_contact_joined_signal">Chuaigh an teagmhálaí isteach in Vernam</string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">Tá Cead stórála ag teastáil ó Vernam chun sábháil chuig stóras seachtrach, ach diúltaíodh go buan dó. Lean ar aghaidh chuig socruithe na haipe, roghnaigh \"Ceadanna\" agus cumasaigh \"Stóras\".</string>
     <string name="AttachmentSaver__media_offloaded_message">Baineadh na meáin seo de do ghléas toisc go bhfuil \"Barrfheabhsaigh stóras Vernam\" casta air. Is féidir leat míreanna a íoslódáil ceann ar cheann, nó \"Barrfheabhsaigh stóras Vernam\" a chasadh as chun na meáin uile a íoslódáil chuig do ghléas.</string>
     <string name="AttachmentSaver__some_media_offloaded_message">Rinneadh cuid de na meáin a roghnaigh tú a bhaint de do ghléas toisc go bhfuil \"Barrfheabhsaigh stóras Vernam\" casta air. Is féidir leat míreanna a shábháil ceann ar cheann, nó \"Barrfheabhsaigh stóras Vernam\" a chasadh as chun na meáin uile a íoslódáil chuig do ghléas.</string>
@@ -107,6 +108,8 @@
     <string name="VerifyAutomaticallyEducationSheet__body">I gcás teagmhálaithe lena bhfuil tú nasctha le huimhir ghutháin, is féidir le Vernam slánú an naisc a dheimhniú go huathoibríoch agus próiseas ar a dtugtar trédhearcacht eochracha in úsáid. Mar shlánú sa bhreis, Is féidir leat naisc a fhíorú de láimh fós agus cód QR nó uimhir shábháilteachta in úsáid.</string>
     <string name="HelpFragment__signal_android_support_request">Iarratas ar Thacaíocht Android Vernam</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Cur Isteach Loga Dífhabhtaithe Android Vernam</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Tá aipeanna cúntóra IS, amhail Gemini, in ann d\'ábhar Vernam a scanadh. Le cosc a chur air sin, cumasaíodh slándáil scáileáin. Díchumasófar seatanna scáileáin leis sin freisin.</string>
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Má chastar as í, d\'fhéadfadh sé ceadú do chúntóirí IS, amhail Google Gemini, ábhar Vernam a scanadh agus é a úsáid do ghnéithe nach mbeadh príobháideach, b\'fhéidir.</string>
     <string name="preferences__donate_to_signal">Tabhair airgead do Vernam</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Úsáid Vernam le MobileCoin a sheoladh agus a fháil, airgeadra digiteach úrnua atá dírithe ar phríobháideachas. Gníomhachtaigh le tosú air.</string>
     <string name="PaymentsHomeFragment__you_will_not_be_able_to_send">You will not be able to send or receive Mobilecoin in Vernam if you deactivate payments.</string>

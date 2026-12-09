@@ -44,6 +44,7 @@
     <string name="KeyCachingService_lock">Vernam ஐ பூட்டு</string>
     <string name="MessageNotifier_verify_to_continue_messaging_on_signal">செய்தியைத் தொடர சரிபார்க்கவும் Vernam.</string>
     <string name="TurnOffContactJoinedNotificationsActivity__turn_off_contact_joined_signal">இணைந்த சிக்னல் Vernam அறிவிப்புகளை முடக்குவதா? அமைப்புகள் மற்றும் அறிவிப்புகளுக்குச் சென்று அவற்றை Vernam settings சிக்னலில் மீண்டும் இயக்கலாம்.</string>
+    <string name="NotificationChannel_contact_joined_signal">தொடர்பு Vernam இல் இணைந்தது </string>
     <string name="AttachmentSaver__signal_needs_the_storage_permission_in_order_to_write_to_external_storage_but_it_has_been_permanently_denied">வெளிப்புற சேமிப்பகத்தில் சேமிக்க Vernam சேமிப்பக அனுமதி தேவை, ஆனால் அது நிரந்தரமாக மறுக்கப்பட்டது. பயன்பாடு அமைப்புகளைத் தொடரவும், \"அனுமதிகள்\" என்பதைத் தேர்ந்தெடுத்து, \"சேமிப்பகத்தை\" இயக்கவும்.</string>
     <string name="SingleRecipientNotificationBuilder_signal">Vernam</string>
     <string name="LoggedOutNotification_you_have_been_logged_out">இந்த டிவைஸில் Vernam இல் இருந்து வெளியேறிவிட்டீர்கள்.</string>
@@ -53,6 +54,7 @@
     <string name="BubbleOptOutTooltip__description">பபிள்ஸ் என்பது Android அம்சமாகும், இதை நீங்கள் Vernam சாட்களுக்கு முடக்கப் பயன்படுத்தலாம்.</string>
     <string name="HelpFragment__signal_android_support_request">Vernam Android ஆதரவு கோரிக்கை</string>
     <string name="DebugLogsPromptDialogFragment__signal_android_support_request">Vernam Android பிழைத்திருத்த பதிவு சமர்ப்பிப்பு</string>
+    <string name="AssistantScreenSecurityBottomSheet__body">Gemini போன்ற AI அசிஸ்டெண்ட் செயலிகள் உங்கள் Vernam உள்ளடக்கத்தை ஸ்கேன் செய்யலாம். இதைத் தடுக்க, திரை பாதுகாப்பு இயக்கப்பட்டது. இது ஸ்கிரீன்ஷாட்களையும் முடக்கும்.</string>
     <string name="preferences__donate_to_signal">Vernamக்கு நன்கொடை அளிக்கவும்</string>
     <string name="PaymentsHomeFragment__use_signal_to_send_and_receive">Vernam ஐ பயன்படுத்தி MobileCoin அனுப்பலாம் மற்றும் பெறலாம். இது ஒரு புதிய தனியுரிமை சார்ந்த டிஜிட்டல் நாணயம். தொடங்குவதற்கு செயல்படுத்தவும்.</string>
     <string name="PaymentsHomeFragment__you_can_use_signal_to_send_and">MobileCoinஐ அனுப்பவும் பெறவும் நீங்கள் Vernamஐப் பயன்படுத்தலாம். அனைத்து பேமெண்ட்களும் MobileCoins மற்றும் MobileCoin Wallet செயலியின் விதிமுறைகளுக்கு உட்பட்டது. நீங்கள் சில சிக்கல்களைச் சந்திக்க நேரிடலாம் மற்றும் நீங்கள் இழக்கக்கூடிய கட்டணங்களை அல்லது நிலுவைகளை மீட்டெடுக்க முடியாது. </string>
