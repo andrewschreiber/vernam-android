@@ -2875,7 +2875,7 @@ class ConversationFragment :
     return when (SignalStore.settings.mediaKeyboardMode) {
       MediaKeyboardMode.EMOJI -> MediaKeyboardTab.EMOJI
       MediaKeyboardMode.STICKER -> MediaKeyboardTab.STICKER
-      MediaKeyboardMode.GIF -> if (RemoteConfig.gifSearchAvailable) MediaKeyboardTab.GIF else MediaKeyboardTab.STICKER
+      MediaKeyboardMode.GIF -> if (RemoteConfig.gifSearchAvailable && im.vernam.VernamFeatures.GIF_SEARCH) MediaKeyboardTab.GIF else MediaKeyboardTab.STICKER
     }
   }
 

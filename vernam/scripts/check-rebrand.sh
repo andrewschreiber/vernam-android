@@ -79,8 +79,10 @@ if grep -nE 'android:name="com\.google\.android\.geo\.API_KEY"|manifestPlacehold
      app/src/main/AndroidManifest.xml app/build.gradle.kts; then
   bad "the Maps key wiring is back"
 fi
-grep -q 'val gifSearchAvailable: Boolean get() = false' lib/remote-config/src/main/java/org/signal/remoteconfig/RemoteConfig.kt \
-  || bad "RemoteConfig.gifSearchAvailable is not forced off (the GIF tab would call Giphy with no key)"
+grep -q -- '- MediaKeyboardTab.GIF, // VERNAM' app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ChatScreen.kt \
+  || bad "ChatScreen no longer drops the GIF tab (it would call Giphy with no key)"
+grep -q 'im.vernam.VernamFeatures.GIF_SEARCH' app/src/main/java/org/thoughtcrime/securesms/giph/ui/GiphyActivity.java \
+  || bad "GiphyActivity no longer checks VernamFeatures.GIF_SEARCH"
 if grep -vE '^\s*//' app/src/main/java/org/thoughtcrime/securesms/conversation/AttachmentKeyboard.java | grep -q 'AttachmentKeyboardButton.LOCATION'; then
   bad "the attachment keyboard lists the location picker again (no Maps key)"
 fi

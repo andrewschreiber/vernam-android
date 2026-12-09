@@ -1164,7 +1164,11 @@ object RemoteConfig {
   /** Whether the in-app GIF search is available for use.  */
   @JvmStatic
   @get:JvmName("gifSearchAvailable")
-  val gifSearchAvailable: Boolean get() = false // VERNAM: no Giphy key, so no GIF search (VernamFeatures.GIF_SEARCH). Upstream: by remoteBoolean("global.gifSearch", true)
+  val gifSearchAvailable: Boolean by remoteBoolean(
+    key = "global.gifSearch",
+    defaultValue = true,
+    hotSwappable = true
+  )
 
   /** Allow media converters to remux audio instead of transcoding it.  */
   @JvmStatic

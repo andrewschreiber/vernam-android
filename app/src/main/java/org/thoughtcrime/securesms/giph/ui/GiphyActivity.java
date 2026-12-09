@@ -53,7 +53,7 @@ public class GiphyActivity extends PassphraseRequiredActivity {
 
   @Override
   public void onCreate(Bundle bundle, boolean ready) {
-    if (!RemoteConfig.gifSearchAvailable()) {
+    if (!RemoteConfig.gifSearchAvailable() || !im.vernam.VernamFeatures.GIF_SEARCH) { // VERNAM: no Giphy key
       finish();
       return;
     }

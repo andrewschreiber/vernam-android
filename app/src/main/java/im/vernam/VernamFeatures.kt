@@ -11,8 +11,9 @@ package im.vernam
  * - MobileCoin payments: `PaymentsValues.paymentsAvailability` reports `DISABLED_REMOTELY`, which
  *   hides the payments menu and the send-payment action.
  * - GIF search needs a Giphy API key. Upstream's belongs to Signal, so the build config holds none.
- *   Hook: `RemoteConfig.gifSearchAvailable` (in `lib/remote-config`, which cannot see this object,
- *   so it returns a literal false). It hides the GIF tab of the media keyboard and GiphyActivity.
+ *   Hooks: `ChatScreen` drops the GIF tab from the media keyboard, `ConversationFragment` does not
+ *   offer it as the remembered tab, and `GiphyActivity` closes itself. (`RemoteConfig.gifSearchAvailable`
+ *   stays upstream's: the media-keyboard tests mock it, and a lib module cannot see this object.)
  * - The location picker needs Google Maps. Signal's key is for Signal's package, so the manifest
  *   holds none. Hook: the attachment keyboard no longer lists `AttachmentKeyboardButton.LOCATION`.
  * - Paid backups (Google Play billing) need no hook: upstream enables billing only when

@@ -160,7 +160,7 @@ fun ChatScreen(
             MediaKeyboard(
               repository = mediaKeyboardRepository,
               onAction = onMediaKeyboardAction,
-              tabs = mediaKeyboardTabs,
+              tabs = (mediaKeyboardTabs ?: MediaKeyboardTab.entries.toSet()) - MediaKeyboardTab.GIF, // VERNAM: no GIF tab without a Giphy key (VernamFeatures.GIF_SEARCH)
               initialTab = mediaKeyboardInitialTab
             )
           }
