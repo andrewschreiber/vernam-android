@@ -42,6 +42,12 @@ val possibleHotfixVersions = (0 until maxHotfixVersions).toList().filter { it % 
 // Nightly tags look like v8.33.0-nightly-1767-3: the canonical version code of the tagged commit, then a build number from 0 to 9 that resets with it.
 val nightlyTagRegex = Regex("^v\\d+\\.\\d+\\.\\d+-nightly-(\\d+)-(\\d)$")
 
+// VERNAM: release signing as in Mes (<mes>/docs/release/android.md). VERNAM_ANDROID_SIGNING names a
+// properties file outside the repo (storeFile, storePassword, keyAlias, keyPassword), kept under
+// ~/.vernam-android/ and never committed. Without it a release build has no signing
+// config and stays unsigned; there is no fallback to the debug key.
+val vernamSigningPropsFile: File? = System.getenv("VERNAM_ANDROID_SIGNING")?.let { File(it) }?.takeIf { it.isFile }
+
 val debugKeystorePropertiesProvider: Provider<Properties> = providers.of(PropertiesFileValueSource::class.java) {
   parameters.file.set(rootProject.layout.projectDirectory.file("keystore.debug.properties"))
 }
@@ -91,7 +97,8 @@ val selectableVariants = listOf(
   "websiteProdSpinner",
   "websiteProdRelease",
   "githubProdSpinner",
-  "githubProdRelease"
+  "githubProdRelease",
+  "githubProdDebug" // VERNAM: the Vernam dev variant (no updater, not Play; VERNAM.md, Build)
 )
 
 // Wire 5.x iterates Android source sets and expects matching Kotlin source sets.
@@ -183,6 +190,17 @@ android {
     }
   }
 
+  // VERNAM: see vernamSigningPropsFile above.
+  vernamSigningPropsFile?.let { propsFile ->
+    val p = Properties().apply { propsFile.inputStream().use { load(it) } }
+    signingConfigs.create("vernamRelease") {
+      storeFile = file(p.getProperty("storeFile"))
+      storePassword = p.getProperty("storePassword")
+      keyAlias = p.getProperty("keyAlias")
+      keyPassword = p.getProperty("keyPassword")
+    }
+  }
+
   testOptions {
     execution = "ANDROIDX_TEST_ORCHESTRATOR"
 
@@ -203,6 +221,9 @@ android {
   }
 
   sourceSets {
+    // VERNAM: user-visible app-name strings rebranded by an overlay (vernam/scripts/rebrand-strings.py)
+    listOf("play", "website", "github", "nightly").forEach { maybeCreate(it).res.directories += "src/vernamBrand/res" }
+
     getByName("test") {
       java.directories += "$projectDir/src/testShared"
     }
@@ -257,6 +278,10 @@ android {
     versionCode = (canonicalVersionCode * maxHotfixVersions) + possibleHotfixVersions[currentHotfixVersion]
     versionName = canonicalVersionName
 
+    // VERNAM: a separate app that installs next to Signal (upstream: the namespace,
+    // org.thoughtcrime.securesms). The namespace stays, so R and BuildConfig keep their package.
+    applicationId = "im.vernam.android"
+
     if (isInstrumentationTestRun) {
       applicationIdSuffix = ".test_run"
     }
@@ -265,7 +290,7 @@ android {
     targetSdk = libs.versions.targetSdk.get().toInt()
 
     vectorDrawables.useSupportLibrary = true
-    project.ext.set("archivesBaseName", "Signal")
+    project.ext.set("archivesBaseName", "Vernam") // VERNAM (upstream: Signal)
 
     manifestPlaceholders["mapsKey"] = "AIzaSyCSx9xea86GwDKGznCAULE9Y5a8b-TfN9U"
 
@@ -322,7 +347,7 @@ android {
     buildConfigField("boolean", "LINK_DEVICE_UX_ENABLED", "false")
 
     ndk {
-      abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+      abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64") // VERNAM: no x86; libvernam_ffi.so is built for these three (upstream: also x86)
     }
     resourceConfigurations += listOf()
 
@@ -330,7 +355,7 @@ android {
       abi {
         isEnable = !project.hasProperty("generateBaselineProfile")
         reset()
-        include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+        include("armeabi-v7a", "arm64-v8a", "x86_64") // VERNAM: no x86 (upstream: also x86)
         isUniversalApk = true
       }
     }
@@ -382,6 +407,7 @@ android {
 
     getByName("release") {
       isMinifyEnabled = true
+      signingConfigs.findByName("vernamRelease")?.let { signingConfig = it } // VERNAM: only the Vernam release key
       proguardFiles(*buildTypes["debug"].proguardFiles.toTypedArray())
       buildConfigField("String", "BUILD_VARIANT_TYPE", "\"Release\"")
     }
@@ -452,7 +478,6 @@ android {
   productFlavors {
     create("play") {
       dimension = "distribution"
-      isDefault = true
       buildConfigField("boolean", "MANAGES_APP_UPDATES", "false")
       buildConfigField("String", "APK_UPDATE_MANIFEST_URL", "null")
       buildConfigField("String", "BUILD_DISTRIBUTION_TYPE", "\"play\"")
@@ -460,13 +485,15 @@ android {
 
     create("website") {
       dimension = "distribution"
-      buildConfigField("boolean", "MANAGES_APP_UPDATES", "true")
-      buildConfigField("String", "APK_UPDATE_MANIFEST_URL", "\"https://updates.signal.org/android/latest.json\"")
+      // VERNAM: never offer a Signal APK as an update. TODO(andrew): a Vernam update manifest.
+      buildConfigField("boolean", "MANAGES_APP_UPDATES", "false")
+      buildConfigField("String", "APK_UPDATE_MANIFEST_URL", "null")
       buildConfigField("String", "BUILD_DISTRIBUTION_TYPE", "\"website\"")
     }
 
     create("github") {
       dimension = "distribution"
+      isDefault = true // VERNAM: the default distribution (upstream: play)
       buildConfigField("boolean", "MANAGES_APP_UPDATES", "false")
       buildConfigField("String", "APK_UPDATE_MANIFEST_URL", "null")
       buildConfigField("String", "BUILD_DISTRIBUTION_TYPE", "\"github\"")
@@ -731,6 +758,8 @@ dependencies {
   implementation(project(":feature:media-keyboard"))
   implementation(project(":feature:media-overview"))
   implementation(project(":feature:registration"))
+
+  implementation(project(":vernam")) // VERNAM: the one-time-pad module
 
   implementation(libs.androidx.fragment.ktx)
   implementation(libs.androidx.appcompat)
