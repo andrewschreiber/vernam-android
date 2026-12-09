@@ -275,7 +275,11 @@ android {
     if (currentHotfixVersion >= maxHotfixVersions) {
       throw AssertionError("Hotfix version offset is too large!")
     }
-    versionCode = (canonicalVersionCode * maxHotfixVersions) + possibleHotfixVersions[currentHotfixVersion]
+    // VERNAM: a release build passes -PvernamVersionCode=<n> (vernam/scripts/release.mjs, from 1000001).
+    // Upstream's scheme gives 178601, below the Molly fork's 178602 that has the same application id, so
+    // a release must not use it. Debug builds keep upstream's value.
+    versionCode = providers.gradleProperty("vernamVersionCode").map { it.toInt() }
+      .orElse((canonicalVersionCode * maxHotfixVersions) + possibleHotfixVersions[currentHotfixVersion]).get()
     versionName = canonicalVersionName
 
     // VERNAM: a separate app that installs next to Signal (upstream: the namespace,
