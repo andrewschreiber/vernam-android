@@ -43,7 +43,7 @@ import org.thoughtcrime.securesms.qr.QrCrosshair
 import org.thoughtcrime.securesms.util.DynamicTheme
 
 /**
- * Scans the receiver's pad-transfer QR code (`vernam-xfer:1:...`, SPEC-v0 5.1) with the app's
+ * Scans the receiver's pad-transfer QR code (`vernam-xfer:2:...`, SPEC-v0 5.1) with the app's
  * CameraX QR scanner. Any other QR code is ignored. The result text holds the pairing secret: it
  * is passed back in memory and never logged.
  */
@@ -127,7 +127,7 @@ class VernamQrScanActivity : AppCompatActivity() {
     }
   }
 
-  /** Result: the scanned `vernam-xfer:1:` text, or null. */
+  /** Result: the scanned `vernam-xfer:2:` text, or null. */
   class Contract : ActivityResultContract<Unit, String?>() {
     override fun createIntent(context: Context, input: Unit): Intent = Intent(context, VernamQrScanActivity::class.java)
 
@@ -136,7 +136,7 @@ class VernamQrScanActivity : AppCompatActivity() {
   }
 
   companion object {
-    private const val PREFIX = "vernam-xfer:1:"
+    private const val PREFIX = "vernam-xfer:2:"
     private const val EXTRA_TEXT = "vernam_qr_text"
   }
 }

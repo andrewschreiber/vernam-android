@@ -834,6 +834,10 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_vernam_ffi_checksum_func_send_pad_qr(
     ): Int
+    external fun uniffi_vernam_ffi_checksum_func_transfer_address_allowed(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_transfer_address_scope(
+    ): Int
     external fun uniffi_vernam_ffi_checksum_func_wifi_hint(
     ): Int
     external fun uniffi_vernam_ffi_checksum_func_write_courier(
@@ -875,6 +879,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_vernam_ffi_checksum_method_pendingpad_entropy_grade(
     ): Int
     external fun uniffi_vernam_ffi_checksum_method_pendingpad_pad_id(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_method_pendingpad_route(
     ): Int
     external fun uniffi_vernam_ffi_checksum_method_pendingpad_total_len(
     ): Int
@@ -1103,6 +1109,8 @@ external fun uniffi_vernam_ffi_fn_method_pendingpad_entropy_grade(`ptr`: Long,un
 ): RustBuffer.ByValue
 external fun uniffi_vernam_ffi_fn_method_pendingpad_pad_id(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
 ): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_method_pendingpad_route(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
 external fun uniffi_vernam_ffi_fn_method_pendingpad_total_len(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
 ): Long
 external fun uniffi_vernam_ffi_fn_method_pendingpad_verify(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
@@ -1309,6 +1317,10 @@ external fun uniffi_vernam_ffi_fn_func_send_pad_code(`code`: RustBuffer.ByValue,
 ): Long
 external fun uniffi_vernam_ffi_fn_func_send_pad_qr(`qrText`: RustBuffer.ByValue,`source`: Long,`setup`: RustBuffer.ByValue,`options`: RustBuffer.ByValue,`vault`: Long,`progress`: Long,uniffi_out_err: UniffiRustCallStatus, 
 ): Long
+external fun uniffi_vernam_ffi_fn_func_transfer_address_allowed(`ip`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Byte
+external fun uniffi_vernam_ffi_fn_func_transfer_address_scope(`ip`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
 external fun uniffi_vernam_ffi_fn_func_wifi_hint(`ssid`: RustBuffer.ByValue,`passphrase`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
 ): RustBuffer.ByValue
 external fun uniffi_vernam_ffi_fn_func_write_courier(`path`: RustBuffer.ByValue,`qrText`: RustBuffer.ByValue,`source`: Long,`setup`: RustBuffer.ByValue,`vault`: Long,`progress`: Long,uniffi_out_err: UniffiRustCallStatus, 
@@ -1500,13 +1512,13 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if (lib.uniffi_vernam_ffi_checksum_func_qr_wifi_hint() != 53933) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_vernam_ffi_checksum_func_read_courier() != 40107) {
+    if (lib.uniffi_vernam_ffi_checksum_func_read_courier() != 63152) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_func_read_courier_observed() != 10217) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_vernam_ffi_checksum_func_read_device_courier() != 20912) {
+    if (lib.uniffi_vernam_ffi_checksum_func_read_device_courier() != 62675) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_func_send_device_code() != 56271) {
@@ -1515,19 +1527,25 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if (lib.uniffi_vernam_ffi_checksum_func_send_device_qr() != 23290) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_vernam_ffi_checksum_func_send_pad_code() != 60233) {
+    if (lib.uniffi_vernam_ffi_checksum_func_send_pad_code() != 35190) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_func_send_pad_qr() != 22751) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if (lib.uniffi_vernam_ffi_checksum_func_transfer_address_allowed() != 51551) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_transfer_address_scope() != 3413) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if (lib.uniffi_vernam_ffi_checksum_func_wifi_hint() != 38550) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_vernam_ffi_checksum_func_write_courier() != 5499) {
+    if (lib.uniffi_vernam_ffi_checksum_func_write_courier() != 1118) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_vernam_ffi_checksum_func_write_device_courier() != 48524) {
+    if (lib.uniffi_vernam_ffi_checksum_func_write_device_courier() != 14972) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_method_calibrator_add_frame() != 16554) {
@@ -1582,6 +1600,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_method_pendingpad_pad_id() != 30739) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_method_pendingpad_route() != 21528) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_method_pendingpad_total_len() != 39741) {
@@ -1770,10 +1791,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if (lib.uniffi_vernam_ffi_checksum_constructor_receiverpairing_from_bytes() != 14294) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_vernam_ffi_checksum_constructor_receiverpairing_new() != 23367) {
+    if (lib.uniffi_vernam_ffi_checksum_constructor_receiverpairing_new() != 17599) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_vernam_ffi_checksum_constructor_transferlistener_bind() != 53147) {
+    if (lib.uniffi_vernam_ffi_checksum_constructor_transferlistener_bind() != 63679) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_method_decryptkeeper_keep() != 9361) {
@@ -4144,6 +4165,13 @@ public interface PendingPadInterface {
     
     fun `padId`(): kotlin.ByteArray
     
+    /**
+     * The TCP connection the pad came over (`None` for a courier file). The app labels a
+     * transfer "wired" only when `local_address` belongs to a wired or USB interface
+     * (SPEC-v0 5.12); the scope alone does not prove a cable.
+     */
+    fun `route`(): TransferRoute?
+    
     fun `totalLen`(): kotlin.ULong
     
     fun `verify`(): VerifyCode
@@ -4306,6 +4334,24 @@ open class PendingPad: Disposable, AutoCloseable, PendingPadInterface
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vernam_ffi_fn_method_pendingpad_pad_id(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The TCP connection the pad came over (`None` for a courier file). The app labels a
+     * transfer "wired" only when `local_address` belongs to a wired or USB interface
+     * (SPEC-v0 5.12); the scope alone does not prove a cable.
+     */override fun `route`(): TransferRoute? {
+            return FfiConverterOptionalTypeTransferRoute.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_method_pendingpad_route(
         it,
         _status)
 }
@@ -4878,8 +4924,10 @@ open class ReceiverPairing: Disposable, AutoCloseable, ReceiverPairingInterface
         this.cleanable = null
     }
     /**
-     * `hints`: `ip:port` literals of the listener (IPv6 as `[addr]:port`), and optionally one
-     * [`wifi_hint`]; may be empty for a courier-only pairing.
+     * `hints`: `ip:port` literals of the listener (IPv6 as `[addr]:port`, no `%zone`), and
+     * optionally one [`wifi_hint`]; may be empty. Each address must be local
+     * ([`transfer_address_allowed`]), else `NotLocal`. Advertise only Wi-Fi, hotspot and
+     * wired interfaces, never a VPN or cellular one (SPEC-v0 5.11).
      */
     constructor(`hints`: List<kotlin.String>) :
         this(UniffiWithHandle, 
@@ -5172,8 +5220,9 @@ public object FfiConverterTypeReceiverPairing: FfiConverter<ReceiverPairing, Lon
 
 
 /**
- * A TCP listener for one incoming transfer at a time (LAN, hotspot, USB tethering, or an
+ * A TCP listener for one incoming transfer at a time (LAN, hotspot, a cable, or an
  * `adb forward` / `usbmuxd` tunnel). Every byte on the wire is authenticated ciphertext.
+ * Only local peers are accepted (SPEC-v0 5.11); others are closed at once.
  */
 public interface TransferListenerInterface {
     
@@ -5228,8 +5277,9 @@ public interface TransferListenerInterface {
 }
 
 /**
- * A TCP listener for one incoming transfer at a time (LAN, hotspot, USB tethering, or an
+ * A TCP listener for one incoming transfer at a time (LAN, hotspot, a cable, or an
  * `adb forward` / `usbmuxd` tunnel). Every byte on the wire is authenticated ciphertext.
+ * Only local peers are accepted (SPEC-v0 5.11); others are closed at once.
  */
 open class TransferListener: Disposable, AutoCloseable, TransferListenerInterface
 {
@@ -5477,7 +5527,9 @@ open class TransferListener: Disposable, AutoCloseable, TransferListenerInterfac
     companion object {
         
     /**
-     * Binds `address`, for example `0.0.0.0:0` (any interface, a free port).
+     * Binds `address` (an IP literal and a port), for example `0.0.0.0:0` (any interface, a
+     * free port) or a wired interface's `169.254.x.y:0`. A specific address must be local
+     * (else `NotLocal`). Whatever the bind, a connection from a non-local peer is dropped.
      */
     @Throws(TransferException::class) fun `bind`(`address`: kotlin.String): TransferListener {
             return FfiConverterTypeTransferListener.lift(
@@ -8401,6 +8453,13 @@ data class TransferOptions (
      * its pad directory one chunk at a time, so this bounds disk use, not memory.
      */
     var `maxPadLen`: kotlin.ULong = 8589934592uL 
+    , 
+    /**
+     * Sender: interface indexes (Android `NetworkInterface.getIndex()`, iOS
+     * `if_nametoindex`) to try for an IPv6 link-local hint (`fe80::/10`), which carries no
+     * scope. Pass the wired interface for a cable transfer. Empty: such hints are skipped.
+     */
+    var `linkLocalScopes`: List<kotlin.UInt> = listOf() 
     
 ){
     
@@ -8421,6 +8480,7 @@ public object FfiConverterTypeTransferOptions: FfiConverterRustBuffer<TransferOp
             FfiConverterUInt.read(buf),
             FfiConverterUInt.read(buf),
             FfiConverterULong.read(buf),
+            FfiConverterSequenceUInt.read(buf),
         )
     }
 
@@ -8428,7 +8488,8 @@ public object FfiConverterTypeTransferOptions: FfiConverterRustBuffer<TransferOp
             FfiConverterUInt.allocationSize(value.`connectTimeoutMs`) +
             FfiConverterUInt.allocationSize(value.`ioTimeoutMs`) +
             FfiConverterUInt.allocationSize(value.`acceptTimeoutMs`) +
-            FfiConverterULong.allocationSize(value.`maxPadLen`)
+            FfiConverterULong.allocationSize(value.`maxPadLen`) +
+            FfiConverterSequenceUInt.allocationSize(value.`linkLocalScopes`)
     )
 
     override fun write(value: TransferOptions, buf: ByteBuffer) {
@@ -8436,6 +8497,63 @@ public object FfiConverterTypeTransferOptions: FfiConverterRustBuffer<TransferOp
             FfiConverterUInt.write(value.`ioTimeoutMs`, buf)
             FfiConverterUInt.write(value.`acceptTimeoutMs`, buf)
             FfiConverterULong.write(value.`maxPadLen`, buf)
+            FfiConverterSequenceUInt.write(value.`linkLocalScopes`, buf)
+    }
+}
+
+
+
+/**
+ * The TCP connection a transfer used, for the "wired" label (SPEC-v0 5.12).
+ */
+data class TransferRoute (
+    /**
+     * This device's IP on the connection. Match it to an interface: "wired" only when that
+     * interface is a wired (Ethernet adapter) or USB one.
+     */
+    var `localAddress`: kotlin.String
+    , 
+    /**
+     * The peer's IP.
+     */
+    var `peerAddress`: kotlin.String
+    , 
+    /**
+     * The peer address's scope. `LinkLocal` is typical of a cable, but not proof of one.
+     */
+    var `scope`: AddressScope
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTransferRoute: FfiConverterRustBuffer<TransferRoute> {
+    override fun read(buf: ByteBuffer): TransferRoute {
+        return TransferRoute(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterTypeAddressScope.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TransferRoute) = (
+            FfiConverterString.allocationSize(value.`localAddress`) +
+            FfiConverterString.allocationSize(value.`peerAddress`) +
+            FfiConverterTypeAddressScope.allocationSize(value.`scope`)
+    )
+
+    override fun write(value: TransferRoute, buf: ByteBuffer) {
+            FfiConverterString.write(value.`localAddress`, buf)
+            FfiConverterString.write(value.`peerAddress`, buf)
+            FfiConverterTypeAddressScope.write(value.`scope`, buf)
     }
 }
 
@@ -8573,6 +8691,78 @@ public object FfiConverterTypeWrapKey: FfiConverterRustBuffer<WrapKey> {
             FfiConverterByteArray.write(value.`key`, buf)
     }
 }
+
+
+
+/**
+ * What an address can reach. Only `Loopback`, `Private`, `LinkLocal` and `UniqueLocal` may
+ * carry a transfer.
+ */
+
+enum class AddressScope {
+    
+    /**
+     * `127/8`, `::1` (tests, `adb forward`, `usbmuxd`). Allowed.
+     */
+    LOOPBACK,
+    /**
+     * RFC 1918, incl. the iOS hotspot `172.20.10.0/28` and USB tethering. Allowed.
+     */
+    PRIVATE,
+    /**
+     * `169.254/16`, `fe80::/10`: one link, typically a cable. Allowed.
+     */
+    LINK_LOCAL,
+    /**
+     * IPv6 `fc00::/7` (the Tailscale prefix excluded). Allowed.
+     */
+    UNIQUE_LOCAL,
+    /**
+     * Carrier-grade NAT `100.64/10` and the Tailscale IPv6 prefix. Refused.
+     */
+    OVERLAY,
+    /**
+     * Globally routable. Refused.
+     */
+    PUBLIC,
+    /**
+     * Multicast or broadcast. Refused.
+     */
+    MULTICAST,
+    /**
+     * `0.0.0.0` or `::`. Refused.
+     */
+    UNSPECIFIED,
+    /**
+     * Documentation, benchmarking and other reserved ranges. Refused.
+     */
+    RESERVED;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeAddressScope: FfiConverterRustBuffer<AddressScope> {
+    override fun read(buf: ByteBuffer) = try {
+        AddressScope.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: AddressScope) = 4UL
+
+    override fun write(value: AddressScope, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
 
 
 
@@ -11408,6 +11598,18 @@ sealed class TransferException: kotlin.Exception() {
     }
     
     /**
+     * An address outside the local-only policy (SPEC-v0 5.11): a QR or typed hint, or a bind
+     * address, that could reach the internet. Pads move only over a local link.
+     */
+    class NotLocal(
+        
+        val `address`: kotlin.String
+        ) : TransferException() {
+        override val message
+            get() = "address=${ `address` }"
+    }
+    
+    /**
      * No sender connected before the accept timeout.
      */
     class TimedOut(
@@ -11518,22 +11720,25 @@ public object FfiConverterTypeTransferError : FfiConverterRustBuffer<TransferExc
             9 -> TransferException.WeakKey()
             10 -> TransferException.NoRoute()
             11 -> TransferException.Spent()
-            12 -> TransferException.TimedOut()
-            13 -> TransferException.PadTooLarge(
+            12 -> TransferException.NotLocal(
+                FfiConverterString.read(buf),
+                )
+            13 -> TransferException.TimedOut()
+            14 -> TransferException.PadTooLarge(
                 FfiConverterULong.read(buf),
                 FfiConverterULong.read(buf),
                 )
-            14 -> TransferException.BadMeta(
+            15 -> TransferException.BadMeta(
                 FfiConverterString.read(buf),
                 )
-            15 -> TransferException.IdentityMismatch()
-            16 -> TransferException.Pad(
+            16 -> TransferException.IdentityMismatch()
+            17 -> TransferException.Pad(
                 FfiConverterString.read(buf),
                 )
-            17 -> TransferException.Source(
+            18 -> TransferException.Source(
                 FfiConverterString.read(buf),
                 )
-            18 -> TransferException.Internal(
+            19 -> TransferException.Internal(
                 FfiConverterString.read(buf),
                 )
             else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
@@ -11589,6 +11794,11 @@ public object FfiConverterTypeTransferError : FfiConverterRustBuffer<TransferExc
             is TransferException.Spent -> (
                 // Add the size for the Int that specifies the variant plus the size needed for all fields
                 4UL
+            )
+            is TransferException.NotLocal -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`address`)
             )
             is TransferException.TimedOut -> (
                 // Add the size for the Int that specifies the variant plus the size needed for all fields
@@ -11677,37 +11887,42 @@ public object FfiConverterTypeTransferError : FfiConverterRustBuffer<TransferExc
                 buf.putInt(11)
                 Unit
             }
-            is TransferException.TimedOut -> {
+            is TransferException.NotLocal -> {
                 buf.putInt(12)
+                FfiConverterString.write(value.`address`, buf)
+                Unit
+            }
+            is TransferException.TimedOut -> {
+                buf.putInt(13)
                 Unit
             }
             is TransferException.PadTooLarge -> {
-                buf.putInt(13)
+                buf.putInt(14)
                 FfiConverterULong.write(value.`totalLen`, buf)
                 FfiConverterULong.write(value.`max`, buf)
                 Unit
             }
             is TransferException.BadMeta -> {
-                buf.putInt(14)
+                buf.putInt(15)
                 FfiConverterString.write(value.`reason`, buf)
                 Unit
             }
             is TransferException.IdentityMismatch -> {
-                buf.putInt(15)
+                buf.putInt(16)
                 Unit
             }
             is TransferException.Pad -> {
-                buf.putInt(16)
+                buf.putInt(17)
                 FfiConverterString.write(value.`error`, buf)
                 Unit
             }
             is TransferException.Source -> {
-                buf.putInt(17)
+                buf.putInt(18)
                 FfiConverterString.write(value.`reason`, buf)
                 Unit
             }
             is TransferException.Internal -> {
-                buf.putInt(18)
+                buf.putInt(19)
                 FfiConverterString.write(value.`reason`, buf)
                 Unit
             }
@@ -12331,6 +12546,38 @@ public object FfiConverterOptionalTypePushTarget: FfiConverterRustBuffer<PushTar
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeTransferRoute: FfiConverterRustBuffer<TransferRoute?> {
+    override fun read(buf: ByteBuffer): TransferRoute? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTransferRoute.read(buf)
+    }
+
+    override fun allocationSize(value: TransferRoute?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTransferRoute.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TransferRoute?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTransferRoute.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalTypeWifiHint: FfiConverterRustBuffer<WifiHint?> {
     override fun read(buf: ByteBuffer): WifiHint? {
         if (buf.get().toInt() == 0) {
@@ -12353,6 +12600,38 @@ public object FfiConverterOptionalTypeWifiHint: FfiConverterRustBuffer<WifiHint?
         } else {
             buf.put(1)
             FfiConverterTypeWifiHint.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeAddressScope: FfiConverterRustBuffer<AddressScope?> {
+    override fun read(buf: ByteBuffer): AddressScope? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeAddressScope.read(buf)
+    }
+
+    override fun allocationSize(value: AddressScope?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeAddressScope.allocationSize(value)
+        }
+    }
+
+    override fun write(value: AddressScope?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeAddressScope.write(value, buf)
         }
     }
 }
@@ -12417,6 +12696,34 @@ public object FfiConverterOptionalTypeMollySocketLink: FfiConverterRustBuffer<Mo
         } else {
             buf.put(1)
             FfiConverterTypeMollySocketLink.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceUInt: FfiConverterRustBuffer<List<kotlin.UInt>> {
+    override fun read(buf: ByteBuffer): List<kotlin.UInt> {
+        val len = buf.getInt()
+        return List<kotlin.UInt>(len) {
+            FfiConverterUInt.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<kotlin.UInt>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterUInt.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<kotlin.UInt>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterUInt.write(it, buf)
         }
     }
 }
@@ -13082,7 +13389,8 @@ public object FfiConverterSequenceTypeColorPlane: FfiConverterRustBuffer<List<Co
     
 
         /**
-         * Reads a courier file for `pairing` (spent on success).
+         * Reads a courier file for `pairing` (spent on success). **Not for app UI** (see
+         * [`write_courier`]).
          */
     @Throws(TransferException::class) fun `readCourier`(`path`: kotlin.String, `pairing`: ReceiverPairing, `setup`: PadSetup, `options`: TransferOptions, `vault`: KeyVault, `progress`: TransferProgress): PendingPad {
             return FfiConverterTypePendingPad.lift(
@@ -13111,7 +13419,8 @@ public object FfiConverterSequenceTypeColorPlane: FfiConverterRustBuffer<List<Co
 
         /**
          * New linked device: reads a device-copy courier file for `pairing`. `setup` holds this
-         * account's identity key and the peer's (the same pair the primary uses).
+         * account's identity key and the peer's (the same pair the primary uses). **Not for app UI**
+         * (see [`write_courier`]).
          */
     @Throws(TransferException::class) fun `readDeviceCourier`(`path`: kotlin.String, `pairing`: ReceiverPairing, `setup`: PadSetup, `options`: TransferOptions, `vault`: KeyVault, `observer`: TransferObserver): PendingPad {
             return FfiConverterTypePendingPad.lift(
@@ -13157,6 +13466,7 @@ public object FfiConverterSequenceTypeColorPlane: FfiConverterRustBuffer<List<Co
 
         /**
          * Sends a pad with a 10-digit code (SPAKE2) to a receiver at one of `hints` (`ip:port`).
+         * Every hint must be a local address (else `NotLocal`, before any connection).
          */
     @Throws(TransferException::class) fun `sendPadCode`(`code`: kotlin.String, `hints`: List<kotlin.String>, `source`: PadSource, `setup`: PadSetup, `options`: TransferOptions, `vault`: KeyVault, `progress`: TransferProgress): PendingPad {
             return FfiConverterTypePendingPad.lift(
@@ -13185,6 +13495,34 @@ public object FfiConverterSequenceTypeColorPlane: FfiConverterRustBuffer<List<Co
     
 
         /**
+         * `true` when a transfer may use this IP literal (a local scope); `false` for any other
+         * address or text. Hints with such an address are refused by the core anyway.
+         */ fun `transferAddressAllowed`(`ip`: kotlin.String): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_transfer_address_allowed(
+    
+        FfiConverterString.lower(`ip`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * The scope of an IP literal (`192.168.1.2`, `fe80::1%en0`, `[fd00::1]`), or `None` if it is
+         * not one. Use it to pick which interface addresses go into the QR hints.
+         */ fun `transferAddressScope`(`ip`: kotlin.String): AddressScope? {
+            return FfiConverterOptionalTypeAddressScope.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_transfer_address_scope(
+    
+        FfiConverterString.lower(`ip`),_status)
+}
+    )
+    }
+    
+
+        /**
          * A Wi-Fi hint for [`ReceiverPairing::new`]'s `hints`, next to the `ip:port` hints. The TCP
          * client skips it; the sender's app reads it with [`qr_wifi_hint`] and joins that network
          * first. SSID 1-32 bytes, passphrase empty or 8-63 bytes.
@@ -13203,6 +13541,9 @@ public object FfiConverterSequenceTypeColorPlane: FfiConverterRustBuffer<List<Co
         /**
          * Writes a courier file (`*.vpadx`, ciphertext only) for the receiver whose QR was scanned.
          * The file is written through `<path>.part` and renamed when complete.
+         *
+         * **Not for app UI** (SPEC-v0 5.10, 5.11): never offer the file through a share sheet or any
+         * network path. Kept in the core for a later local-drive mode.
          */
     @Throws(TransferException::class) fun `writeCourier`(`path`: kotlin.String, `qrText`: kotlin.String, `source`: PadSource, `setup`: PadSetup, `vault`: KeyVault, `progress`: TransferProgress): PendingPad {
             return FfiConverterTypePendingPad.lift(
@@ -13217,7 +13558,7 @@ public object FfiConverterSequenceTypeColorPlane: FfiConverterRustBuffer<List<Co
 
         /**
          * Primary: writes linked device `device`'s copy as a courier file (ciphertext only) for
-         * the new device whose QR was scanned.
+         * the new device whose QR was scanned. **Not for app UI** (see [`write_courier`]).
          */
     @Throws(TransferException::class) fun `writeDeviceCourier`(`path`: kotlin.String, `qrText`: kotlin.String, `pad`: VernamPad, `device`: kotlin.UInt, `myIdentity`: kotlin.ByteArray, `peerIdentity`: kotlin.ByteArray, `progress`: TransferProgress): VerifyCode {
             return FfiConverterTypeVerifyCode.lift(
