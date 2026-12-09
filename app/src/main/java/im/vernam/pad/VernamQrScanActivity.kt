@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContract
@@ -45,7 +46,9 @@ import org.thoughtcrime.securesms.util.DynamicTheme
 /**
  * Scans the receiver's pad-transfer QR code (`vernam-xfer:2:...`, SPEC-v0 5.1) with the app's
  * CameraX QR scanner. Any other QR code is ignored. The result text holds the pairing secret: it
- * is passed back in memory and never logged.
+ * is passed back in memory and never logged. The window is FLAG_SECURE (research 17 B6): the
+ * camera preview shows the other phone's QR code, which is a secret, so no screenshot, screen
+ * recording or recents thumbnail may hold it.
  */
 class VernamQrScanActivity : AppCompatActivity() {
 
@@ -56,6 +59,7 @@ class VernamQrScanActivity : AppCompatActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
     setContent {
       SignalTheme(isDarkMode = DynamicTheme.isDarkTheme(LocalContext.current)) {
         var granted by remember { mutableStateOf(ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) }
