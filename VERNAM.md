@@ -30,15 +30,16 @@ reference: `vernam/README.md`.
 All of it compiles and the module's unit tests pass (section 6). None of it ran on a device.
 
 - **`:vernam` module** (45 files, byte copies except comments): the generated UniFFI bindings
-  (`im/vernam/ffi/vernam_ffi.kt`, core `e8ea55a` since 2026-12-09: the push contract, section 4; ported at `d42d5e6`), `KeystoreKeyVault` and the counters,
+  (`im/vernam/ffi/vernam_ffi.kt`, core `6aa0ac7` since 2026-12-09: local-only pad transfer and wire version 2, section 3c; before that `e8ea55a`, the push contract, section 4; ported at `d42d5e6`), `KeystoreKeyVault` and the counters,
   `VernamStorage` (`no_backup/vernam`), the carrier mapping (`VernamCarrier`, DataMessage field
   22094 and the `application/vnd.vernam.otp` file carrier), the pad-to-chat binding and linked
-  shares, pad budgets and dirs, transfer helpers (QR, code, hotspot, courier), the RAW camera
+  shares, pad budgets and dirs, transfer helpers (QR, code, hotspot; the courier was removed on
+  2026-12-09, section 3c), the RAW camera
   entropy hub, the push consent text and its contract test, the backup-exclusion rules, the
   launcher icon, UI strings (English), and the unit tests.
 - **Build wiring:** `include(":vernam")`, `implementation(project(":vernam"))`, JNA `5.18.1@aar`
   with its checksum in `gradle/verification-metadata.xml`, `vernam/scripts/sync-ffi.sh` and the
-  `FFI_REV` pin (`e8ea55a8a8974702cc74e71ed3e28bc57c31b573`), and the `preBuild` checks:
+  `FFI_REV` pin (`6aa0ac7f6ce9bdccdd4643d4be2f0eb2acc1555a`), and the `preBuild` checks:
   `checkVernamNative` (the `.so` files exist and were built at the pin), `checkVernamHooks` (the
   `VERNAM:` hook lines in upstream files, 62 entries with the push hooks) and the new
   `checkVernamNoSignalFcm` (section 4).
@@ -150,6 +151,36 @@ that object, to be raised with a Vernam release). It still matches the server pa
 `^Signal-(Android|Desktop|iOS)/([^ ]+)( (.+))?$` (unit test `VernamUserAgentTest`). The libsignal
 `Network` object takes the same string. I did not test it against Signal's servers; test the
 registration, message, attachment and remote-config paths with a test number before release.
+
+### 3c. Pad transfer: local links only, wired mode, no courier (2026-12-09)
+
+**Andrew's decision (2026-12-09):** pad material never crosses the internet (SPEC-v0 5.11). The only
+network path for pad material is a pad message itself (one-time pad plus one-time Wegman-Carter
+Poly1305, the bulk lane). `GIFT` moves slab ownership with no bytes, so no internet pad transfer exists.
+Every pad transfer (a peer pad, or the device copy to the user's own computer) runs over a local link
+only: the same Wi-Fi, a hotspot, or a cable. Background: `~/git/vernam/docs/research/17-pad-sharing-audit-2026-12-09.md`
+(B3, B4, B5, B6, B11), core `9cdc6fd`..`24ace90`, STATUS code gap 12.
+
+| Before (Molly fork, and this fork until 2026-12-09) | Now | Why |
+|---|---|---|
+| Core `e8ea55a`, wire version 1 (`vernam-xfer:1:`), metadata in clear | Core `6aa0ac7`, wire version 2 (`vernam-xfer:2:`), identity keys, pad id, size and time sealed (B3) | An app on the old core cannot pair with this one. The pad size can still be read from the stream length. |
+| `LocalNet.hints`: every up IPv4 interface, including cellular and VPN (rank 3) (B4) | `LocalNet.links`: Wi-Fi, this phone's hotspot and wired interfaces only; VPN and cellular interfaces never; addresses filtered with the core's `transferAddressAllowed` | A VPN on a private range passes the core's address check, so the app must filter interfaces. |
+| Listener on `0.0.0.0` | Listeners on the chosen local addresses only (QR mode: up to 6 on one port, first sender wins; code mode: the first address only, one guess per code) | Nothing listens on a mobile or VPN interface. The core also drops non-local peers. |
+| Sender connected to whatever the QR or the typed text said | Refuses while a VPN is up; typed addresses must be on a local subnet; after the stream, a route whose local address is on no local link shreds the pad; the core refuses non-local hints (`NotLocal`) | The route check runs after the bytes left (ciphertext). It catches a VPN or mobile route that the checks before it missed, and the pad is not used. |
+| `.vpadx` courier to the share sheet, document picker on the receiver, a device-copy courier | Removed from the UI and from `PadTransfers` (the core keeps the API for a later local-drive mode) | A share sheet offers Drive, mail and messengers: the file could leave the meeting over the internet. |
+| No cable mode | **Wired** (SPEC-v0 5.12): USB-C Ethernet adapters or USB tethering. "Wired" label from `TRANSPORT_ETHERNET`/`TRANSPORT_USB` networks and wired interface names, an airplane-mode hint, "went over the cable" from `PendingPad.route()`, `169.254` hints first, IPv6 link-local with the interface index in `TransferOptions.linkLocalScopes` | Andrew: support moving pad over a cable. |
+| `FLAG_SECURE` on the pad screen only | Also on the QR scanner (B6 equivalent): its camera preview shows the other phone's secret QR | The pad screen (QR and verify code) already had it. |
+
+**Caveats (all unverified on hardware).** No transfer of any kind has run on a device with this code.
+No cable transfer has run at all. I did not check: whether two Android phones on USB-C Ethernet adapters
+get a `169.254` address or only `fe80::` (Android may not assign IPv4 link-local on Ethernet without
+DHCP); whether one phone can be the USB host for the other's tethering (needs an RNDIS or NCM host
+driver in the host phone's kernel); whether USB tethering stays up in airplane mode; whether
+`FLAG_SECURE` hides the CameraX preview surface in a screen recording on every Android version; how
+interface names (`ap0`, `swlan0`, `wlan1`, `wlan2`) map to the hotspot per vendor. A phone whose hotspot
+interface has another name still works if the name starts with `wlan` (it is then labelled Wi-Fi).
+Android-to-Android direct USB (Android Open Accessory, AOA) is a possible later transport; it is not
+built.
 
 ## 4. Push design
 
@@ -320,6 +351,8 @@ Logs are in the session scratchpad, not in git.
 | Push port, 2026-12-09: `sync-ffi.sh --update` to core `e8ea55a` | Exit 0. The new bindings add `PushMachine` and the push functions. `libvernam_ffi.so`: arm64-v8a 2,339,192 bytes, armeabi-v7a 1,775,268, x86_64 2,480,112. |
 | `:vernam:testDebugUnitTest --rerun :feature:app-settings:testDebugUnitTest :Signal-Android:assembleGithubProdDebug` (the push commits) | APK built; `checkVernamHooks` (62 entries), `checkVernamNative`, `checkVernamNoSignalFcm` passed. `:vernam`: 24 tests, 0 failures (new `PushDriverTest`, 3). `:feature:app-settings`: 651 tests, 2 failures, both in `AppSettingsScreenTest` looking for the donate row that `1fced979e6` hid (the push change does not touch that screen; I did not rerun them without it); the notification-screen tests (34) pass with the new row. `check-rebrand.sh`: `rebrand: ok`. The github APK has no `google_app_id`/`gcm_defaultSenderId`, no `VernamFcm` or `VernamFcmInit` class, and has the receiver and the settings activity. |
 | `:Signal-Android:assembleFcmProdDebug` with a dummy `google-services.json` from the session scratchpad (never in the repo) and `-PvernamPushGatewayUrl=https://gateway.example.org` | `BUILD SUCCESSFUL in 3m 42s`. The APK has `VernamFcm`, `VernamFcmInit` and the init provider. Without values, `preFcmProdDebugBuild` fails with the "no Firebase configuration" message; with Signal's sender `312334754206`, `checkVernamFcmConfig` fails. |
+| Local-only transfer, 2026-12-09: `sync-ffi.sh --update` to core `6aa0ac7` | Exit 0. The bindings only add (address policy, `TransferRoute`, `PendingPad.route()`, `linkLocalScopes`, `NotLocal`); nothing was removed. `libvernam_ffi.so`: arm64-v8a 2,359,400 bytes, armeabi-v7a 1,790,264, x86_64 2,502,888. |
+| `:vernam:testDebugUnitTest :Signal-Android:assembleGithubProdDebug` (the courier removal, local-only, wired and `FLAG_SECURE` changes, before their commits; same tree as `9c7ec2cec5`) | `BUILD SUCCESSFUL in 1m 16s`. `checkVernamNative`, `checkVernamHooks` and `checkVernamNoSignalFcm` passed. `:vernam`: 27 tests in 11 classes, 0 failures, 0 errors, 0 skipped (new `LocalNetTest`, 3). APKs built (arm64-v8a, armeabi-v7a, x86_64, universal). `check-rebrand.sh`: `rebrand: ok`. Only this final tree was built, not each commit. |
 
 Outputs: `app/build/outputs/apk/githubProd/debug/Vernam-github-prod-<abi>-debug-8.37.3.apk`
 (arm64-v8a, armeabi-v7a, x86_64 and universal; the rename task replaces the Gradle project name
@@ -366,6 +399,15 @@ release build (no key; the pipeline ran once with a throwaway key, above).
   search and the location picker are off. Open: whether Vernam wants its own Giphy and Maps keys
   (each needs an account and a key restricted to `im.vernam.android`), and what a received location
   message shows on a device.
+
+- **O9. Pad transfer on hardware (code done 2026-12-09, section 3c; not run):** (a) a Wi-Fi and a
+  hotspot transfer between two phones on this build (the old Molly build speaks wire version 1 and
+  cannot pair); (b) a cable transfer with a USB-C Ethernet adapter on each phone (two adapters and a
+  cable needed): which addresses each side gets (`169.254` or only `fe80::`), and the "Wired" labels;
+  (c) USB tethering to a computer (the Desktop device copy) and between two phones; (d) USB tethering
+  and Ethernet in airplane mode; (e) a VPN on: the refusal message; (f) `FLAG_SECURE` on the scanner
+  in a screen recording; (g) hotspot interface names per vendor; (h) later: Android-to-Android
+  direct USB (AOA) as another transport, not built.
 
 ## 8. Decisions needed from Andrew
 

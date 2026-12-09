@@ -220,14 +220,36 @@ stay English constants: code matches on them, and the stub goes to the peer.
 - **Create:** the camera (`RawCaptureActivity`), or "without the camera" = `PadSource.csprng`,
   labelled grade 2 and "not a one-time pad". The bytes wait in `im.vernam.entropy.EntropyHub`
   (process memory, a Rust object) until a transfer takes them.
-- **Transfer** (`im.vernam.transfer.PadTransfers`, all SPEC-v0 5 modes). The receiver streams the pad
-  into its directory (`receive*Observed`, `readCourierObserved`; up to 8 GiB) and refuses it in
-  `onHeader`, before any byte is stored, when the pad plus 256 MiB does not fit in the free space.
-  The sender still holds the whole pad source in memory (STATUS gap 8):
-  receiver shows a QR (same Wi-Fi), a QR with a LocalOnlyHotspot, or a 10-digit code with its
-  `ip:port`; the sender scans (`VernamQrScanActivity`, the app's CameraX QR scanner) or types.
-  Courier: the receiver shows a hint-less QR, the sender scans it, writes `*.vpadx` to the external
-  cache and opens the share sheet; the receiver picks the file (`OpenDocument`).
+- **Transfer** (`im.vernam.transfer.PadTransfers`: QR and code over local TCP, peer pad and the
+  party-internal device copy). The receiver streams the pad into its directory (`receive*Observed`;
+  up to 8 GiB) and refuses it in `onHeader`, before any byte is stored, when the pad plus 256 MiB
+  does not fit in the free space. The sender still holds the whole pad source in memory (STATUS gap
+  8). The receiver shows a QR (same Wi-Fi or a cable), a QR with a LocalOnlyHotspot, or a 10-digit
+  code with its `ip:port`; the sender scans (`VernamQrScanActivity`, the app's CameraX QR scanner,
+  `FLAG_SECURE`, prefix `vernam-xfer:2:`) or types.
+- **Local links only** (SPEC-v0 5.11, Andrew 2026-12-09): pad material never crosses the internet.
+  `LocalNet.links` keeps only Wi-Fi (`wlan*`), this phone's hotspot (`ap*`, `swlan*`, `wlan1` with no
+  Wi-Fi client network) and wired interfaces (`eth*`, `usb*`, `rndis*`, `ncm*`, and any interface
+  of a `TRANSPORT_ETHERNET` or `TRANSPORT_USB` network). A VPN or cellular network's interface, and
+  `tun`/`ppp`/`wg`/`rmnet`/`ccmni`/`clat`/`p2p`-style names, never count (`LocalNetTest`). Addresses
+  must pass the core's `transferAddressAllowed`; global IPv6 is left out. The receiver binds those
+  addresses, never `0.0.0.0`: QR mode binds up to 6 on one port and takes the first sender; code
+  mode binds only the first (cable, then hotspot, then Wi-Fi), because each connection is one guess
+  at the code. The sender refuses while a VPN is up (`PadTransfers.VpnUp`: a VPN on a private range
+  passes the core's check), tries typed addresses only when they are on one of its local subnets
+  (`OffLink`), and checks `PendingPad.route()` after the stream: a local address on no local link
+  shreds the pad (`OffLink`). The core refuses non-local hints itself (`TransferException.NotLocal`).
+  A device copy has no route from the core, so it gets only the VPN and typed-address checks.
+- **Wired** (SPEC-v0 5.12): a cable is a USB-C Ethernet adapter on each side, or USB tethering. The
+  screen shows "Wired" when a wired link has an address (`LocalNet.wiredUp`), with an airplane-mode
+  hint while airplane mode is off, and "Wired: this pad went over the cable" when the route's local
+  address is on a wired interface. Endpoints list IPv4 first, so a `169.254` address (no interface
+  index needed) comes before an IPv6 link-local one. The listener binds `[fe80::...%index]`, the hint
+  carries no zone, and the sender passes its link indexes, cable first, in
+  `TransferOptions.linkLocalScopes`. **No cable transfer has run on a device.**
+- **No courier file:** the `.vpadx` courier and its share sheet are removed, because a share sheet
+  can send the file over the internet. The core keeps the courier API for a later local-drive mode.
+  Courier files left by older builds are deleted when the pad screen loads.
 - **Hotspot** (`im.vernam.transfer.LocalNet`): the receiver starts a LocalOnlyHotspot and puts its
   SSID and passphrase in the QR as a Wi-Fi hint (`wifi:<b64>:<b64>`, vernam-transfer spec note
   16). The sender reads it with `qrWifiHint`, joins with `WifiNetworkSpecifier` (Android 10+; the
