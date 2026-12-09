@@ -782,6 +782,40 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_vernam_ffi_checksum_func_pad_tag_for(
     ): Int
+    external fun uniffi_vernam_ffi_checksum_func_gateway_delete_request(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_gateway_register_request(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_hosted_consent_sha256(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_hosted_consent_text(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_mollysocket_connection_request(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_mollysocket_discover_request(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_mollysocket_link(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_parse_gateway_delete(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_parse_gateway_register(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_parse_mollysocket_discover(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_parse_mollysocket_link(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_parse_mollysocket_status(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_push_check_interval_secs(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_push_error_message(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_push_is_hosted(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_push_is_placeholder(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_func_push_parse_server_url(
+    ): Int
     external fun uniffi_vernam_ffi_checksum_func_generate_pairing_code(
     ): Int
     external fun uniffi_vernam_ffi_checksum_func_qr_wifi_hint(
@@ -904,6 +938,16 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_vernam_ffi_checksum_method_vernampad_take_pending_controls(
     ): Int
+    external fun uniffi_vernam_ffi_checksum_method_pushmachine_handle(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_method_pushmachine_is_busy(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_method_pushmachine_record_hosted_consent(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_method_pushmachine_state(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_method_pushmachine_state_json(
+    ): Int
     external fun uniffi_vernam_ffi_checksum_method_receiverpairing_hints(
     ): Int
     external fun uniffi_vernam_ffi_checksum_method_receiverpairing_is_spent(
@@ -951,6 +995,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_vernam_ffi_checksum_constructor_vernampad_create(
     ): Int
     external fun uniffi_vernam_ffi_checksum_constructor_vernampad_open(
+    ): Int
+    external fun uniffi_vernam_ffi_checksum_constructor_pushmachine_new(
     ): Int
     external fun uniffi_vernam_ffi_checksum_constructor_receiverpairing_from_bytes(
     ): Int
@@ -1127,6 +1173,22 @@ external fun uniffi_vernam_ffi_fn_method_vernampad_take_due_controls(`ptr`: Long
 ): RustBuffer.ByValue
 external fun uniffi_vernam_ffi_fn_method_vernampad_take_pending_controls(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
 ): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_clone_pushmachine(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Long
+external fun uniffi_vernam_ffi_fn_free_pushmachine(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_vernam_ffi_fn_constructor_pushmachine_new(`stateJson`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Long
+external fun uniffi_vernam_ffi_fn_method_pushmachine_handle(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_method_pushmachine_is_busy(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Byte
+external fun uniffi_vernam_ffi_fn_method_pushmachine_record_hosted_consent(`ptr`: Long,`now`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_vernam_ffi_fn_method_pushmachine_state(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_method_pushmachine_state_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
 external fun uniffi_vernam_ffi_fn_clone_receiverpairing(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
 ): Long
 external fun uniffi_vernam_ffi_fn_free_receiverpairing(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
@@ -1194,6 +1256,40 @@ external fun uniffi_vernam_ffi_fn_func_carrier_attachment(uniffi_out_err: Uniffi
 external fun uniffi_vernam_ffi_fn_func_envelope_pad_tag(`envelope`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
 ): RustBuffer.ByValue
 external fun uniffi_vernam_ffi_fn_func_pad_tag_for(`padId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_gateway_delete_request(`registration`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_gateway_register_request(`gatewayUrl`: RustBuffer.ByValue,`provider`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_hosted_consent_sha256(uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_hosted_consent_text(uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_mollysocket_connection_request(`url`: RustBuffer.ByValue,`device`: RustBuffer.ByValue,`endpoint`: RustBuffer.ByValue,`ping`: Byte,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_mollysocket_discover_request(`url`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_mollysocket_link(`url`: RustBuffer.ByValue,`vapid`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_parse_gateway_delete(`status`: Short,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_vernam_ffi_fn_func_parse_gateway_register(`gatewayUrl`: RustBuffer.ByValue,`provider`: RustBuffer.ByValue,`status`: Short,`body`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_parse_mollysocket_discover(`status`: Short,`body`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_parse_mollysocket_link(`text`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_parse_mollysocket_status(`status`: Short,`body`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_push_check_interval_secs(uniffi_out_err: UniffiRustCallStatus, 
+): Long
+external fun uniffi_vernam_ffi_fn_func_push_error_message(`error`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_vernam_ffi_fn_func_push_is_hosted(`mollysocketUrl`: RustBuffer.ByValue,`hostedUrl`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Byte
+external fun uniffi_vernam_ffi_fn_func_push_is_placeholder(`url`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Byte
+external fun uniffi_vernam_ffi_fn_func_push_parse_server_url(`text`: RustBuffer.ByValue,`allowInsecureLocalhost`: Byte,uniffi_out_err: UniffiRustCallStatus, 
 ): RustBuffer.ByValue
 external fun uniffi_vernam_ffi_fn_func_generate_pairing_code(uniffi_out_err: UniffiRustCallStatus, 
 ): RustBuffer.ByValue
@@ -1345,6 +1441,57 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_func_pad_tag_for() != 28298) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_gateway_delete_request() != 1917) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_gateway_register_request() != 17886) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_hosted_consent_sha256() != 63406) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_hosted_consent_text() != 19096) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_mollysocket_connection_request() != 24499) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_mollysocket_discover_request() != 45229) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_mollysocket_link() != 32592) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_parse_gateway_delete() != 49992) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_parse_gateway_register() != 41534) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_parse_mollysocket_discover() != 44575) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_parse_mollysocket_link() != 4507) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_parse_mollysocket_status() != 28418) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_push_check_interval_secs() != 56285) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_push_error_message() != 39077) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_push_is_hosted() != 20676) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_push_is_placeholder() != 40732) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_func_push_parse_server_url() != 63759) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_func_generate_pairing_code() != 27322) {
@@ -1530,6 +1677,21 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if (lib.uniffi_vernam_ffi_checksum_method_vernampad_take_pending_controls() != 8753) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if (lib.uniffi_vernam_ffi_checksum_method_pushmachine_handle() != 8994) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_method_pushmachine_is_busy() != 17166) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_method_pushmachine_record_hosted_consent() != 27165) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_method_pushmachine_state() != 41583) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_method_pushmachine_state_json() != 58164) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if (lib.uniffi_vernam_ffi_checksum_method_receiverpairing_hints() != 24500) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1600,6 +1762,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_constructor_vernampad_open() != 25954) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_vernam_ffi_checksum_constructor_pushmachine_new() != 37522) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_constructor_receiverpairing_from_bytes() != 14294) {
@@ -4310,6 +4475,355 @@ public object FfiConverterTypePendingPad: FfiConverter<PendingPad, Long> {
 
 
 /**
+ * The push state machine (`vernam_push::Machine`). Feed events with `handle`, do what each
+ * action says, and save `state_json()` after every call. One run at a time.
+ */
+public interface PushMachineInterface {
+    
+    fun `handle`(`event`: PushEvent): PushAction
+    
+    /**
+     * True while a run waits for the outcome of an action.
+     */
+    fun `isBusy`(): kotlin.Boolean
+    
+    /**
+     * The user tapped "I understand, turn on hosted push" (Unix seconds).
+     */
+    fun `recordHostedConsent`(`now`: kotlin.ULong)
+    
+    fun `state`(): PushState
+    
+    /**
+     * The state to store (it holds the linked device's password: Keychain or encrypted store
+     * only, never backed up).
+     */
+    fun `stateJson`(): kotlin.String
+    
+    companion object
+}
+
+/**
+ * The push state machine (`vernam_push::Machine`). Feed events with `handle`, do what each
+ * action says, and save `state_json()` after every call. One run at a time.
+ */
+open class PushMachine: Disposable, AutoCloseable, PushMachineInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+    /**
+     * Opens the machine on a stored state (`state_json()` of an earlier run); `None` or an
+     * empty text starts with push off.
+     */
+    constructor(`stateJson`: kotlin.String?) :
+        this(UniffiWithHandle, 
+    uniffiRustCallWithError(PushException) { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_constructor_pushmachine_new(
+    
+        FfiConverterOptionalString.lower(`stateJson`),_status)
+}
+    )
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_vernam_ffi_fn_free_pushmachine(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_vernam_ffi_fn_clone_pushmachine(handle, status)
+        }
+    }
+
+    override fun `handle`(`event`: PushEvent): PushAction {
+            return FfiConverterTypePushAction.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_method_pushmachine_handle(
+        it,
+        FfiConverterTypePushEvent.lower(`event`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * True while a run waits for the outcome of an action.
+     */override fun `isBusy`(): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_method_pushmachine_is_busy(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The user tapped "I understand, turn on hosted push" (Unix seconds).
+     */override fun `recordHostedConsent`(`now`: kotlin.ULong)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_method_pushmachine_record_hosted_consent(
+        it,
+        FfiConverterULong.lower(`now`),_status)
+}
+    }
+    
+    
+
+    override fun `state`(): PushState {
+            return FfiConverterTypePushState.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_method_pushmachine_state(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The state to store (it holds the linked device's password: Keychain or encrypted store
+     * only, never backed up).
+     */override fun `stateJson`(): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_method_pushmachine_state_json(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+
+    
+
+
+    
+    
+    /**
+     * @suppress
+     */
+    companion object
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushMachine: FfiConverter<PushMachine, Long> {
+    override fun lower(value: PushMachine): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): PushMachine {
+        return PushMachine(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): PushMachine {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: PushMachine) = 8UL
+
+    override fun write(value: PushMachine, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
  * The receiver's QR pairing: a fresh secret and X25519 key. Spent by the first successful
  * receive; a failed session leaves it usable for a retry. Its methods wait while a
  * transfer on it is running (not while the listener waits for a connection).
@@ -6779,6 +7293,60 @@ public object FfiConverterTypeEnvelopeSender: FfiConverterRustBuffer<EnvelopeSen
 
 
 /**
+ * One push-gateway registration.
+ */
+data class GatewayRegistration (
+    var `gatewayUrl`: kotlin.String
+    , 
+    /**
+     * `https://<gateway>/push/<id>`: what MollySocket posts to.
+     */
+    var `endpoint`: kotlin.String
+    , 
+    var `deleteToken`: kotlin.String
+    , 
+    var `provider`: PushProvider
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeGatewayRegistration: FfiConverterRustBuffer<GatewayRegistration> {
+    override fun read(buf: ByteBuffer): GatewayRegistration {
+        return GatewayRegistration(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterTypePushProvider.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: GatewayRegistration) = (
+            FfiConverterString.allocationSize(value.`gatewayUrl`) +
+            FfiConverterString.allocationSize(value.`endpoint`) +
+            FfiConverterString.allocationSize(value.`deleteToken`) +
+            FfiConverterTypePushProvider.allocationSize(value.`provider`)
+    )
+
+    override fun write(value: GatewayRegistration, buf: ByteBuffer) {
+            FfiConverterString.write(value.`gatewayUrl`, buf)
+            FfiConverterString.write(value.`endpoint`, buf)
+            FfiConverterString.write(value.`deleteToken`, buf)
+            FfiConverterTypePushProvider.write(value.`provider`, buf)
+    }
+}
+
+
+
+/**
  * A health-test failure (each one dropped the block or frame it touched).
  */
 data class HealthEvent (
@@ -7007,6 +7575,111 @@ public object FfiConverterTypeLowStatus: FfiConverterRustBuffer<LowStatus> {
             FfiConverterULong.write(value.`messagesLeft`, buf)
             FfiConverterBoolean.write(value.`low`, buf)
             FfiConverterBoolean.write(value.`due`, buf)
+    }
+}
+
+
+
+/**
+ * The credentials of the linked device the app just created.
+ */
+data class MollySocketCredentials (
+    var `aci`: kotlin.String
+    , 
+    var `deviceId`: kotlin.UInt
+    , 
+    var `password`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeMollySocketCredentials: FfiConverterRustBuffer<MollySocketCredentials> {
+    override fun read(buf: ByteBuffer): MollySocketCredentials {
+        return MollySocketCredentials(
+            FfiConverterString.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: MollySocketCredentials) = (
+            FfiConverterString.allocationSize(value.`aci`) +
+            FfiConverterUInt.allocationSize(value.`deviceId`) +
+            FfiConverterString.allocationSize(value.`password`)
+    )
+
+    override fun write(value: MollySocketCredentials, buf: ByteBuffer) {
+            FfiConverterString.write(value.`aci`, buf)
+            FfiConverterUInt.write(value.`deviceId`, buf)
+            FfiConverterString.write(value.`password`, buf)
+    }
+}
+
+
+
+/**
+ * The MollySocket linked device's credentials, and the MollySocket they were given to.
+ */
+data class MollySocketDevice (
+    var `aci`: kotlin.String
+    , 
+    var `deviceId`: kotlin.UInt
+    , 
+    var `password`: kotlin.String
+    , 
+    var `mollysocketUrl`: kotlin.String
+    , 
+    /**
+     * True when this phone (the primary) created the device and may unlink it.
+     */
+    var `createdHere`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeMollySocketDevice: FfiConverterRustBuffer<MollySocketDevice> {
+    override fun read(buf: ByteBuffer): MollySocketDevice {
+        return MollySocketDevice(
+            FfiConverterString.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: MollySocketDevice) = (
+            FfiConverterString.allocationSize(value.`aci`) +
+            FfiConverterUInt.allocationSize(value.`deviceId`) +
+            FfiConverterString.allocationSize(value.`password`) +
+            FfiConverterString.allocationSize(value.`mollysocketUrl`) +
+            FfiConverterBoolean.allocationSize(value.`createdHere`)
+    )
+
+    override fun write(value: MollySocketDevice, buf: ByteBuffer) {
+            FfiConverterString.write(value.`aci`, buf)
+            FfiConverterUInt.write(value.`deviceId`, buf)
+            FfiConverterString.write(value.`password`, buf)
+            FfiConverterString.write(value.`mollysocketUrl`, buf)
+            FfiConverterBoolean.write(value.`createdHere`, buf)
     }
 }
 
@@ -7348,6 +8021,246 @@ public object FfiConverterTypePadSetup: FfiConverterRustBuffer<PadSetup> {
 
 
 
+data class PushHeader (
+    var `name`: kotlin.String
+    , 
+    var `value`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushHeader: FfiConverterRustBuffer<PushHeader> {
+    override fun read(buf: ByteBuffer): PushHeader {
+        return PushHeader(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PushHeader) = (
+            FfiConverterString.allocationSize(value.`name`) +
+            FfiConverterString.allocationSize(value.`value`)
+    )
+
+    override fun write(value: PushHeader, buf: ByteBuffer) {
+            FfiConverterString.write(value.`name`, buf)
+            FfiConverterString.write(value.`value`, buf)
+    }
+}
+
+
+
+/**
+ * A request for the app to send: no redirects, no cookies, no cache.
+ */
+data class PushRequest (
+    var `method`: PushHttpMethod
+    , 
+    var `url`: kotlin.String
+    , 
+    var `headers`: List<PushHeader>
+    , 
+    /**
+     * A JSON text, or none.
+     */
+    var `body`: kotlin.String?
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushRequest: FfiConverterRustBuffer<PushRequest> {
+    override fun read(buf: ByteBuffer): PushRequest {
+        return PushRequest(
+            FfiConverterTypePushHttpMethod.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterSequenceTypePushHeader.read(buf),
+            FfiConverterOptionalString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PushRequest) = (
+            FfiConverterTypePushHttpMethod.allocationSize(value.`method`) +
+            FfiConverterString.allocationSize(value.`url`) +
+            FfiConverterSequenceTypePushHeader.allocationSize(value.`headers`) +
+            FfiConverterOptionalString.allocationSize(value.`body`)
+    )
+
+    override fun write(value: PushRequest, buf: ByteBuffer) {
+            FfiConverterTypePushHttpMethod.write(value.`method`, buf)
+            FfiConverterString.write(value.`url`, buf)
+            FfiConverterSequenceTypePushHeader.write(value.`headers`, buf)
+            FfiConverterOptionalString.write(value.`body`, buf)
+    }
+}
+
+
+
+/**
+ * A read-only view of the stored state, for the settings screen. Persist `state_json()`, not
+ * this.
+ */
+data class PushState (
+    /**
+     * `None`: push is off.
+     */
+    var `target`: PushTarget?
+    , 
+    var `hostedConsentAt`: kotlin.ULong?
+    , 
+    var `registration`: GatewayRegistration?
+    , 
+    var `device`: MollySocketDevice?
+    , 
+    var `staleRegistrations`: List<GatewayRegistration>
+    , 
+    var `staleDevices`: List<MollySocketDevice>
+    , 
+    /**
+     * `ok`, or the text of the last error.
+     */
+    var `lastStatus`: kotlin.String?
+    , 
+    var `lastCheck`: kotlin.ULong?
+    , 
+    var `mollysocketVersion`: kotlin.String?
+    , 
+    /**
+     * The last run ended with MollySocket's `ok`.
+     */
+    var `connected`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushState: FfiConverterRustBuffer<PushState> {
+    override fun read(buf: ByteBuffer): PushState {
+        return PushState(
+            FfiConverterOptionalTypePushTarget.read(buf),
+            FfiConverterOptionalULong.read(buf),
+            FfiConverterOptionalTypeGatewayRegistration.read(buf),
+            FfiConverterOptionalTypeMollySocketDevice.read(buf),
+            FfiConverterSequenceTypeGatewayRegistration.read(buf),
+            FfiConverterSequenceTypeMollySocketDevice.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterOptionalULong.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PushState) = (
+            FfiConverterOptionalTypePushTarget.allocationSize(value.`target`) +
+            FfiConverterOptionalULong.allocationSize(value.`hostedConsentAt`) +
+            FfiConverterOptionalTypeGatewayRegistration.allocationSize(value.`registration`) +
+            FfiConverterOptionalTypeMollySocketDevice.allocationSize(value.`device`) +
+            FfiConverterSequenceTypeGatewayRegistration.allocationSize(value.`staleRegistrations`) +
+            FfiConverterSequenceTypeMollySocketDevice.allocationSize(value.`staleDevices`) +
+            FfiConverterOptionalString.allocationSize(value.`lastStatus`) +
+            FfiConverterOptionalULong.allocationSize(value.`lastCheck`) +
+            FfiConverterOptionalString.allocationSize(value.`mollysocketVersion`) +
+            FfiConverterBoolean.allocationSize(value.`connected`)
+    )
+
+    override fun write(value: PushState, buf: ByteBuffer) {
+            FfiConverterOptionalTypePushTarget.write(value.`target`, buf)
+            FfiConverterOptionalULong.write(value.`hostedConsentAt`, buf)
+            FfiConverterOptionalTypeGatewayRegistration.write(value.`registration`, buf)
+            FfiConverterOptionalTypeMollySocketDevice.write(value.`device`, buf)
+            FfiConverterSequenceTypeGatewayRegistration.write(value.`staleRegistrations`, buf)
+            FfiConverterSequenceTypeMollySocketDevice.write(value.`staleDevices`, buf)
+            FfiConverterOptionalString.write(value.`lastStatus`, buf)
+            FfiConverterOptionalULong.write(value.`lastCheck`, buf)
+            FfiConverterOptionalString.write(value.`mollysocketVersion`, buf)
+            FfiConverterBoolean.write(value.`connected`, buf)
+    }
+}
+
+
+
+/**
+ * The servers and token source the user chose.
+ */
+data class PushTarget (
+    /**
+     * Vernam's hosted MollySocket (only after the consent screen) or the user's own.
+     */
+    var `hosted`: kotlin.Boolean
+    , 
+    var `mollysocketUrl`: kotlin.String
+    , 
+    /**
+     * Required for APNs and FCM, unused for UnifiedPush.
+     */
+    var `gatewayUrl`: kotlin.String?
+    , 
+    var `provider`: PushProvider
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushTarget: FfiConverterRustBuffer<PushTarget> {
+    override fun read(buf: ByteBuffer): PushTarget {
+        return PushTarget(
+            FfiConverterBoolean.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterTypePushProvider.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PushTarget) = (
+            FfiConverterBoolean.allocationSize(value.`hosted`) +
+            FfiConverterString.allocationSize(value.`mollysocketUrl`) +
+            FfiConverterOptionalString.allocationSize(value.`gatewayUrl`) +
+            FfiConverterTypePushProvider.allocationSize(value.`provider`)
+    )
+
+    override fun write(value: PushTarget, buf: ByteBuffer) {
+            FfiConverterBoolean.write(value.`hosted`, buf)
+            FfiConverterString.write(value.`mollysocketUrl`, buf)
+            FfiConverterOptionalString.write(value.`gatewayUrl`, buf)
+            FfiConverterTypePushProvider.write(value.`provider`, buf)
+    }
+}
+
+
+
 data class RegionBudget (
     var `region`: RegionId
     , 
@@ -7660,6 +8573,40 @@ public object FfiConverterTypeWrapKey: FfiConverterRustBuffer<WrapKey> {
             FfiConverterByteArray.write(value.`key`, buf)
     }
 }
+
+
+
+
+enum class ApnsEnvironment {
+    
+    PRODUCTION,
+    SANDBOX;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeApnsEnvironment: FfiConverterRustBuffer<ApnsEnvironment> {
+    override fun read(buf: ByteBuffer) = try {
+        ApnsEnvironment.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: ApnsEnvironment) = 4UL
+
+    override fun write(value: ApnsEnvironment, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
 
 
 
@@ -8650,6 +9597,133 @@ public object FfiConverterTypeHealthKind: FfiConverterRustBuffer<HealthKind> {
 
 
 
+/**
+ * A scanned `mollysocket://link?...`.
+ */
+sealed class MollySocketLink {
+    
+    data class WebServer(
+        val `vapid`: kotlin.String, 
+        val `url`: kotlin.String) : MollySocketLink()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class AirGapped(
+        val `vapid`: kotlin.String) : MollySocketLink()
+        
+    {
+        
+
+        companion object
+    }
+    
+
+    
+
+    
+    
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeMollySocketLink : FfiConverterRustBuffer<MollySocketLink>{
+    override fun read(buf: ByteBuffer): MollySocketLink {
+        return when(buf.getInt()) {
+            1 -> MollySocketLink.WebServer(
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                )
+            2 -> MollySocketLink.AirGapped(
+                FfiConverterString.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: MollySocketLink) = when(value) {
+        is MollySocketLink.WebServer -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`vapid`)
+                + FfiConverterString.allocationSize(value.`url`)
+            )
+        }
+        is MollySocketLink.AirGapped -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`vapid`)
+            )
+        }
+    }
+
+    override fun write(value: MollySocketLink, buf: ByteBuffer) {
+        when(value) {
+            is MollySocketLink.WebServer -> {
+                buf.putInt(1)
+                FfiConverterString.write(value.`vapid`, buf)
+                FfiConverterString.write(value.`url`, buf)
+                Unit
+            }
+            is MollySocketLink.AirGapped -> {
+                buf.putInt(2)
+                FfiConverterString.write(value.`vapid`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+
+enum class MollySocketStatus {
+    
+    OK,
+    FORBIDDEN,
+    INTERNAL_ERROR,
+    INVALID_UUID,
+    INVALID_ENDPOINT;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeMollySocketStatus: FfiConverterRustBuffer<MollySocketStatus> {
+    override fun read(buf: ByteBuffer) = try {
+        MollySocketStatus.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: MollySocketStatus) = 4UL
+
+    override fun write(value: MollySocketStatus, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
 
 
 /**
@@ -9119,6 +10193,1026 @@ public object FfiConverterTypePadError : FfiConverterRustBuffer<PadException> {
     }
 
 }
+
+
+
+sealed class PushAction {
+    
+    /**
+     * Send it, then feed `HttpResponse` or `HttpFailed`.
+     */
+    data class Http(
+        val `request`: im.vernam.ffi.PushRequest) : PushAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    /**
+     * Create the MollySocket linked device, then feed `DeviceLinked` or `DeviceLinkFailed`.
+     */
+    data class LinkDevice(
+        val `mollysocketUrl`: kotlin.String) : PushAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    /**
+     * Remove this linked device, then feed `DeviceUnlinked` or `DeviceUnlinkFailed`.
+     */
+    data class UnlinkDevice(
+        val `device`: im.vernam.ffi.MollySocketDevice) : PushAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    object Idle : PushAction()
+    
+    
+    data class Connected(
+        val `version`: kotlin.String) : PushAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+    object Disabled : PushAction()
+    
+    
+    data class Stopped(
+        val `error`: im.vernam.ffi.PushException) : PushAction()
+        
+    {
+        
+
+        companion object
+    }
+    
+
+    
+
+    
+    
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushAction : FfiConverterRustBuffer<PushAction>{
+    override fun read(buf: ByteBuffer): PushAction {
+        return when(buf.getInt()) {
+            1 -> PushAction.Http(
+                FfiConverterTypePushRequest.read(buf),
+                )
+            2 -> PushAction.LinkDevice(
+                FfiConverterString.read(buf),
+                )
+            3 -> PushAction.UnlinkDevice(
+                FfiConverterTypeMollySocketDevice.read(buf),
+                )
+            4 -> PushAction.Idle
+            5 -> PushAction.Connected(
+                FfiConverterString.read(buf),
+                )
+            6 -> PushAction.Disabled
+            7 -> PushAction.Stopped(
+                FfiConverterTypePushError.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: PushAction) = when(value) {
+        is PushAction.Http -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypePushRequest.allocationSize(value.`request`)
+            )
+        }
+        is PushAction.LinkDevice -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`mollysocketUrl`)
+            )
+        }
+        is PushAction.UnlinkDevice -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeMollySocketDevice.allocationSize(value.`device`)
+            )
+        }
+        is PushAction.Idle -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is PushAction.Connected -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`version`)
+            )
+        }
+        is PushAction.Disabled -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is PushAction.Stopped -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypePushError.allocationSize(value.`error`)
+            )
+        }
+    }
+
+    override fun write(value: PushAction, buf: ByteBuffer) {
+        when(value) {
+            is PushAction.Http -> {
+                buf.putInt(1)
+                FfiConverterTypePushRequest.write(value.`request`, buf)
+                Unit
+            }
+            is PushAction.LinkDevice -> {
+                buf.putInt(2)
+                FfiConverterString.write(value.`mollysocketUrl`, buf)
+                Unit
+            }
+            is PushAction.UnlinkDevice -> {
+                buf.putInt(3)
+                FfiConverterTypeMollySocketDevice.write(value.`device`, buf)
+                Unit
+            }
+            is PushAction.Idle -> {
+                buf.putInt(4)
+                Unit
+            }
+            is PushAction.Connected -> {
+                buf.putInt(5)
+                FfiConverterString.write(value.`version`, buf)
+                Unit
+            }
+            is PushAction.Disabled -> {
+                buf.putInt(6)
+                Unit
+            }
+            is PushAction.Stopped -> {
+                buf.putInt(7)
+                FfiConverterTypePushError.write(value.`error`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+
+
+/**
+ * Why a push step failed. `push_error_message(error)` gives the text to show.
+ */
+sealed class PushException: kotlin.Exception() {
+    
+    class NotConfigured(
+        
+        val `what`: kotlin.String
+        ) : PushException() {
+        override val message
+            get() = "what=${ `what` }"
+    }
+    
+    class InvalidUrl(
+        
+        val `url`: kotlin.String
+        ) : PushException() {
+        override val message
+            get() = "url=${ `url` }"
+    }
+    
+    class Http(
+        
+        val `service`: PushService, 
+        
+        val `status`: kotlin.UShort
+        ) : PushException() {
+        override val message
+            get() = "service=${ `service` }, status=${ `status` }"
+    }
+    
+    class BadResponse(
+        
+        val `service`: PushService
+        ) : PushException() {
+        override val message
+            get() = "service=${ `service` }"
+    }
+    
+    class RateLimited(
+        
+        val `service`: PushService
+        ) : PushException() {
+        override val message
+            get() = "service=${ `service` }"
+    }
+    
+    class MollySocket(
+        
+        val `status`: kotlin.String
+        ) : PushException() {
+        override val message
+            get() = "status=${ `status` }"
+    }
+    
+    class NotPrimary(
+        ) : PushException() {
+        override val message
+            get() = ""
+    }
+    
+    class LinkFailed(
+        
+        val `reason`: kotlin.String
+        ) : PushException() {
+        override val message
+            get() = "reason=${ `reason` }"
+    }
+    
+    class Transport(
+        
+        val `reason`: kotlin.String
+        ) : PushException() {
+        override val message
+            get() = "reason=${ `reason` }"
+    }
+    
+    class Unexpected(
+        
+        val `event`: kotlin.String
+        ) : PushException() {
+        override val message
+            get() = "event=${ `event` }"
+    }
+    
+    class BadState(
+        
+        val `reason`: kotlin.String
+        ) : PushException() {
+        override val message
+            get() = "reason=${ `reason` }"
+    }
+    
+
+    
+
+
+    companion object ErrorHandler : UniffiRustCallStatusErrorHandler<PushException> {
+        override fun lift(error_buf: RustBuffer.ByValue): PushException = FfiConverterTypePushError.lift(error_buf)
+    }
+
+    
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushError : FfiConverterRustBuffer<PushException> {
+    override fun read(buf: ByteBuffer): PushException {
+        
+
+        return when(buf.getInt()) {
+            1 -> PushException.NotConfigured(
+                FfiConverterString.read(buf),
+                )
+            2 -> PushException.InvalidUrl(
+                FfiConverterString.read(buf),
+                )
+            3 -> PushException.Http(
+                FfiConverterTypePushService.read(buf),
+                FfiConverterUShort.read(buf),
+                )
+            4 -> PushException.BadResponse(
+                FfiConverterTypePushService.read(buf),
+                )
+            5 -> PushException.RateLimited(
+                FfiConverterTypePushService.read(buf),
+                )
+            6 -> PushException.MollySocket(
+                FfiConverterString.read(buf),
+                )
+            7 -> PushException.NotPrimary()
+            8 -> PushException.LinkFailed(
+                FfiConverterString.read(buf),
+                )
+            9 -> PushException.Transport(
+                FfiConverterString.read(buf),
+                )
+            10 -> PushException.Unexpected(
+                FfiConverterString.read(buf),
+                )
+            11 -> PushException.BadState(
+                FfiConverterString.read(buf),
+                )
+            else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: PushException): ULong {
+        return when(value) {
+            is PushException.NotConfigured -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`what`)
+            )
+            is PushException.InvalidUrl -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`url`)
+            )
+            is PushException.Http -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterTypePushService.allocationSize(value.`service`)
+                + FfiConverterUShort.allocationSize(value.`status`)
+            )
+            is PushException.BadResponse -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterTypePushService.allocationSize(value.`service`)
+            )
+            is PushException.RateLimited -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterTypePushService.allocationSize(value.`service`)
+            )
+            is PushException.MollySocket -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`status`)
+            )
+            is PushException.NotPrimary -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+            )
+            is PushException.LinkFailed -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`reason`)
+            )
+            is PushException.Transport -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`reason`)
+            )
+            is PushException.Unexpected -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`event`)
+            )
+            is PushException.BadState -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`reason`)
+            )
+        }
+    }
+
+    override fun write(value: PushException, buf: ByteBuffer) {
+        when(value) {
+            is PushException.NotConfigured -> {
+                buf.putInt(1)
+                FfiConverterString.write(value.`what`, buf)
+                Unit
+            }
+            is PushException.InvalidUrl -> {
+                buf.putInt(2)
+                FfiConverterString.write(value.`url`, buf)
+                Unit
+            }
+            is PushException.Http -> {
+                buf.putInt(3)
+                FfiConverterTypePushService.write(value.`service`, buf)
+                FfiConverterUShort.write(value.`status`, buf)
+                Unit
+            }
+            is PushException.BadResponse -> {
+                buf.putInt(4)
+                FfiConverterTypePushService.write(value.`service`, buf)
+                Unit
+            }
+            is PushException.RateLimited -> {
+                buf.putInt(5)
+                FfiConverterTypePushService.write(value.`service`, buf)
+                Unit
+            }
+            is PushException.MollySocket -> {
+                buf.putInt(6)
+                FfiConverterString.write(value.`status`, buf)
+                Unit
+            }
+            is PushException.NotPrimary -> {
+                buf.putInt(7)
+                Unit
+            }
+            is PushException.LinkFailed -> {
+                buf.putInt(8)
+                FfiConverterString.write(value.`reason`, buf)
+                Unit
+            }
+            is PushException.Transport -> {
+                buf.putInt(9)
+                FfiConverterString.write(value.`reason`, buf)
+                Unit
+            }
+            is PushException.Unexpected -> {
+                buf.putInt(10)
+                FfiConverterString.write(value.`event`, buf)
+                Unit
+            }
+            is PushException.BadState -> {
+                buf.putInt(11)
+                FfiConverterString.write(value.`reason`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+
+}
+
+
+
+sealed class PushEvent {
+    
+    /**
+     * The user turned push on or changed servers. Always runs.
+     */
+    data class Enable(
+        val `target`: im.vernam.ffi.PushTarget, 
+        val `now`: kotlin.ULong) : PushEvent()
+        
+    {
+        
+
+        companion object
+    }
+    
+    /**
+     * The token source reported its token or endpoint (at launch and on every change).
+     */
+    data class Sync(
+        val `provider`: im.vernam.ffi.PushProvider, 
+        val `now`: kotlin.ULong) : PushEvent()
+        
+    {
+        
+
+        companion object
+    }
+    
+    /**
+     * The user turned push off.
+     */
+    object Disable : PushEvent()
+    
+    
+    data class HttpResponse(
+        val `status`: kotlin.UShort, 
+        val `body`: kotlin.ByteArray) : PushEvent()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class HttpFailed(
+        val `reason`: kotlin.String) : PushEvent()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class DeviceLinked(
+        val `device`: im.vernam.ffi.MollySocketCredentials) : PushEvent()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class DeviceLinkFailed(
+        val `notPrimary`: kotlin.Boolean, 
+        val `reason`: kotlin.String) : PushEvent()
+        
+    {
+        
+
+        companion object
+    }
+    
+    object DeviceUnlinked : PushEvent()
+    
+    
+    data class DeviceUnlinkFailed(
+        val `reason`: kotlin.String) : PushEvent()
+        
+    {
+        
+
+        companion object
+    }
+    
+
+    
+
+    
+    
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushEvent : FfiConverterRustBuffer<PushEvent>{
+    override fun read(buf: ByteBuffer): PushEvent {
+        return when(buf.getInt()) {
+            1 -> PushEvent.Enable(
+                FfiConverterTypePushTarget.read(buf),
+                FfiConverterULong.read(buf),
+                )
+            2 -> PushEvent.Sync(
+                FfiConverterTypePushProvider.read(buf),
+                FfiConverterULong.read(buf),
+                )
+            3 -> PushEvent.Disable
+            4 -> PushEvent.HttpResponse(
+                FfiConverterUShort.read(buf),
+                FfiConverterByteArray.read(buf),
+                )
+            5 -> PushEvent.HttpFailed(
+                FfiConverterString.read(buf),
+                )
+            6 -> PushEvent.DeviceLinked(
+                FfiConverterTypeMollySocketCredentials.read(buf),
+                )
+            7 -> PushEvent.DeviceLinkFailed(
+                FfiConverterBoolean.read(buf),
+                FfiConverterString.read(buf),
+                )
+            8 -> PushEvent.DeviceUnlinked
+            9 -> PushEvent.DeviceUnlinkFailed(
+                FfiConverterString.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: PushEvent) = when(value) {
+        is PushEvent.Enable -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypePushTarget.allocationSize(value.`target`)
+                + FfiConverterULong.allocationSize(value.`now`)
+            )
+        }
+        is PushEvent.Sync -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypePushProvider.allocationSize(value.`provider`)
+                + FfiConverterULong.allocationSize(value.`now`)
+            )
+        }
+        is PushEvent.Disable -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is PushEvent.HttpResponse -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterUShort.allocationSize(value.`status`)
+                + FfiConverterByteArray.allocationSize(value.`body`)
+            )
+        }
+        is PushEvent.HttpFailed -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`reason`)
+            )
+        }
+        is PushEvent.DeviceLinked -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeMollySocketCredentials.allocationSize(value.`device`)
+            )
+        }
+        is PushEvent.DeviceLinkFailed -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterBoolean.allocationSize(value.`notPrimary`)
+                + FfiConverterString.allocationSize(value.`reason`)
+            )
+        }
+        is PushEvent.DeviceUnlinked -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is PushEvent.DeviceUnlinkFailed -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`reason`)
+            )
+        }
+    }
+
+    override fun write(value: PushEvent, buf: ByteBuffer) {
+        when(value) {
+            is PushEvent.Enable -> {
+                buf.putInt(1)
+                FfiConverterTypePushTarget.write(value.`target`, buf)
+                FfiConverterULong.write(value.`now`, buf)
+                Unit
+            }
+            is PushEvent.Sync -> {
+                buf.putInt(2)
+                FfiConverterTypePushProvider.write(value.`provider`, buf)
+                FfiConverterULong.write(value.`now`, buf)
+                Unit
+            }
+            is PushEvent.Disable -> {
+                buf.putInt(3)
+                Unit
+            }
+            is PushEvent.HttpResponse -> {
+                buf.putInt(4)
+                FfiConverterUShort.write(value.`status`, buf)
+                FfiConverterByteArray.write(value.`body`, buf)
+                Unit
+            }
+            is PushEvent.HttpFailed -> {
+                buf.putInt(5)
+                FfiConverterString.write(value.`reason`, buf)
+                Unit
+            }
+            is PushEvent.DeviceLinked -> {
+                buf.putInt(6)
+                FfiConverterTypeMollySocketCredentials.write(value.`device`, buf)
+                Unit
+            }
+            is PushEvent.DeviceLinkFailed -> {
+                buf.putInt(7)
+                FfiConverterBoolean.write(value.`notPrimary`, buf)
+                FfiConverterString.write(value.`reason`, buf)
+                Unit
+            }
+            is PushEvent.DeviceUnlinked -> {
+                buf.putInt(8)
+                Unit
+            }
+            is PushEvent.DeviceUnlinkFailed -> {
+                buf.putInt(9)
+                FfiConverterString.write(value.`reason`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+
+enum class PushHttpMethod {
+    
+    GET,
+    POST,
+    DELETE;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushHttpMethod: FfiConverterRustBuffer<PushHttpMethod> {
+    override fun read(buf: ByteBuffer) = try {
+        PushHttpMethod.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: PushHttpMethod) = 4UL
+
+    override fun write(value: PushHttpMethod, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+
+
+/**
+ * A server URL or VAPID key the user typed or scanned is not usable.
+ */
+sealed class PushInputException: kotlin.Exception() {
+    
+    /**
+     * Not an absolute URL with a host, or it has a user, password, query or fragment.
+     */
+    class BadUrl(
+        ) : PushInputException() {
+        override val message
+            get() = ""
+    }
+    
+    /**
+     * Not `https`.
+     */
+    class NotHttps(
+        ) : PushInputException() {
+        override val message
+            get() = ""
+    }
+    
+    /**
+     * Not an 87-character base64url P-256 public key.
+     */
+    class BadVapid(
+        ) : PushInputException() {
+        override val message
+            get() = ""
+    }
+    
+
+    
+
+
+    companion object ErrorHandler : UniffiRustCallStatusErrorHandler<PushInputException> {
+        override fun lift(error_buf: RustBuffer.ByValue): PushInputException = FfiConverterTypePushInputError.lift(error_buf)
+    }
+
+    
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushInputError : FfiConverterRustBuffer<PushInputException> {
+    override fun read(buf: ByteBuffer): PushInputException {
+        
+
+        return when(buf.getInt()) {
+            1 -> PushInputException.BadUrl()
+            2 -> PushInputException.NotHttps()
+            3 -> PushInputException.BadVapid()
+            else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: PushInputException): ULong {
+        return when(value) {
+            is PushInputException.BadUrl -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+            )
+            is PushInputException.NotHttps -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+            )
+            is PushInputException.BadVapid -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+            )
+        }
+    }
+
+    override fun write(value: PushInputException, buf: ByteBuffer) {
+        when(value) {
+            is PushInputException.BadUrl -> {
+                buf.putInt(1)
+                Unit
+            }
+            is PushInputException.NotHttps -> {
+                buf.putInt(2)
+                Unit
+            }
+            is PushInputException.BadVapid -> {
+                buf.putInt(3)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+
+}
+
+
+
+/**
+ * Where this phone's wake-ups go.
+ */
+sealed class PushProvider {
+    
+    /**
+     * iOS: the APNs device token (hex), the bundle id, the signing environment.
+     */
+    data class Apns(
+        val `token`: kotlin.String, 
+        val `topic`: kotlin.String, 
+        val `environment`: im.vernam.ffi.ApnsEnvironment) : PushProvider()
+        
+    {
+        
+
+        companion object
+    }
+    
+    /**
+     * Android with Play Services: an FCM token for Vernam's sender, and the package name.
+     */
+    data class Fcm(
+        val `token`: kotlin.String, 
+        val `appId`: kotlin.String) : PushProvider()
+        
+    {
+        
+
+        companion object
+    }
+    
+    /**
+     * Android with a UnifiedPush distributor: its endpoint, with no gateway.
+     */
+    data class UnifiedPush(
+        val `endpoint`: kotlin.String) : PushProvider()
+        
+    {
+        
+
+        companion object
+    }
+    
+
+    
+
+    
+    
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushProvider : FfiConverterRustBuffer<PushProvider>{
+    override fun read(buf: ByteBuffer): PushProvider {
+        return when(buf.getInt()) {
+            1 -> PushProvider.Apns(
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                FfiConverterTypeApnsEnvironment.read(buf),
+                )
+            2 -> PushProvider.Fcm(
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                )
+            3 -> PushProvider.UnifiedPush(
+                FfiConverterString.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: PushProvider) = when(value) {
+        is PushProvider.Apns -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`token`)
+                + FfiConverterString.allocationSize(value.`topic`)
+                + FfiConverterTypeApnsEnvironment.allocationSize(value.`environment`)
+            )
+        }
+        is PushProvider.Fcm -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`token`)
+                + FfiConverterString.allocationSize(value.`appId`)
+            )
+        }
+        is PushProvider.UnifiedPush -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`endpoint`)
+            )
+        }
+    }
+
+    override fun write(value: PushProvider, buf: ByteBuffer) {
+        when(value) {
+            is PushProvider.Apns -> {
+                buf.putInt(1)
+                FfiConverterString.write(value.`token`, buf)
+                FfiConverterString.write(value.`topic`, buf)
+                FfiConverterTypeApnsEnvironment.write(value.`environment`, buf)
+                Unit
+            }
+            is PushProvider.Fcm -> {
+                buf.putInt(2)
+                FfiConverterString.write(value.`token`, buf)
+                FfiConverterString.write(value.`appId`, buf)
+                Unit
+            }
+            is PushProvider.UnifiedPush -> {
+                buf.putInt(3)
+                FfiConverterString.write(value.`endpoint`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+
+enum class PushService {
+    
+    GATEWAY,
+    MOLLY_SOCKET;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePushService: FfiConverterRustBuffer<PushService> {
+    override fun read(buf: ByteBuffer) = try {
+        PushService.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: PushService) = 4UL
+
+    override fun write(value: PushService, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
 
 
 
@@ -10045,6 +12139,38 @@ public object FfiConverterOptionalDouble: FfiConverterRustBuffer<kotlin.Double?>
 /**
  * @suppress
  */
+public object FfiConverterOptionalString: FfiConverterRustBuffer<kotlin.String?> {
+    override fun read(buf: ByteBuffer): kotlin.String? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterString.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.String?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterString.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.String?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterString.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalByteArray: FfiConverterRustBuffer<kotlin.ByteArray?> {
     override fun read(buf: ByteBuffer): kotlin.ByteArray? {
         if (buf.get().toInt() == 0) {
@@ -10109,6 +12235,102 @@ public object FfiConverterOptionalTypeBlockClaim: FfiConverterRustBuffer<BlockCl
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeGatewayRegistration: FfiConverterRustBuffer<GatewayRegistration?> {
+    override fun read(buf: ByteBuffer): GatewayRegistration? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeGatewayRegistration.read(buf)
+    }
+
+    override fun allocationSize(value: GatewayRegistration?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeGatewayRegistration.allocationSize(value)
+        }
+    }
+
+    override fun write(value: GatewayRegistration?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeGatewayRegistration.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeMollySocketDevice: FfiConverterRustBuffer<MollySocketDevice?> {
+    override fun read(buf: ByteBuffer): MollySocketDevice? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeMollySocketDevice.read(buf)
+    }
+
+    override fun allocationSize(value: MollySocketDevice?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeMollySocketDevice.allocationSize(value)
+        }
+    }
+
+    override fun write(value: MollySocketDevice?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeMollySocketDevice.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypePushTarget: FfiConverterRustBuffer<PushTarget?> {
+    override fun read(buf: ByteBuffer): PushTarget? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypePushTarget.read(buf)
+    }
+
+    override fun allocationSize(value: PushTarget?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypePushTarget.allocationSize(value)
+        }
+    }
+
+    override fun write(value: PushTarget?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypePushTarget.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalTypeWifiHint: FfiConverterRustBuffer<WifiHint?> {
     override fun read(buf: ByteBuffer): WifiHint? {
         if (buf.get().toInt() == 0) {
@@ -10163,6 +12385,38 @@ public object FfiConverterOptionalTypeEntropyGrade: FfiConverterRustBuffer<Entro
         } else {
             buf.put(1)
             FfiConverterTypeEntropyGrade.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeMollySocketLink: FfiConverterRustBuffer<MollySocketLink?> {
+    override fun read(buf: ByteBuffer): MollySocketLink? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeMollySocketLink.read(buf)
+    }
+
+    override fun allocationSize(value: MollySocketLink?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeMollySocketLink.allocationSize(value)
+        }
+    }
+
+    override fun write(value: MollySocketLink?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeMollySocketLink.write(value, buf)
         }
     }
 }
@@ -10313,6 +12567,34 @@ public object FfiConverterSequenceTypeAssignment: FfiConverterRustBuffer<List<As
 /**
  * @suppress
  */
+public object FfiConverterSequenceTypeGatewayRegistration: FfiConverterRustBuffer<List<GatewayRegistration>> {
+    override fun read(buf: ByteBuffer): List<GatewayRegistration> {
+        val len = buf.getInt()
+        return List<GatewayRegistration>(len) {
+            FfiConverterTypeGatewayRegistration.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<GatewayRegistration>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeGatewayRegistration.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<GatewayRegistration>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeGatewayRegistration.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceTypeHealthEvent: FfiConverterRustBuffer<List<HealthEvent>> {
     override fun read(buf: ByteBuffer): List<HealthEvent> {
         val len = buf.getInt()
@@ -10387,6 +12669,62 @@ public object FfiConverterSequenceTypeLowStatus: FfiConverterRustBuffer<List<Low
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeLowStatus.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeMollySocketDevice: FfiConverterRustBuffer<List<MollySocketDevice>> {
+    override fun read(buf: ByteBuffer): List<MollySocketDevice> {
+        val len = buf.getInt()
+        return List<MollySocketDevice>(len) {
+            FfiConverterTypeMollySocketDevice.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<MollySocketDevice>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeMollySocketDevice.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<MollySocketDevice>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeMollySocketDevice.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypePushHeader: FfiConverterRustBuffer<List<PushHeader>> {
+    override fun read(buf: ByteBuffer): List<PushHeader> {
+        val len = buf.getInt()
+        return List<PushHeader>(len) {
+            FfiConverterTypePushHeader.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<PushHeader>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypePushHeader.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<PushHeader>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypePushHeader.write(it, buf)
         }
     }
 }
@@ -10482,6 +12820,235 @@ public object FfiConverterSequenceTypeColorPlane: FfiConverterRustBuffer<List<Co
     UniffiLib.uniffi_vernam_ffi_fn_func_pad_tag_for(
     
         FfiConverterByteArray.lower(`padId`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * `DELETE <gateway>/v1/register/<id>` with the delete token.
+         */ fun `gatewayDeleteRequest`(`registration`: GatewayRegistration): PushRequest {
+            return FfiConverterTypePushRequest.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_gateway_delete_request(
+    
+        FfiConverterTypeGatewayRegistration.lower(`registration`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * `POST <gateway>/v1/register` for an APNs or FCM provider.
+         */
+    @Throws(PushException::class) fun `gatewayRegisterRequest`(`gatewayUrl`: kotlin.String, `provider`: PushProvider): PushRequest {
+            return FfiConverterTypePushRequest.lift(
+    uniffiRustCallWithError(PushException) { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_gateway_register_request(
+    
+        FfiConverterString.lower(`gatewayUrl`),FfiConverterTypePushProvider.lower(`provider`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * Lowercase hex SHA-256 of [`hosted_consent_text`].
+         */ fun `hostedConsentSha256`(): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_hosted_consent_sha256(
+    
+        _status)
+}
+    )
+    }
+    
+
+        /**
+         * The hosted-push consent text, `deploy/hosted/CONSENT.md` byte for byte. Show the part
+         * after the first `---` line; the last line gives the three buttons.
+         */ fun `hostedConsentText`(): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_hosted_consent_text(
+    
+        _status)
+}
+    )
+    }
+    
+
+        /**
+         * `POST <MollySocket>/ {uuid, device_id, password, endpoint, ping}`.
+         */ fun `mollysocketConnectionRequest`(`url`: kotlin.String, `device`: MollySocketDevice, `endpoint`: kotlin.String, `ping`: kotlin.Boolean): PushRequest {
+            return FfiConverterTypePushRequest.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_mollysocket_connection_request(
+    
+        FfiConverterString.lower(`url`),FfiConverterTypeMollySocketDevice.lower(`device`),FfiConverterString.lower(`endpoint`),FfiConverterBoolean.lower(`ping`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * `GET <MollySocket>/discover`.
+         */ fun `mollysocketDiscoverRequest`(`url`: kotlin.String): PushRequest {
+            return FfiConverterTypePushRequest.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_mollysocket_discover_request(
+    
+        FfiConverterString.lower(`url`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * `mollysocket://link?vapid=..&type=webserver&url=..` for a typed URL and VAPID key.
+         */
+    @Throws(PushInputException::class) fun `mollysocketLink`(`url`: kotlin.String, `vapid`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(PushInputException) { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_mollysocket_link(
+    
+        FfiConverterString.lower(`url`),FfiConverterString.lower(`vapid`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * 200/204 deleted, 404/410 already gone: all fine.
+         */
+    @Throws(PushException::class) fun `parseGatewayDelete`(`status`: kotlin.UShort)
+        = 
+    uniffiRustCallWithError(PushException) { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_parse_gateway_delete(
+    
+        FfiConverterUShort.lower(`status`),_status)
+}
+    
+    
+
+        /**
+         * Reads the answer to `gateway_register_request`.
+         */
+    @Throws(PushException::class) fun `parseGatewayRegister`(`gatewayUrl`: kotlin.String, `provider`: PushProvider, `status`: kotlin.UShort, `body`: kotlin.ByteArray): GatewayRegistration {
+            return FfiConverterTypeGatewayRegistration.lift(
+    uniffiRustCallWithError(PushException) { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_parse_gateway_register(
+    
+        FfiConverterString.lower(`gatewayUrl`),FfiConverterTypePushProvider.lower(`provider`),FfiConverterUShort.lower(`status`),FfiConverterByteArray.lower(`body`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * The MollySocket version in a `/discover` answer.
+         */
+    @Throws(PushException::class) fun `parseMollysocketDiscover`(`status`: kotlin.UShort, `body`: kotlin.ByteArray): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(PushException) { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_parse_mollysocket_discover(
+    
+        FfiConverterUShort.lower(`status`),FfiConverterByteArray.lower(`body`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * Parses a scanned MollySocket link; `None` when it is not a valid one.
+         */ fun `parseMollysocketLink`(`text`: kotlin.String): MollySocketLink? {
+            return FfiConverterOptionalTypeMollySocketLink.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_parse_mollysocket_link(
+    
+        FfiConverterString.lower(`text`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * The status in MollySocket's answer to a connection.
+         */
+    @Throws(PushException::class) fun `parseMollysocketStatus`(`status`: kotlin.UShort, `body`: kotlin.ByteArray): MollySocketStatus {
+            return FfiConverterTypeMollySocketStatus.lift(
+    uniffiRustCallWithError(PushException) { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_parse_mollysocket_status(
+    
+        FfiConverterUShort.lower(`status`),FfiConverterByteArray.lower(`body`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * A `Sync` re-checks MollySocket at most this often while everything is fine.
+         */ fun `pushCheckIntervalSecs`(): kotlin.ULong {
+            return FfiConverterULong.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_push_check_interval_secs(
+    
+        _status)
+}
+    )
+    }
+    
+
+        /**
+         * The text to show for a push error (the iOS client's wording).
+         */ fun `pushErrorMessage`(`error`: PushException): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_push_error_message(
+    
+        FfiConverterTypePushError.lower(`error`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * True when `mollysocket_url` names the hosted MollySocket's host (any spelling).
+         */ fun `pushIsHosted`(`mollysocketUrl`: kotlin.String, `hostedUrl`: kotlin.String): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_push_is_hosted(
+    
+        FfiConverterString.lower(`mollysocketUrl`),FfiConverterString.lower(`hostedUrl`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * True for an unparsable URL or a reserved `.example` host (a placeholder hosted URL).
+         */ fun `pushIsPlaceholder`(`url`: kotlin.String): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_push_is_placeholder(
+    
+        FfiConverterString.lower(`url`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * Checks a typed or scanned server URL and returns it trimmed, without one trailing `/`.
+         * `allow_insecure_localhost`: also `http://localhost` and `http://127.0.0.1` (debug builds).
+         */
+    @Throws(PushInputException::class) fun `pushParseServerUrl`(`text`: kotlin.String, `allowInsecureLocalhost`: kotlin.Boolean): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(PushInputException) { _status ->
+    UniffiLib.uniffi_vernam_ffi_fn_func_push_parse_server_url(
+    
+        FfiConverterString.lower(`text`),FfiConverterBoolean.lower(`allowInsecureLocalhost`),_status)
 }
     )
     }

@@ -1,14 +1,17 @@
 # Hosted push: consent text
 
 The Vernam app shows this text, unchanged, before it turns on hosted push (SPEC-v0
-section 6). The user must tap "I understand, turn on hosted push". The default choice is
-"Use my own server". Change this file and the app's copy together.
+section 6), on iOS and on Android. The user must tap "I understand, turn on hosted push". The
+default choice is "Use my own server". This file is the one source: the Rust core embeds it
+(`crates/vernam-push`, `hosted_consent_text()` through `vernam-ffi`), and a copy an app still
+bundles must match it byte for byte. A change here also updates the pinned hash in
+`crates/vernam-push/tests/consent.rs`.
 
 ---
 
 ## Turn on hosted push?
 
-To wake your iPhone when a message arrives, a push server must stay logged in to your Signal
+To wake your phone when a message arrives, a push server must stay logged in to your Signal
 account as a linked device. With hosted push, **we run that server for you**.
 
 **What the server operator (us, or anyone who breaks into our server) can do:**
@@ -18,8 +21,11 @@ account as a linked device. With hosted push, **we run that server for you**.
   could read new messages that are not protected by a pad, and send messages as you.
 - **See when each of your messages arrives and how big it is.** This happens even if nobody
   misuses the server.
-- **Know your Signal account id, that you use Vernam, and your iPhone's push token,** and
+- **Know your Signal account id, that you use Vernam, and your phone's push token,** and
   keep a record that links them while hosted push is on. A lawful request can reach it.
+
+**Your phone's push service also learns when your phone is woken:** Apple on an iPhone,
+Google on an Android phone. The wake-up carries no message, no sender and no account id.
 
 **What stays safe:**
 
@@ -42,7 +48,7 @@ your contacts and groups after a takeover, and the timing of your messages.
 You can turn hosted push off at any time in Settings -> Notifications. That deletes your
 push registration, and the server stops using your account at your next message. The
 server's linked device ("MollySocket") and its password stay until it is removed. If this
-iPhone is your primary Signal device, the app removes it. If not, remove "MollySocket" in
+phone is your primary Signal device, the app removes it. If not, remove "MollySocket" in
 Linked devices on your primary device: until then, the operator can still do everything
 listed above.
 
