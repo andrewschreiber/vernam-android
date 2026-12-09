@@ -25,6 +25,7 @@ object InAppDonations {
    * - Able to use PayPal and is in a region where it is able to be accepted.
    */
   fun hasAtLeastOnePaymentMethodAvailable(): Boolean {
+    if (!im.vernam.VernamFeatures.DONATIONS) return false // VERNAM: no donations to Signal from a fork
     return isCreditCardAvailable() || isPayPalAvailable() || isGooglePayAvailable() || isSEPADebitAvailable() || isIDEALAvailable()
   }
 
@@ -35,6 +36,7 @@ object InAppDonations {
     if (inAppPaymentType == InAppPaymentType.RECURRING_BACKUP) {
       error("Not supported.")
     }
+    if (!im.vernam.VernamFeatures.DONATIONS) return false // VERNAM: no donations to Signal from a fork
 
     return when (paymentSourceType) {
       PaymentSourceType.PayPal -> isPayPalAvailableForDonateToSignalType(inAppPaymentType)

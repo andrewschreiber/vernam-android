@@ -55,6 +55,9 @@ import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.emoji.Emojifier
 import org.signal.core.ui.R as CoreUiR
 
+// VERNAM: the donate row stays hidden in this fork (app glue: im.vernam.VernamFeatures.DONATIONS).
+private const val VERNAM_SHOW_DONATE = false
+
 @VisibleForTesting
 object AppSettingsTestTags {
   const val SCROLLER = "scroller"
@@ -181,7 +184,7 @@ fun AppSettingsScreen(
           }
         }
 
-        item {
+        if (VERNAM_SHOW_DONATE) item { // VERNAM: no donate row; donations go to Signal, not to this fork
           Rows.TextRow(
             text = {
               Text(

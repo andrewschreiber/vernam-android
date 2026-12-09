@@ -321,6 +321,8 @@ public class SubmitDebugLogRepository {
 
   @WorkerThread
   private @NonNull String uploadContent(@NonNull String contentType, @NonNull RequestBody requestBody) throws IOException {
+    if (true) throw new IOException("Vernam does not upload debug logs to debuglogs.org"); // VERNAM: debuglogs.org is Signal's; a log never leaves the phone this way
+
     OkHttpClient client = AppDependencies.getOkHttpClient().newBuilder()
                                              .readTimeout(30, TimeUnit.SECONDS)
                                              .writeTimeout(30, TimeUnit.SECONDS)
