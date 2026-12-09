@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Vernam backup exclusions (SPEC-v0 2.3: "State and pad files are excluded from backups").
+  These two attributes merge into the app's <application>. Pads, state and vault blobs live
+  under noBackupFilesDir (never backed up), and the rules exclude them a second time in case
+  a later change moves them. If upstream ever adds its own rules files, the manifest merger
+  fails the build: then copy these <exclude> lines into upstream's files.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:dataExtractionRules="@xml/vernam_data_extraction_rules"
+        android:fullBackupContent="@xml/vernam_full_backup_content" />
+
+</manifest>

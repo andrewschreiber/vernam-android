@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11 and older (and the agent's default onFullBackup). Keep in step with
+  vernam_data_extraction_rules.xml and im.vernam.VernamStorage. no_backup/ is never backed up;
+  the lines below are a second guard.
+-->
+<full-backup-content>
+    <exclude domain="root" path="no_backup/vernam" />
+    <exclude domain="file" path="vernam" />
+</full-backup-content>

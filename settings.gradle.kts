@@ -164,6 +164,9 @@ include(":benchmark")
 include(":baseline-profile")
 include(":microbenchmark")
 include(":language-split-tests")
+// VERNAM: the one-time-pad module (vernam/README.md, VERNAM.md)
+include(":vernam")
+
 // App project name
 project(":app").name = "Signal-Android"
 

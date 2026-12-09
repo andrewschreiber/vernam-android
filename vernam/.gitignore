@@ -1,0 +1,3 @@
+/build
+# Build outputs of ~/git/vernam (vernam/scripts/sync-ffi.sh), never committed.
+/src/main/jniLibs/

@@ -34,3 +34,9 @@ kls_database.db
 .kotlin
 lefthook-local.yml
 sample-videos/
+
+# VERNAM: release keys and signing properties live outside the repo (VERNAM.md, Release); never commit them.
+*.keystore
+*.jks
+*.p12
+vernam-signing.properties

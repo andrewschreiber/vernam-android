@@ -6,7 +6,7 @@
 buildTools = "36.0.0"
 compileSdk = "37"
 targetSdk = "36"
-minSdk = "23"
+minSdk = "27" # VERNAM: the Vernam layer (Keystore, Camera2 RAW, vernam-ffi built for API 27) needs 27 (upstream: 23)
 ndk = "28.0.13004108"
 javaVersion = "21"
 kotlinJvmTarget = "21"

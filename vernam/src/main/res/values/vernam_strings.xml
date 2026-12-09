@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Vernam UI strings (English). The push setup strings are in vernam_push_strings.xml.
+  Translators: "pad" is the one-time pad shared by two phones. "Signal-only" means a message or
+  file protected by Signal's encryption only, not by the pad. Grade 2 must never be called a
+  one-time pad (SPEC-v0 section 4). Strings named *_err_* and vernam_net_* are sentence fragments
+  that go after a colon or inside another sentence: keep them lowercase.
+-->
+<resources>
+    <string name="vernam_back">Back</string>
+    <string name="vernam_loading">Loading…</string>
+    <string name="vernam_bytes_of">%1$s of %2$s</string>
+    <string name="vernam_bullet">• %1$s</string>
+
+    <!-- Entropy grades (SPEC-v0 4) -->
+    <string name="vernam_grade_0">Grade 0: camera noise only (one-time pad)</string>
+    <string name="vernam_grade_1">Grade 1: camera noise mixed with the system generator</string>
+    <string name="vernam_grade_2">Grade 2: system generator only (not a one-time pad)</string>
+    <string name="vernam_grade_unknown">Grade unknown</string>
+
+    <!-- The chat settings row -->
+    <string name="vernam_pad_title">One-time pad</string>
+    <string name="vernam_pad_settings_summary">Pad status, budget, create, transfer, retire</string>
+
+    <!-- Pad screen: status -->
+    <string name="vernam_pad_chat_with">Chat with %1$s</string>
+    <string name="vernam_pad_none">No pad. Messages in this chat use Signal\'s encryption only.</string>
+    <string name="vernam_pad_retired">The pad is retired. Messages in this chat use Signal\'s encryption only until you make a new pad.</string>
+    <string name="vernam_pad_unavailable">The pad cannot be used now. Sending in this chat fails until it can.</string>
+    <string name="vernam_pad_unlock">Unlock this phone to use the pad.</string>
+    <string name="vernam_pad_did_not_open">The pad did not open (%1$s).</string>
+    <string name="vernam_pad_not_1to1">One-time pads work only in a 1:1 chat with a registered Signal user.</string>
+    <string name="vernam_pad_no_safety_number_first">There is no safety number for this chat yet. Send or receive one message first.</string>
+    <string name="vernam_pad_no_safety_number">There is no safety number for this chat yet.</string>
+    <string name="vernam_pad_active">Pad active</string>
+    <string name="vernam_pad_active_details">Pad tag %1$s · %2$s · role %3$s</string>
+    <string name="vernam_pad_not_otp">This pad is not a one-time pad.</string>
+    <string name="vernam_pad_rollback">Warning: this pad\'s state went back in time (a restore or a copy). Pad bytes may have been used twice. Retire it and make a new pad.</string>
+    <!-- A burned copy (SPEC-v0 2.8): iOS and Desktop use the same English. -->
+    <string name="vernam_pad_stopped_title">Pad stopped sending</string>
+    <string name="vernam_pad_stopped_body">This device\'s copy of the pad was restored from an older state, so it can no longer send safely. You can still read new messages. Make a new pad in person.</string>
+    <string name="vernam_pad_stopped_open">Pad settings</string>
+    <string name="vernam_pad_you_can_send">You can send</string>
+    <string name="vernam_pad_peer_can_send">%1$s can send</string>
+    <string name="vernam_pad_reserve">Reserve: %1$s slabs owned, %2$s left. The reserve extends text and notices when a region runs low.</string>
+    <string name="vernam_budget_text">Text: %1$s (about %2$s short messages)</string>
+    <string name="vernam_budget_files">Files: %1$s</string>
+    <string name="vernam_budget_notices">Notices: %1$s</string>
+
+    <!-- Pad screen: notices (control envelopes) and retire -->
+    <string name="vernam_pad_notices_waiting">Pad notices waiting for %1$s: %2$d.</string>
+    <string name="vernam_pad_send_notices">Send them now</string>
+    <string name="vernam_pad_notices_sent">Sent.</string>
+    <plurals name="vernam_pad_notices_left">
+        <item quantity="one">%1$d notice is still waiting. Check the connection and try again.</item>
+        <item quantity="other">%1$d notices are still waiting. Check the connection and try again.</item>
+    </plurals>
+    <string name="vernam_pad_retire_button">Retire this pad</string>
+    <string name="vernam_pad_retire_title">Retire the pad?</string>
+    <string name="vernam_pad_retire_body">Both phones stop using it, and new messages use Signal\'s encryption only. This cannot be undone. To keep pad protection, make a new pad afterwards.</string>
+    <string name="vernam_pad_retire_confirm">Retire</string>
+    <string name="vernam_pad_retired_told">The pad is retired, and the other phone was told.</string>
+    <string name="vernam_pad_retired_not_told">The pad is retired. The notice to the other phone is not sent yet; try again below.</string>
+    <string name="vernam_pad_retire_failed">Could not retire the pad (%1$s).</string>
+
+    <!-- Pad screen: make a pad -->
+    <string name="vernam_pad_make_heading">Make a pad</string>
+    <string name="vernam_pad_make_body">One phone makes the pad bytes and sends them. The other phone receives. Do it with both phones in the same room.</string>
+    <string name="vernam_pad_make_camera">Make pad bytes with the camera</string>
+    <string name="vernam_pad_make_no_camera">Without the camera (not a one-time pad)</string>
+    <string name="vernam_pad_grade2_title">Grade 2: system generator only</string>
+    <string name="vernam_pad_grade2_body">The pad bytes come from the phone\'s random number generator, not from the camera. This is strong encryption but NOT a one-time pad, and the pad screen will say so.</string>
+    <string name="vernam_pad_grade2_confirm">Make %1$d MiB</string>
+    <string name="vernam_pad_make_failed">Could not make the pad bytes (%1$s).</string>
+    <string name="vernam_pad_bytes_ready">Pad bytes ready: %1$s</string>
+    <string name="vernam_pad_bytes_memory_only">They stay in memory only. Send them now, or they are lost when the app closes.</string>
+    <string name="vernam_pad_bytes_discard">Throw them away</string>
+    <string name="vernam_pad_send_to">Send the pad to %1$s</string>
+    <string name="vernam_pad_receive_from">Receive a pad from %1$s</string>
+    <string name="vernam_pad_ready">The pad is ready. New messages in this chat are pad-protected.</string>
+    <string name="vernam_pad_save_failed">The pad could not be saved (%1$s). It was shredded.</string>
+    <string name="vernam_pad_shredded">The pad was shredded. Nothing was saved.</string>
+
+    <!-- Pad transfer: send -->
+    <string name="vernam_xfer_send_heading">Send the pad</string>
+    <string name="vernam_xfer_send_first">Start \"Receive a pad\" on the other phone first.</string>
+    <string name="vernam_xfer_send_scan">Scan its QR code (Wi-Fi or its hotspot)</string>
+    <string name="vernam_xfer_send_code">Type its code and address (no camera)</string>
+    <string name="vernam_xfer_send_courier">Scan its QR code, then send a pad file</string>
+    <string name="vernam_xfer_send_courier_note">A pad file holds only ciphertext. Send it by any route (Nearby Share, a USB drive). Anyone who also saw the QR code can open it, so keep the QR code private.</string>
+    <string name="vernam_xfer_code_heading">Code and address from the receiving phone</string>
+    <string name="vernam_xfer_code_label">Code (10 digits)</string>
+    <string name="vernam_xfer_address_label">Address, for example 192.168.1.20:40123</string>
+    <string name="vernam_xfer_code_once">Each code works once. After a failure, make a new code on the receiving phone.</string>
+    <string name="vernam_xfer_type_address">Type the address shown on the receiving phone, for example 192.168.1.20:40123.</string>
+    <string name="vernam_xfer_share_failed">The pad file cannot be shared from here.</string>
+    <string name="vernam_xfer_share_chooser">Send the pad file (ciphertext only)</string>
+
+    <!-- Pad transfer: receive -->
+    <string name="vernam_xfer_receive_heading">Receive a pad</string>
+    <string name="vernam_xfer_receive_qr">Show a QR code (same Wi-Fi)</string>
+    <string name="vernam_xfer_receive_qr_hotspot">Show a QR code with a hotspot (no shared Wi-Fi)</string>
+    <string name="vernam_xfer_receive_code">Show a code (other phone has no camera)</string>
+    <string name="vernam_xfer_receive_courier">Receive a pad file</string>
+    <string name="vernam_xfer_scan_this">Scan this with the sending phone</string>
+    <string name="vernam_xfer_qr_secret">The QR code is a secret: show it only to the other phone.</string>
+    <string name="vernam_xfer_type_this">Type this on the sending phone</string>
+    <string name="vernam_xfer_address">Address: %1$s</string>
+    <string name="vernam_xfer_address_none">none found. Connect to Wi-Fi or use a hotspot.</string>
+    <string name="vernam_xfer_hotspot_on">Hotspot \"%1$s\" is on. The sending phone joins it from the QR code. Password: %2$s</string>
+    <string name="vernam_xfer_no_address">This phone has no network address. Connect to Wi-Fi, or go back and use a hotspot.</string>
+    <string name="vernam_xfer_waiting">Waiting for the other phone…</string>
+    <string name="vernam_xfer_courier_step1">1. Let the sending phone scan this</string>
+    <string name="vernam_xfer_courier_step2">2. Open the pad file it sends you</string>
+    <string name="vernam_xfer_courier_choose">Choose the pad file (.vpadx)</string>
+    <string name="vernam_xfer_courier_stay">Stay on this screen until the file is read. If you leave, the pairing is gone and the file cannot be opened.</string>
+    <string name="vernam_xfer_pairing_gone">Show the QR code again: the pairing for this file is gone.</string>
+
+    <!-- Pad transfer: progress -->
+    <string name="vernam_xfer_starting">Starting…</string>
+    <string name="vernam_xfer_starting_hotspot">Starting the hotspot…</string>
+    <string name="vernam_xfer_hotspot_failed">The hotspot did not start: %1$s.</string>
+    <string name="vernam_xfer_joining">Joining \"%1$s\"…</string>
+    <string name="vernam_xfer_join_failed">Could not join the other phone\'s hotspot: %1$s. Name: %2$s</string>
+    <string name="vernam_xfer_receiving">Receiving the pad…</string>
+    <string name="vernam_xfer_sending">Sending the pad…</string>
+    <string name="vernam_xfer_reading">Reading the pad file…</string>
+    <string name="vernam_xfer_writing">Writing the pad file…</string>
+    <string name="vernam_xfer_no_source">Create the pad bytes first (camera, or without camera).</string>
+
+    <!-- Pad transfer: errors -->
+    <string name="vernam_xfer_err_space">This phone has too little free space for this pad (%1$s; %2$s free, 256 MiB must stay free). Nothing was saved.</string>
+    <string name="vernam_xfer_err_auth">The other phone did not accept this pairing. Make a new QR code or code and try again.</string>
+    <string name="vernam_xfer_err_bad_code">The code must be 10 digits.</string>
+    <string name="vernam_xfer_err_bad_qr">That QR code is not a Vernam pad transfer code.</string>
+    <string name="vernam_xfer_err_no_route">The other phone did not answer. Check that both phones are on the same network or hotspot.</string>
+    <string name="vernam_xfer_err_timed_out">The transfer timed out.</string>
+    <string name="vernam_xfer_err_cancelled">The transfer was cancelled.</string>
+    <string name="vernam_xfer_err_identity">This pad was made for another chat. Nothing was saved.</string>
+    <string name="vernam_xfer_err_too_large">The pad is larger than this phone accepts.</string>
+    <string name="vernam_xfer_err_spent">This pairing was already used. Make a new one.</string>
+    <string name="vernam_xfer_err_failed">The transfer failed (%1$s).</string>
+
+    <!-- Pad transfer: the verify-code compare (SPEC-v0 5.8) -->
+    <string name="vernam_verify_send_file_to">Send the pad file to %1$s</string>
+    <string name="vernam_verify_share">Share the pad file</string>
+    <string name="vernam_verify_then">Then compare the words below when %1$s has opened the file.</string>
+    <string name="vernam_verify_compare">Compare these words with %1$s</string>
+    <string name="vernam_verify_how">Read them aloud, or compare the screens side by side. Both phones must show the same words.</string>
+    <string name="vernam_verify_differ_note">If they differ, someone may be in the middle. Tap \"They differ\": the pad is shredded on this phone, and nothing is sent.</string>
+    <string name="vernam_verify_match">They match</string>
+    <string name="vernam_verify_differ">They differ</string>
+
+    <!-- The transfer QR scanner -->
+    <string name="vernam_qr_title">Scan the pad QR code</string>
+    <string name="vernam_qr_prompt">Scan the QR code on the receiving phone</string>
+    <string name="vernam_qr_camera_needed">The camera is needed to scan the pad QR code.</string>
+
+    <!-- Hotspot reasons: they follow "The hotspot did not start:" or "Could not join the other phone's hotspot:" -->
+    <string name="vernam_net_no_wifi">no Wi-Fi on this device</string>
+    <string name="vernam_net_no_name">the hotspot started without a network name</string>
+    <string name="vernam_net_no_channel">no free Wi-Fi channel</string>
+    <string name="vernam_net_disallowed">hotspots are not allowed on this device</string>
+    <string name="vernam_net_incompatible">turn off the other hotspot or tethering first</string>
+    <string name="vernam_net_failed">the hotspot failed (%1$d)</string>
+    <string name="vernam_net_permission">permission needed: nearby devices (or location on Android 12 and older)</string>
+    <string name="vernam_net_running">a hotspot is already running for this app</string>
+    <string name="vernam_net_join_by_hand">join \"%1$s\" in Wi-Fi settings, then come back</string>
+    <string name="vernam_net_join_failed">could not join \"%1$s\"</string>
+    <string name="vernam_net_no_change_permission">no permission to change the network</string>
+
+    <!-- Camera entropy screen (SPEC-v0 4) -->
+    <string name="vernam_cam_title">Make pad bytes</string>
+    <string name="vernam_cam_checking">Checking the camera…</string>
+    <string name="vernam_cam_permission_needed">The camera permission is needed.</string>
+    <string name="vernam_cam_front">Front %1$s</string>
+    <string name="vernam_cam_back">Back %1$s</string>
+    <string name="vernam_cam_info">Camera %1$s: %2$sx%3$s RAW, %4$s, ISO %5$s-%6$s analog</string>
+    <string name="vernam_cam_info_fps">Camera %1$s: %2$sx%3$s RAW, %4$s, ISO %5$s-%6$s analog, up to %7$.0f fps</string>
+    <string name="vernam_cam_lit">Lit flat scene</string>
+    <string name="vernam_cam_face_down">Face-down on screen light</string>
+    <string name="vernam_cam_face_down_hint">Tap Calibrate or Start, then lay the phone face down within 5 seconds.</string>
+    <string name="vernam_cam_torch_down">Screen-up on torch light</string>
+    <string name="vernam_cam_torch_down_hint">Lay the phone screen up on a plain table, then tap Calibrate or Start. The torch lights the table under the back camera.</string>
+    <string name="vernam_cam_iso">ISO %1$s</string>
+    <string name="vernam_cam_iso_fixed">ISO %1$s (fixed by the calibration)</string>
+    <string name="vernam_cam_exposure">Exposure %1$.1f ms</string>
+    <string name="vernam_cam_exposure_fixed">Exposure %1$.1f ms (fixed by the calibration)</string>
+    <string name="vernam_cam_calibration_intro">Calibration measures this sensor once: its gain, its noise at each brightness, and its bad pixels. It takes %1$s short bursts at different brightness levels.</string>
+    <string name="vernam_cam_calibrate">Calibrate</string>
+    <string name="vernam_cam_start">Start making pad bytes</string>
+    <string name="vernam_cam_calibrate_again">Calibrate again</string>
+    <string name="vernam_cam_done">Done.</string>
+    <string name="vernam_cam_level">Level %1$s of %2$s</string>
+    <string name="vernam_cam_level_dim" formatted="false">Make the scene dim: about 5-15% brightness above. Keep the phone still.</string>
+    <string name="vernam_cam_level_bright" formatted="false">Make the scene bright: about 50-70%, with no clipping. Keep the phone still.</string>
+    <string name="vernam_cam_level_brighter">Make the scene brighter than the last level. Change only the light, not the camera settings.</string>
+    <string name="vernam_cam_capture_level">Capture this level</string>
+    <string name="vernam_cam_next_level">Next level</string>
+    <string name="vernam_cam_finish">Finish</string>
+    <string name="vernam_cam_halted">The health checks stopped the generator. The scene or the sensor changed. Fix it (steady light, nothing moving), then continue. This session can no longer give grade 0.</string>
+    <string name="vernam_cam_continue_grade1">Continue (grade 1 at best)</string>
+    <string name="vernam_cam_use_grade0">Use %1$s MiB (grade 0)</string>
+    <string name="vernam_cam_use_grade1">Use %1$s MiB mixed with the system generator (grade 1)</string>
+    <string name="vernam_cam_live_report">Live report</string>
+    <string name="vernam_cam_waiting_frames">Waiting for frames…</string>
+    <string name="vernam_cam_pad_bytes">Pad bytes: %1$s of %2$s</string>
+    <string name="vernam_cam_counts">Frames %1$s, pairs %2$s, blocks passed %3$s, dropped %4$s, health failures %5$s</string>
+    <string name="vernam_cam_drops">Dropped: %1$s failed, %2$s rolled back, %3$s partial, %4$s extract. 90B alarms %5$s (bound %6$.2f), model alarms %7$s (bound %8$.2f), reuse alarms %9$s (bound %10$.2f)</string>
+    <string name="vernam_cam_per_block">Per block: at least %1$.0f bits of min-entropy in, %2$s bits out (ε = 2^-%3$s)</string>
+    <string name="vernam_cam_grade0_so_far">Grade 0 so far. Any block that failed a check was dropped, and the SP 800-90B alarms are within their false-alarm rate.</string>
+    <string name="vernam_cam_not_grade0">Not grade 0: a health check failed in this session, or the SP 800-90B alarms were too many for a good source.</string>
+    <string name="vernam_cam_grade">Grade: %1$s</string>
+    <string name="vernam_cam_event">• %1$s: %2$s</string>
+    <string name="vernam_cam_pad_size">Pad size</string>
+    <string name="vernam_cam_mib">%1$s MiB</string>
+    <string name="vernam_cam_size_note" formatted="false">16 MiB holds roughly 5,000 short messages each way (10% of the pad per direction is for text). Files need more.</string>
+    <string name="vernam_cam_brightness">Brightness %1$s%% of full scale</string>
+    <string name="vernam_cam_brightness_clipped">Brightness %1$s%% of full scale, %2$.1f%% clipped</string>
+    <string name="vernam_cam_off">%1$s (camera off)</string>
+    <string name="vernam_cam_too_bright">Too bright: lower the exposure or the light.</string>
+    <string name="vernam_cam_too_dark">Too dark: raise the exposure or the light.</string>
+    <string name="vernam_cam_refused_title">This phone cannot make one-time pad bytes</string>
+    <string name="vernam_cam_refused_body">Vernam reads raw sensor noise, before the phone\'s image processing. That needs a camera with RAW capture and manual ISO and exposure (Camera2 RAW_SENSOR and MANUAL_SENSOR). No camera on this phone offers both:</string>
+    <string name="vernam_cam_refused_alt">Make the pad on the other phone and receive it here, or use the option without the camera (grade 2, not a one-time pad).</string>
+    <string name="vernam_cam_howto">How to set up</string>
+    <string name="vernam_cam_lit_1">• Point the camera at a flat, plain, evenly lit surface: a white wall or a sheet of paper, close enough to be out of focus.</string>
+    <string name="vernam_cam_lit_2">• Use steady light (daylight or a lamp). Avoid flickering screens and moving shadows.</string>
+    <string name="vernam_cam_lit_3">• Rest the phone on something. Nothing in view may move.</string>
+    <string name="vernam_cam_lit_4">• Set the exposure so the brightness is in the middle of the scale, with no clipping.</string>
+    <string name="vernam_cam_face_1">• Put a sheet of white paper on a table.</string>
+    <string name="vernam_cam_face_2">• Start, then lay the phone face down on the paper. The screen lights the paper, and the front camera sees an even glow.</string>
+    <string name="vernam_cam_face_3">• Do not touch the phone until it vibrates.</string>
+    <string name="vernam_cam_torch_1">• Lay the phone screen up on a plain, flat table or a sheet of paper.</string>
+    <string name="vernam_cam_torch_2">• The torch lights the surface under the back camera, and the app sets the exposure.</string>
+    <string name="vernam_cam_frames_memory">Frames stay in memory and are never saved.</string>
+    <string name="vernam_cam_calibrated">Calibrated</string>
+    <string name="vernam_cam_cal_crop">%1$s: %2$sx%3$s crop, ISO %4$s, %5$.1f ms</string>
+    <string name="vernam_cam_cal_gain">Gain step %1$.3f DN, read noise %2$.2f e-, photon transfer slope %3$.3f</string>
+    <string name="vernam_cam_cal_range">Signal range %1$.0f-%2$.0f DN, %3$s pixels masked</string>
+    <string name="vernam_cam_cal_bound">Bound: %1$.2f bits per sample</string>
+    <string name="vernam_cam_fd_calibrating">Calibrating, level %1$s of %2$s. Keep the phone face down.</string>
+    <string name="vernam_cam_fd_making">Making pad bytes: %1$s of %2$s MiB. Keep the phone face down.</string>
+    <string name="vernam_cam_fd_stopped">Stopped: %1$s. Pick the phone up.</string>
+    <string name="vernam_cam_fd_health">a health check failed</string>
+    <string name="vernam_cam_fd_options">Show the options</string>
+    <string name="vernam_cam_td_calibrating">Calibrating, level %1$s of %2$s. Keep the phone still, screen up.</string>
+    <string name="vernam_cam_td_making">Making pad bytes: %1$s of %2$s MiB. Keep the phone still, screen up.</string>
+    <string name="vernam_cam_td_stopped">Stopped: %1$s.</string>
+    <string name="vernam_cam_new_session">Start a new session</string>
+    <string name="vernam_cam_err_frame">Frame refused: %1$s</string>
+    <string name="vernam_cam_err_calibration">Calibration failed: %1$s. Use a flatter, steadier light, and make each level clearly brighter than the last.</string>
+    <string name="vernam_cam_err_stale_calibration">The stored calibration is from an older version. Calibrate again.</string>
+    <string name="vernam_cam_err_ledger">The frame ledger failed (%1$s). Collection stopped. Start a new session; if it fails again, restart the app.</string>
+    <string name="vernam_cam_replayed">A frame from an earlier session was fed again, so the generator refused it. The session can no longer give grade 0.</string>
+    <string name="vernam_cam_err_generator">The generator did not start: %1$s</string>
+    <string name="vernam_cam_err_health">This session is not grade 0 (a health check failed, or the SP 800-90B alarms were too many). Mix them with the system generator (grade 1), or start a new session.</string>
+    <string name="vernam_cam_err_not_ready">Not ready: %1$s</string>
+
+    <!-- Files in a pad chat (SPEC-v0 2.9) -->
+    <string name="vernam_files_title">Files in a pad chat</string>
+    <string name="vernam_files_intro">Choose how each file is sent. Each pad-protected file goes as its own message. The text goes with the Signal-only files, or through the pad when every file is pad-protected.</string>
+    <string name="vernam_files_pad_protected">Pad-protected</string>
+    <string name="vernam_files_signal_only">Signal-only</string>
+    <string name="vernam_files_too_large">Over 16 MiB: Signal-only.</string>
+    <string name="vernam_files_send">Send</string>
+    <string name="vernam_files_label_file">File</string>
+    <string name="vernam_files_label_photo">Photo</string>
+    <string name="vernam_files_label_video">Video</string>
+    <string name="vernam_files_label_audio">Audio</string>
+    <plurals name="vernam_files_sealing">
+        <item quantity="one">Sealing the file with the pad…</item>
+        <item quantity="other">Sealing %1$d files with the pad…</item>
+    </plurals>
+    <string name="vernam_files_not_sent_title">Pad-protected files not sent</string>
+    <string name="vernam_files_not_sent_body">Nothing was sent: %1$s.</string>
+    <!-- Reasons: they follow "Nothing was sent:" -->
+    <string name="vernam_files_err_generic">an error (%1$s)</string>
+    <string name="vernam_files_err_no_aci">no Signal account id for this chat</string>
+    <string name="vernam_files_err_no_pad">this chat has no pad</string>
+    <string name="vernam_files_err_retired">the pad is retired</string>
+    <string name="vernam_files_err_unlock">unlock this phone first</string>
+    <string name="vernam_files_err_cannot_open">the pad cannot be opened (%1$s)</string>
+    <string name="vernam_files_err_over_limit">a file is over 16 MiB</string>
+    <string name="vernam_files_err_unreadable">a file could not be read</string>
+    <string name="vernam_files_err_no_room">the pad has too little room for this file</string>
+    <!-- Media whose chat is picked after the media (audit P6) -->
+    <string name="vernam_route_refused_title">Pad chat selected</string>
+    <string name="vernam_route_refused_body">Files go to a pad chat only by themselves, so you can choose pad-protected or Signal-only. Pick that chat alone, and forward one message at a time.</string>
+    <string name="vernam_route_view_once">View-once files go to a pad chat only from that chat. Open the chat to send them.</string>
+    <string name="vernam_route_scheduled">Scheduled files go to a pad chat only from that chat. Open the chat to schedule them.</string>
+    <string name="vernam_files_err_stopped">the pad stopped sending on this device. Make a new pad in person</string>
+    <string name="vernam_files_err_seal_failed">the pad could not seal a file (%1$s)</string>
+    <string name="vernam_files_err_unwritable">a file could not be written</string>
+
+    <!-- Linked devices (SPEC-v0 2.10): the primary gives a Signal linked device its share of the pad. -->
+    <string name="vernam_linked_heading">Linked devices</string>
+    <string name="vernam_linked_body">Give one of your Signal linked devices (your computer) its own share of what you can still send. That device then sends pad-protected messages too. This phone stays the main copy.</string>
+    <string name="vernam_linked_not_loaded">The list of Signal linked devices could not be loaded. Shares already given are shown below.</string>
+    <string name="vernam_linked_none">No Signal linked device. Link your computer in Settings > Linked devices first.</string>
+    <string name="vernam_linked_unnamed">Device %1$s</string>
+    <string name="vernam_linked_share">Pad device %1$s: a share of %2$s of text</string>
+    <string name="vernam_linked_share_not_sent">Pad device %1$s: assigned, its copy was not sent</string>
+    <string name="vernam_linked_no_share">No pad share</string>
+    <string name="vernam_linked_give">Send pad share</string>
+    <string name="vernam_linked_revoke">Revoke pad share</string>
+    <string name="vernam_linked_orphan">Pad device %1$s (not linked in Signal now)</string>
+    <string name="vernam_linked_this_copy">This copy is linked device %1$s. Only the main phone gives and revokes pad shares.</string>
+    <string name="vernam_linked_revoke_title">Revoke this pad share?</string>
+    <string name="vernam_linked_revoke_body">The device stops sending with this pad. What it sent and this phone has not seen yet is lost. %1$s and your other devices are told.</string>
+    <string name="vernam_linked_revoked">Pad share revoked.</string>
+    <string name="vernam_linked_revoked_not_told">Pad share revoked. The notice waits and is sent when you are online.</string>
+    <string name="vernam_linked_revoke_failed">The pad share was not revoked (%1$s).</string>
+    <string name="vernam_device_copy_heading">Send a pad share to %1$s</string>
+    <string name="vernam_device_copy_share">Share: %1$s %% of what you can still send</string>
+    <string name="vernam_device_copy_first">On the computer, open this chat\'s pad panel and choose to receive the pad from your phone. It shows a QR code or a 10-digit code.</string>
+    <string name="vernam_device_copy_scan">Scan its QR code</string>
+    <string name="vernam_device_copy_code">Type its 10-digit code</string>
+    <string name="vernam_device_copy_courier">Write a courier file for its QR code</string>
+    <string name="vernam_device_copy_retry_note">Each try gives the share a new pad device number. A failed try is revoked, so nothing is ever sent twice.</string>
+    <string name="vernam_device_copy_sending">Sending the pad share</string>
+    <string name="vernam_device_copy_failed">The pad share was not sent: %1$s. The failed share was revoked; try again for a new one.</string>
+    <string name="vernam_device_copy_split_waiting">The share notice to %1$s waits and is sent when you are online.</string>
+    <string name="vernam_device_copy_done">The pad share is on %1$s.</string>
+    <string name="vernam_device_copy_differ_done">The pad is retired, and the other phone was told. The share may be on an unknown device, which holds the whole pad. Make a new pad to keep pad protection.</string>
+    <string name="vernam_device_copy_differ_not_told">The pad is retired. The share may be on an unknown device, which holds the whole pad. The notice to the other phone is not sent yet; send it below.</string>
+    <string name="vernam_device_copy_differ_retire_failed">The pad could not be retired. The share may be on an unknown device, which can read every later message on this pad. Retire the pad now.</string>
+    <string name="vernam_device_verify_compare">Compare these words with the screen of %1$s</string>
+    <string name="vernam_device_verify_how">The computer must show the same words and digits. Confirm there too.</string>
+    <string name="vernam_device_verify_differ_note">If they differ, another device may have received the share. The share holds the whole pad, so tap \"They differ\": the pad is retired at once, and you make a new one.</string>
+    <string name="vernam_device_verify_answer_first">Compare the codes first, then tap \"They match\" or \"They differ\".</string>
+    <string name="vernam_device_send_file_to">Move the courier file to %1$s and import it in the pad panel</string>
+    <string name="vernam_unlink_title">Revoke the pad share of the unlinked device?</string>
+    <string name="vernam_unlink_body">The device you unlinked holds pad shares for %1$s. Revoke them now so it cannot send with your pads. Its messages that this phone has not seen yet are lost.</string>
+    <string name="vernam_unlink_revoke">Revoke</string>
+    <string name="vernam_unlink_keep">Not now</string>
+</resources>

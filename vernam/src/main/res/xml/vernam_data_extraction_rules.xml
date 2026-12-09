@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+: cloud backup and device-to-device transfer. A pad must never reach a second
+  device or a backup (two copies of a pad is a two-time pad). Keep in step with
+  vernam_full_backup_content.xml and im.vernam.VernamStorage.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="no_backup/vernam" />
+        <exclude domain="file" path="vernam" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="no_backup/vernam" />
+        <exclude domain="file" path="vernam" />
+    </device-transfer>
+</data-extraction-rules>
