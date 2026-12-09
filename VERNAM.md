@@ -30,7 +30,7 @@ reference: `vernam/README.md`.
 All of it compiles and the module's unit tests pass (section 6). None of it ran on a device.
 
 - **`:vernam` module** (45 files, byte copies except comments): the generated UniFFI bindings
-  (`im/vernam/ffi/vernam_ffi.kt`, core `4e5e57f`; ported at `d42d5e6`, bindings unchanged since), `KeystoreKeyVault` and the counters,
+  (`im/vernam/ffi/vernam_ffi.kt`, core `e8ea55a` since 2026-12-09: the push contract, section 4; ported at `d42d5e6`), `KeystoreKeyVault` and the counters,
   `VernamStorage` (`no_backup/vernam`), the carrier mapping (`VernamCarrier`, DataMessage field
   22094 and the `application/vnd.vernam.otp` file carrier), the pad-to-chat binding and linked
   shares, pad budgets and dirs, transfer helpers (QR, code, hotspot, courier), the RAW camera
@@ -38,9 +38,10 @@ All of it compiles and the module's unit tests pass (section 6). None of it ran 
   launcher icon, UI strings (English), and the unit tests.
 - **Build wiring:** `include(":vernam")`, `implementation(project(":vernam"))`, JNA `5.18.1@aar`
   with its checksum in `gradle/verification-metadata.xml`, `vernam/scripts/sync-ffi.sh` and the
-  `FFI_REV` pin (`4e5e57fa6a33927026852c133844a35b3ab9c9dd`), and the `preBuild` checks:
-  `checkVernamNative` (the `.so` files exist and were built at the pin), `checkVernamHooks` (52
-  `VERNAM:` hook lines in upstream files) and the new `checkVernamNoSignalFcm` (section 4).
+  `FFI_REV` pin (`e8ea55a8a8974702cc74e71ed3e28bc57c31b573`), and the `preBuild` checks:
+  `checkVernamNative` (the `.so` files exist and were built at the pin), `checkVernamHooks` (the
+  `VERNAM:` hook lines in upstream files, 62 entries with the push hooks) and the new
+  `checkVernamNoSignalFcm` (section 4).
 - **App glue** `app/src/main/java/im/vernam/` (byte copies except comments): send
   (`VernamOutgoing`, `VernamAttachmentChoice`, `VernamMediaRoute`), receive (`VernamInbox`),
   pad files (`VernamFiles`), the pad text store (`VernamTexts`, `VernamMessageDatabase`, SQLCipher
@@ -66,8 +67,8 @@ All of it compiles and the module's unit tests pass (section 6). None of it ran 
 
 | Molly fork | Here | Why |
 |---|---|---|
-| Molly's UnifiedPush + MollySocket, Vernam push setup screen (`VernamPushSetupActivity`), hooks in `NotificationsSettingsEntry` and `UnifiedPushSettingsFragment` | Not ported. No push service at all: websocket in a foreground service (section 4) | Molly-only code (about 1,500 lines in `im/molly/unifiedpush` plus the UnifiedPush connector library). Port it as a follow-up (open item O1). |
-| `VernamFcmPolicy`: FCM opt-in | `VernamFcmPolicy`: FCM never. Hooks in `FcmUtil.getToken`, `ApplicationContext.initializeFcmCheck`, `FcmRefreshJob.onRun` | Upstream's FCM is Signal's own Firebase sender (section 4). |
+| Molly's UnifiedPush + MollySocket (`im/molly/unifiedpush/*`, `UnifiedPushRefreshJob`, `UnifiedPushValues`), Vernam push setup screen (`VernamPushSetupActivity`), hooks in `NotificationsSettingsEntry` and `UnifiedPushSettingsFragment` | Ported onto the core's `PushMachine` (section 4): `im/vernam/push/*` in the app and `:vernam`, one settings row, six hooks | The decisions (when to register, link, relink, clean up) live once in the Rust core for iOS and Android (research 15). Kotlin keeps the transport, the device link, the token sources and the UI. |
+| `VernamFcmPolicy`: FCM opt-in | `VernamFcmPolicy`: Signal's FCM sender never. Hooks in `FcmUtil.getToken`, `ApplicationContext.initializeFcmCheck`, `FcmRefreshJob.onRun`. Vernam's own sender only in the `fcm` flavor, through the push-gateway | Upstream's FCM is Signal's own Firebase sender (section 4). |
 | Molly's encrypted-database passphrase (the "locked" app state) | Nothing to replace | Upstream has no passphrase lock. The Vernam code only catches "database not ready" and retries; the comments now say that. `KeyCachingService.isLocked(context)` is upstream's screen-lock state, and the notification hook uses it as before. |
 | `VernamMessageDatabase` keyed by "Molly's database secret" | Same class, same call, `org.signal.storage.database.DatabaseSecretProvider` | Upstream has the identical API at the identical path. |
 | Rebrand overlay for "Molly" plus a short list of "Signal = this app" strings | Overlay for "Signal = this app" strings in every locale, from Molly's `mollyify="true"` list (227 names, `vernam/scripts/app-self-strings.txt`); `app_name` = Vernam | Upstream says "Signal" for both the app and the service; Molly already sorted which is which for this exact base. |
@@ -152,36 +153,94 @@ registration, message, attachment and remote-config paths with a test number bef
 
 ## 4. Push design
 
-**Decision for now: websocket only, no push provider, nothing sent to Signal's FCM.**
+**State (2026-12-09): MollySocket push is ported onto the shared core (research 15, steps 6 and 7).
+It compiles and its unit tests pass. Nothing ran on a phone, and no Vernam server exists yet.**
+Design: `~/git/vernam/docs/research/15-push-architecture-2026-12-09.md`.
 
-- Signal-Android's FCM client uses Signal's Firebase project (sender `312334754206`,
-  `res/values/firebase_messaging.xml`). That sender belongs to Signal's package. A fork with its own
-  application id must not ask it for a token, and must not upload such a token to Signal's server
-  (where Signal would then push for this account through Signal's sender).
-- This fork deletes `firebase_messaging.xml`, removes `FirebaseInitProvider` from the manifest, and
-  gates the three token paths on `VernamFcmPolicy.mayFetchFcmToken()` (always false). The build
-  fails (`:vernam:checkVernamNoSignalFcm`) if the sender id appears in any XML under `app/src`.
-- Result: registration has no FCM token, so it stores `fcmEnabled = false` and the account reports
-  `fetchesMessages = true`. With `ForceWebsocketMode.DISABLED_AUTOMATICALLY` (the default),
-  `shouldStayConnected(fcmEnabled = false)` is true, and `IncomingMessageObserver` keeps the
-  authenticated websocket open in a foreground service. This is upstream's own no-Play-Services
-  mode. It costs battery and shows a persistent notification.
-- Registration side effect: without a push token, Signal asks for a captcha instead of a push
-  challenge. I did not verify the registration flow on a device.
-- **Next step (open item O1), matching the iOS direction:** port Molly's UnifiedPush +
-  MollySocket client (`im/molly/unifiedpush/*`, `UnifiedPushRefreshJob`, the
-  `org.unifiedpush.android:connector` library, the settings screens) and the Molly fork's
-  `VernamPushSetupActivity` (own MollySocket by default, hosted MollySocket only after the verbatim
-  consent text). The consent text and its contract test are already in `:vernam`. iOS uses the
-  same MollySocket linked-device model with `services/apns-gateway` as the endpoint
-  (`~/git/vernam/docs/integration/ios.md` sections 2-3, SPEC-v0 section 6), so the Android and iOS
-  apps would share one hosted MollySocket.
+```
+Signal server <-wss- MollySocket (the user's own, or molly.vernam.chat later)
+   --POST endpoint--> push-gateway (push.vernam.chat) --> FCM, Vernam's own sender   (fcm flavor)
+                 \--> the user's UnifiedPush distributor (ntfy, Sunup)                (every flavor)
+Phone wakes -> upstream's fetch (FcmFetchManager) over its own websocket -> notification.
+No push, or push not healthy -> upstream's websocket foreground service, as before.
+```
+
+**What lives where.**
+
+| Core (`~/git/vernam`, `crates/vernam-push` through `vernam-ffi`) | Kotlin (this repo) |
+|---|---|
+| Every request and parser: MollySocket `/discover` and `POST /`, gateway `POST /v1/register` and `DELETE`, `mollysocket://link`, URL and VAPID checks, `is_hosted` | `VernamPushTransport`: OkHttp sends the core's `PushRequest` (no redirects, no cookies, no cache, 64 KB answer cap) |
+| `PushMachine`: when to register, link, relink after `forbidden`, post the connection, clean up replaced registrations and devices; the 24 h re-check; `Disable` | `PushDriver` (`:vernam`): the loop that feeds outcomes back and saves `stateJson()` after every `handle`, before acting |
+| The consent text (`hosted_consent_text()`, `deploy/hosted/CONSENT.md`) | `VernamMollySocketLinker`: the libsignal linked device (port of Molly's `createDevice`, `fetchesMessages = true`, no push token, name "MollySocket") and its removal |
+| The state's shape (`PushState`, JSON) | `VernamPushStore`: the state JSON, the settings and the UnifiedPush endpoint in a `vernam_kv` table of `VernamMessageDatabase` (SQLCipher, Signal's database secret, `no_backup/vernam`: not in Signal backups, exports, device transfer or Android auto backup) |
+| | Token sources: `VernamUnifiedPushReceiver` (connector 3.3.6) and `VernamFcm` (fcm flavor); `VernamPushManager` picks one, runs the machine on one thread, and starts or stops the websocket service |
+| | `VernamPushSettingsActivity` (Settings, Notifications, Push server) and the consent screen, which shows the bundled copy of CONSENT.md (`VernamPushContractTest` checks it byte for byte against the core checkout) |
+
+**Delivery order** (`VernamPushManager.resolveProvider`): "Automatic" uses Vernam's FCM sender when the
+build is `fcm`, Play Services is present and a push-gateway is live; otherwise a UnifiedPush
+distributor. "UnifiedPush app" always uses the distributor. With neither, push stays off and the
+websocket service stays.
+
+**Websocket fallback.** `SettingsValues.shouldStayConnectedInBackground` (hook) treats healthy push like
+`fcmEnabled`. "Healthy" (`VernamPushManager.isActive`, a plain preference) means the last run ended with
+MollySocket's `ok` and the token source is present. A change restarts the network as upstream's
+`FcmRefreshJob` does, and stops the foreground service when it is no longer needed. Not done: a
+fallback when no wake comes for a long time (research 15, 5.2.5); today only `forbidden`, a failed run,
+or a lost distributor turns the service back on.
+
+**Signal's FCM sender stays banned.** `VernamFcmPolicy` still gates Signal's three token paths;
+`:vernam:checkVernamNoSignalFcm` still fails on `312334754206` in any app XML or
+`google-services.json`; and the `fcm` flavor refuses a Firebase configuration with that sender. The
+Vernam FCM token goes only to the push-gateway. The account keeps `fetchesMessages = true`, as on iOS.
+
+**Every FCM wake is visible.** The gateway sends a high-priority data message (`{"w":"1"}`). Upstream's
+`FcmReceiveService` starts `FcmFetchForegroundService`, which shows a notification, and the fetched
+message posts its own. MollySocket pushes only for urgent envelopes, so a wake almost always ends in a
+message notification. I did not measure FCM's deprioritisation on a device.
+
+**Hosted push is off.** `VernamPush.HOSTED_SERVERS_LIVE = false`: `https://molly.vernam.chat` and
+`https://push.vernam.chat` do not exist yet. While false, the hosted option is hidden, any spelling of
+the hosted host is refused, and FCM works only in a build with `-PvernamPushGatewayUrl=<own gateway>`.
+`HOSTED_VAPID_PUBLIC_KEY` is empty (TODO(andrew), needed for UnifiedPush with the hosted server).
+
+**Hooks** (all in `checkVernamHooks`): `ApplicationContext` (run at start), `SettingsValues` (fallback),
+`FcmReceiveService` (two: a wake, a new token), `NotificationsSettingsScreen` (the settings row,
+`feature/app-settings`, opens the activity by class name), `AndroidManifest.xml` (the receiver).
+
+**Limits.** Only the primary can create the MollySocket device (`DeviceLinkFailed{not_primary}` on a
+linked install). Air-gapped MollySocket links are refused (the core needs a URL to post to). Each
+linked device counts toward Signal's limit of five. The connector adds Tink 1.24.0 and moves Gson from
+2.11.0 to 2.13.2 on the runtime classpath (checksums added to `verification-metadata.xml`, each SHA-1
+checked against Maven Central). Registration without a push token: Signal asks for a captcha
+instead of a push challenge. I did not verify the registration flow on a device.
 
 ## 5. Build
 
 Run on the build Mac. Variant: **`githubProdDebug`**. It needs no third-party keys: Firebase is off, `github`
 has no updater and no Play billing, and the Maps, Giphy and Stripe keys are gone (section 3b).
 `githubProdDebug` was added to `selectableVariants`, and `github` is the default distribution.
+
+**Flavors (distribution dimension).**
+
+| Flavor | Push | Firebase |
+|---|---|---|
+| `github` (default; `githubProdDebug`, `githubProdRelease`) | UnifiedPush, else the websocket service | Never started: no Firebase values, no init provider, no Vernam FCM code (`app/src/fcm` is not in it). Upstream's `firebase-messaging` library is still linked, because upstream's `FcmReceiveService` and `FcmUtil` are main-source code; an F-Droid build needs stubs for them first (Molly's FOSS approach; not done). |
+| `fcm` (`fcmProdDebug`, `fcmProdRelease`) | Vernam's own FCM sender through the push-gateway, else UnifiedPush, else the websocket | Started by `VernamFcmInit` with values the build reads from a **non-committed** `google-services.json` |
+| `play`, `website`, `nightly` | as `github` | as `github` |
+
+The `fcm` flavor needs Vernam's Firebase project (no project exists yet; research 15, section 10). Give it
+one of:
+
+```sh
+cp <Vernam's google-services.json> app/src/fcm/google-services.json     # gitignored
+./gradlew :Signal-Android:assembleFcmProdDebug -PvernamFcmConfig=/path/to/google-services.json
+./gradlew ... -PvernamFcmAppId=... -PvernamFcmApiKey=... -PvernamFcmProjectId=... -PvernamFcmSenderId=...
+```
+
+Add `-PvernamPushGatewayUrl=https://<gateway>` until `push.vernam.chat` is live (the gateway must hold
+that project's service account). Without values, `preFcm*Build` fails in `checkVernamFcmConfig` with
+the three ways above; with Signal's sender it fails too. The client in the file must be for
+`im.vernam.android`.
 
 ```sh
 # 1. Native library at the pinned core (once per pin; outputs are gitignored)
@@ -258,6 +317,9 @@ Logs are in the session scratchpad, not in git.
 | Same command as above with the rebrand, key, APK-name and pin commits (`004150a03a`, then the GIF hook rework below), `--max-workers=4`, `:vernam:testDebugUnitTest --rerun`, plus `:feature:media-keyboard:testDebugUnitTest` | `BUILD SUCCESSFUL in 30s` (729 tasks, 11 executed; the first run after the edits was `1m 16s`). `checkVernamNative`, `checkVernamHooks` and `checkVernamNoSignalFcm` ran and passed. `:vernam` tests: 20 tests in 8 result files, 0 failures, 0 errors, 0 skipped. `:feature:media-keyboard` tests: 65, 0 failures (they mock `RemoteConfig.gifSearchAvailable`, which is why that property stays upstream's). `vernam/scripts/check-rebrand.sh`: `rebrand: ok`. APKs are named `Vernam-github-prod-<abi>-debug-8.37.3.apk` (arm64-v8a 233 MB, armeabi-v7a 231 MB, x86_64 235 MB, universal 421 MB); the first run's `Signal-Android-*` files from before the rename are still in the directory until `app/build` is cleaned. arm64-v8a: package `im.vernam.android`, label `Vernam`, versionCode 178601, minSdk 27, targetSdk 36, no `geo.API_KEY` in the manifest, has `libvernam_ffi.so`, `libjnidispatch.so`, `libsignal_jni.so`. |
 | `node vernam/scripts/release.mjs build` at `29795f3e35`, with a throwaway key made for this test (30 days, `CN=throwaway-test`, deleted afterwards) and a scratch state directory | `BUILD SUCCESSFUL in 24m 2s` on a box at load 15 to 17 (R8 took most of it). Four APKs passed the inspection and were kept as versionCode 1000001: `Vernam-github-prod-<abi>-release-8.37.3.apk` (arm64-v8a, armeabi-v7a, x86_64, universal), with `mapping.txt`, `build.json` and one ledger line; the signer was recorded. Nothing from this run was installed, and its key is not a Vernam release key. The state in `~/.vernam-android/` is untouched (no `version-code`, no signer pin). |
 | APK check (`aapt2 dump badging`, arm64-v8a split) | package `im.vernam.android`, label `Vernam`, versionCode 178601, versionName 8.37.3, minSdk 27, targetSdk 36. Contains `libvernam_ffi.so`, `libjnidispatch.so` and `libsignal_jni.so`. No `google_app_id` or `gcm_defaultSenderId` resource and no `FirebaseInitProvider` in the manifest. |
+| Push port, 2026-12-09: `sync-ffi.sh --update` to core `e8ea55a` | Exit 0. The new bindings add `PushMachine` and the push functions. `libvernam_ffi.so`: arm64-v8a 2,339,192 bytes, armeabi-v7a 1,775,268, x86_64 2,480,112. |
+| `:vernam:testDebugUnitTest --rerun :feature:app-settings:testDebugUnitTest :Signal-Android:assembleGithubProdDebug` (the push commits) | APK built; `checkVernamHooks` (62 entries), `checkVernamNative`, `checkVernamNoSignalFcm` passed. `:vernam`: 24 tests, 0 failures (new `PushDriverTest`, 3). `:feature:app-settings`: 651 tests, 2 failures, both in `AppSettingsScreenTest` looking for the donate row that `1fced979e6` hid (the push change does not touch that screen; I did not rerun them without it); the notification-screen tests (34) pass with the new row. `check-rebrand.sh`: `rebrand: ok`. The github APK has no `google_app_id`/`gcm_defaultSenderId`, no `VernamFcm` or `VernamFcmInit` class, and has the receiver and the settings activity. |
+| `:Signal-Android:assembleFcmProdDebug` with a dummy `google-services.json` from the session scratchpad (never in the repo) and `-PvernamPushGatewayUrl=https://gateway.example.org` | `BUILD SUCCESSFUL in 3m 42s`. The APK has `VernamFcm`, `VernamFcmInit` and the init provider. Without values, `preFcmProdDebugBuild` fails with the "no Firebase configuration" message; with Signal's sender `312334754206`, `checkVernamFcmConfig` fails. |
 
 Outputs: `app/build/outputs/apk/githubProd/debug/Vernam-github-prod-<abi>-debug-8.37.3.apk`
 (arm64-v8a, armeabi-v7a, x86_64 and universal; the rename task replaces the Gradle project name
@@ -270,7 +332,16 @@ release build (no key; the pipeline ran once with a throwaway key, above).
 
 ## 7. Open items (in order)
 
-- **O1. Push:** port UnifiedPush + MollySocket and the Vernam push setup screen (section 4).
+- **O1. Push (code done 2026-12-09, section 4; not run):** MollySocket client on the core's
+  `PushMachine`, UnifiedPush, the `fcm` flavor, the settings and consent screen. Left: (a) a run on
+  the moto g against a self-hosted MollySocket with ntfy or Sunup, and the websocket fallback when
+  MollySocket stops; (b) Vernam's Firebase project and the push-gateway deploy (Andrew; research 15,
+  section 10), then an `fcm` run in Doze; (c) the "no wake for a long time" fallback; (d) a
+  notification when push breaks (today the status shows only in the settings screen); (e) an
+  F-Droid build without the Firebase library (stubs for upstream's `FcmReceiveService` and
+  `FcmUtil`); (f) `release.mjs` builds only `github`, not `fcm`; (g) a QR scanner for MollySocket
+  links (the URL field takes a pasted `mollysocket://` link instead); (h) turn on
+  `HOSTED_SERVERS_LIVE` and set `HOSTED_VAPID_PUBLIC_KEY` after the production deploy.
 - **O2. Device run:** nothing ran on a phone or an emulator. Register, bind a pad, send and
   receive a pad text and a pad file between this build and the Molly build or iOS.
 - **O3. Rebrand depth (mostly done, section 3a):** guard script, channel name, status-bar and logo
@@ -280,8 +351,12 @@ release build (no key; the pipeline ran once with a throwaway key, above).
   generic pictures, not checked one by one; the app icon picker (every choice shows the Vernam icon);
   the translated channel and string text is not proofread.
 - **O4. Upstream links:** support, FAQ and donation links still open signal.org pages (support
-  articles describe the Signal service, so most are correct). The support email and install link
-  are `usevernam.invalid` placeholders (TODO(andrew)).
+  articles describe the Signal service, so most are correct). The support email is
+  `support@vernam.chat`; security is `security@vernam.chat`; the site is https://vernam.chat. Still
+  placeholders under vernam.chat (TODO(andrew)): the install page `https://vernam.chat/install`, the
+  public source `https://vernam.chat/source` (README), the F-Droid repository
+  `https://vernam.chat/fdroid/repo` (README) and the self-host guide `https://vernam.chat/self-host`
+  (`VernamPush.SELF_HOST_GUIDE_URL`).
 - **O5. Remote config:** Signal's remote config still controls upstream features. A fork may want
   to pin some flags locally. (Remote backups are no longer one of them: they are off in code, D7.)
 - **O6. Release tooling (script done, section 5 "Release"):** `release.mjs` is written and its refusals
@@ -299,15 +374,16 @@ the numbers D1 to D7 below are this file's own, doc 16 numbers differ):
 
 - **D1. GitHub repo:** still open. Nothing was pushed. Doc 16 section 4: rewrite history once
   before the first push.
-- **D2. Push:** still open: websocket-only for the first test builds, then the UnifiedPush +
-  MollySocket port (O1).
+- **D2. Push:** research 15's direction (Andrew, 2026-12-09): one push stack for iOS and Android,
+  the client contract in the Rust core. Ported (O1). Still Andrew's: the Firebase project, the
+  hosting, and hosted push on or off at launch (research 15, section 10).
 - **D3. The Molly fork: frozen** (doc 16 section 6, 2026-12-09). `~/git/vernam-android` has a FROZEN
   note, its push URL is `no_push`. It is archived (tag `molly-final`, kept local) after O1 and O2.
 - **D4. minSdk 27: kept** (doc 16 section 5; upstream is 23). Drops Android 6.0-7.1, about 0.7% of
   devices; the native library is built for API 27.
-- **D5. URLs and addresses:** open. Doc 16 section 12: finish the Fastmail setup, then replace the
-  `.invalid` placeholders with the real vernam.chat aliases. The hosted MollySocket URL and VAPID key stay
-  `TODO(andrew)`.
+- **D5. URLs and addresses:** vernam.chat since 2026-12-09 (support@, security@, https://vernam.chat;
+  O4 lists what is still a placeholder). The hosted hosts are `molly.vernam.chat` and
+  `push.vernam.chat`, behind `HOSTED_SERVERS_LIVE = false`; the hosted VAPID key stays `TODO(andrew)`.
 - **D6. Release key:** doc 16 section 8: one self-made key (RSA 4096, PKCS12) for every channel, two
   offline encrypted copies, package and key registered with Google's developer verification. Andrew
   still has to make and hold the key.
