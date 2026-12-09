@@ -49,7 +49,8 @@ flavor's source set), so no upstream string file changes. Run the script again a
 merge. The list of such strings is `scripts/app-self-strings.txt`: Molly's `mollyify="true"` markers
 at Molly v8.37.3-2 (the same Signal 8.37.3 base), plus a few names in the script. Everywhere else
 "Signal" means the network, the account or the PIN, and stays. It also sets `app_name`, the support
-email and the install link (TODO(andrew): placeholders). Help > legal notice adds the modified-version
+email (support@vernam.chat) and the install link (https://vernam.chat/install; TODO(andrew): that page
+does not exist yet). Help > legal notice adds the modified-version
 and not-affiliated line (`feature/app-settings/src/main/res/values/vernam_strings.xml`, a checked hook).
 
 ## KeyVault (SPEC-v0 2.3)

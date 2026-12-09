@@ -76,7 +76,7 @@
     <string name="WebRtcCallView__signal_video_call">Vernam Video Call</string>
     <string name="SharedContactView_invite_to_signal">Invite to Vernam</string>
     <string name="StickerManagement_menu_send_signal_pack">Send via Vernam</string>
-    <string name="SupportEmailUtil_support_email" translatable="false">support@usevernam.invalid</string>
+    <string name="SupportEmailUtil_support_email" translatable="false">support@vernam.chat</string>
     <string name="SupportEmailUtil_signal_version" translatable="false">Vernam version:</string>
     <string name="SupportEmailUtil_signal_package" translatable="false">Vernam package:</string>
     <string name="ApkUpdateNotifications_prompt_install_title">Vernam update</string>
@@ -182,7 +182,7 @@
     <string name="SharedContactDetailsScreen__invite_to_signal">Invite to Vernam</string>
     <string name="SharedContactDetailsScreen__join_me_on_signal">Join me on Vernam</string>
     <string name="ResetRecoveryKeyBottomSheet__if_backups_are_enabled_you_will_have_to_re_upload">If backups are enabled you will have to re-upload your backup, including media. If you are using \"Optimize Vernam storage\" you will have to download offloaded media first.</string>
-    <string name="install_url" translatable="false">https://usevernam.invalid/install</string>
+    <string name="install_url" translatable="false">https://vernam.chat/install</string>
     <string name="Invite__invite_to_signal">Invite to Vernam</string>
     <string name="Invite__lets_switch_to_signal">Let\'s switch to Vernam: %1$s</string>
     <string name="preferences_account_update_signal">Update Vernam</string>

@@ -14,9 +14,14 @@ file is marked `VERNAM:`; the one-time-pad code is in the `vernam/` module and
 LLC or the Signal Foundation. "Signal" is a trademark of Signal Messenger, LLC. Do not report
 Vernam problems to Signal.
 
-- Security issues: see [SECURITY.md](SECURITY.md) (security@usevernam.com).
+- Website: https://vernam.chat
+- Support: support@vernam.chat
+- Security issues: see [SECURITY.md](SECURITY.md) (security@vernam.chat).
 - Legal notices: [LEGAL.md](LEGAL.md).
-- Website: TODO(andrew) (https://usevernam.invalid is a placeholder).
+- Source: TODO(andrew): the public repository is not published yet (decision D1 in VERNAM.md);
+  https://vernam.chat/source is a placeholder.
+- F-Droid: TODO(andrew): Vernam's own F-Droid repository does not exist yet;
+  https://vernam.chat/fdroid/repo is a placeholder.
 
 The upstream README follows, unchanged.
 

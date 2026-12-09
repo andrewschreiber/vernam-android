@@ -31,11 +31,12 @@ APP_RES = ROOT / "app/src/main/res"
 OUT = ROOT / "app/src/vernamBrand/res"
 FILE = "strings_vernam.xml"
 
-# TODO(andrew): the support address and the install page do not exist yet.
+# support@vernam.chat is the project's support alias (doc 16, section 12). TODO(andrew): the install
+# page https://vernam.chat/install does not exist yet; invites link to it.
 OVERRIDES = {
     "app_name": "Vernam",
-    "SupportEmailUtil_support_email": "support@usevernam.invalid",
-    "install_url": "https://usevernam.invalid/install",
+    "SupportEmailUtil_support_email": "support@vernam.chat",
+    "install_url": "https://vernam.chat/install",
     # Mixed strings: one "Signal" is this app, the other the account. English only; the
     # translations keep upstream's wording (STATUS gap 10).
     "LinkedDeviceAccountSettingsFragment__this_will_delete_all_data_and_messages": (
