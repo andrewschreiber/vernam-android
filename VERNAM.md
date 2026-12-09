@@ -245,6 +245,7 @@ Logs are in the session scratchpad, not in git.
 | The same command at `7cce9e5b77` (the last code commit) | `BUILD SUCCESSFUL in 1m`. |
 | `VERNAM_REPO=~/git/vernam vernam/scripts/sync-ffi.sh --update` (core `4e5e57f`, 2026-12-09, later session) | Exit 0. The generated `vernam_ffi.kt` is byte-identical to the one pinned at `d42d5e6` (the core's formatting, SPDX, serde and doc commits do not touch the bindings). `libvernam_ffi.so`: arm64-v8a 1,749,384 bytes, armeabi-v7a 1,328,636, x86_64 1,860,904. |
 | Same command as above with the rebrand, key, APK-name and pin commits (`004150a03a`, then the GIF hook rework below), `--max-workers=4`, `:vernam:testDebugUnitTest --rerun`, plus `:feature:media-keyboard:testDebugUnitTest` | `BUILD SUCCESSFUL in 30s` (729 tasks, 11 executed; the first run after the edits was `1m 16s`). `checkVernamNative`, `checkVernamHooks` and `checkVernamNoSignalFcm` ran and passed. `:vernam` tests: 20 tests in 8 result files, 0 failures, 0 errors, 0 skipped. `:feature:media-keyboard` tests: 65, 0 failures (they mock `RemoteConfig.gifSearchAvailable`, which is why that property stays upstream's). `vernam/scripts/check-rebrand.sh`: `rebrand: ok`. APKs are named `Vernam-github-prod-<abi>-debug-8.37.3.apk` (arm64-v8a 233 MB, armeabi-v7a 231 MB, x86_64 235 MB, universal 421 MB); the first run's `Signal-Android-*` files from before the rename are still in the directory until `app/build` is cleaned. arm64-v8a: package `im.vernam.android`, label `Vernam`, versionCode 178601, minSdk 27, targetSdk 36, no `geo.API_KEY` in the manifest, has `libvernam_ffi.so`, `libjnidispatch.so`, `libsignal_jni.so`. |
+| `node vernam/scripts/release.mjs build` at `29795f3e35`, with a throwaway key made for this test (30 days, `CN=throwaway-test`, deleted afterwards) and a scratch state directory | `BUILD SUCCESSFUL in 24m 2s` on a box at load 15 to 17 (R8 took most of it). Four APKs passed the inspection and were kept as versionCode 1000001: `Vernam-github-prod-<abi>-release-8.37.3.apk` (arm64-v8a, armeabi-v7a, x86_64, universal), with `mapping.txt`, `build.json` and one ledger line; the signer was recorded. Nothing from this run was installed, and its key is not a Vernam release key. The state in `~/.vernam-android/` is untouched (no `version-code`, no signer pin). |
 | APK check (`aapt2 dump badging`, arm64-v8a split) | package `im.vernam.android`, label `Vernam`, versionCode 178601, versionName 8.37.3, minSdk 27, targetSdk 36. Contains `libvernam_ffi.so`, `libjnidispatch.so` and `libsignal_jni.so`. No `google_app_id` or `gcm_defaultSenderId` resource and no `FirebaseInitProvider` in the manifest. |
 
 Outputs: `app/build/outputs/apk/githubProd/debug/Vernam-github-prod-<abi>-debug-8.37.3.apk`
@@ -254,7 +255,7 @@ now off.
 
 Not done: no install, no run on a device or an emulator, no instrumentation tests, no app-module
 unit tests (`:Signal-Android:testGithubProdDebugUnitTest`, not run), no lint, no real
-release build (no key).
+release build (no key; the pipeline ran once with a throwaway key, above).
 
 ## 7. Open items (in order)
 
