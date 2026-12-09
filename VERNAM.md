@@ -30,7 +30,7 @@ reference: `vernam/README.md`.
 All of it compiles and the module's unit tests pass (section 6). None of it ran on a device.
 
 - **`:vernam` module** (45 files, byte copies except comments): the generated UniFFI bindings
-  (`im/vernam/ffi/vernam_ffi.kt`, core `d42d5e6`), `KeystoreKeyVault` and the counters,
+  (`im/vernam/ffi/vernam_ffi.kt`, core `4e5e57f`; ported at `d42d5e6`, bindings unchanged since), `KeystoreKeyVault` and the counters,
   `VernamStorage` (`no_backup/vernam`), the carrier mapping (`VernamCarrier`, DataMessage field
   22094 and the `application/vnd.vernam.otp` file carrier), the pad-to-chat binding and linked
   shares, pad budgets and dirs, transfer helpers (QR, code, hotspot, courier), the RAW camera
@@ -38,7 +38,7 @@ All of it compiles and the module's unit tests pass (section 6). None of it ran 
   launcher icon, UI strings (English), and the unit tests.
 - **Build wiring:** `include(":vernam")`, `implementation(project(":vernam"))`, JNA `5.18.1@aar`
   with its checksum in `gradle/verification-metadata.xml`, `vernam/scripts/sync-ffi.sh` and the
-  `FFI_REV` pin (`d42d5e6bc1496f7c1a9927a7fbd2f64d1fd9206a`), and the `preBuild` checks:
+  `FFI_REV` pin (`4e5e57fa6a33927026852c133844a35b3ab9c9dd`), and the `preBuild` checks:
   `checkVernamNative` (the `.so` files exist and were built at the pin), `checkVernamHooks` (48
   `VERNAM:` hook lines in upstream files) and the new `checkVernamNoSignalFcm` (section 4).
 - **App glue** `app/src/main/java/im/vernam/` (byte copies except comments): send
@@ -76,7 +76,57 @@ All of it compiles and the module's unit tests pass (section 6). None of it ran 
 | Molly minSdk 27 | **minSdk 27** (upstream 23), in `gradle/libs.versions.toml` | The Vernam code and `libvernam_ffi.so` (built for API 27) were written for 27. Decision D4. |
 | Molly `licensee` allow-list entry for JNA | none | Upstream has no `licensee` plugin. |
 | Help legal line "Vernam is based on Molly and Signal." | "Vernam is a modified version of Signal for Android. It is not affiliated with Signal Messenger, LLC." | AGPL section 5a and the not-affiliated notice. |
-| Splash and launcher icon in Molly's theme | Vernam icon in `mipmap-anydpi-v26/ic_launcher.xml`, every `ic_launcher_alt_*` (upstream's alternate icons are Signal artwork), the legacy PNGs (rendered from `~/git/vernam/design/icon.svg`) and the API 31 splash | Do not ship Signal's logo. |
+| Splash and launcher icon in Molly's theme | Vernam icon in `mipmap-anydpi-v26/ic_launcher.xml` (main, nightly, staging), every `ic_launcher_alt_*` (upstream's alternate icons are Signal artwork), the legacy PNGs (rendered from `~/git/vernam/design/icon.svg`), the API 31 splash, and the status-bar, in-app logo and splash drawables (section 3a) | Do not ship Signal's logo. |
+
+### 3a. Rebrand depth, and what stays Signal
+
+`vernam/scripts/check-rebrand.sh` is the guard (the iOS fork's `Scripts/vernam/check-rebrand.sh` is
+the model). Run it after every upstream merge, every translation pull and before a release;
+`release.mjs build` runs it. It fails when:
+
+- the string overlay is out of date (`rebrand-strings.py --check`);
+- a `NotificationChannel_*` string in any locale says Signal and has no overlay twin;
+- the generated drawables differ (`render-brand-drawables.py --check`), Signal's density PNGs are
+  back, or an adaptive launcher icon or the API 31 splash uses a Signal layer;
+- one of Signal's Giphy, Stripe or Maps keys, or the Maps wiring, is back, or the two hooks that
+  switch GIF search and the location picker off are gone;
+- the APK rename task or a fresh APK still says `Signal-Android`; the application id or label is wrong.
+
+What changed (this pass, on top of the 227 Molly-marked strings):
+
+- **Strings:** the contact-joined notification channel name and the two AI-assistant screen-security
+  texts are app strings in every locale. Three mixed strings have English overrides (the language-pack
+  failure, the link-account warning, the captcha support email subject). Translations of the
+  overrides keep upstream wording.
+- **Artwork:** the status-bar icons (`ic_notification`, `ic_notification_unlocked`, the websocket
+  foreground-service icon `ic_signal_background_connection`, `ic_signal_refresh`), the in-app logos
+  (`ic_signal_logo_large`, `ic_signal_logo_small`) and the splash drawables are the Vernam notepad,
+  written by `vernam/scripts/render-brand-drawables.py` from `vernam_launcher_foreground.xml`. File
+  names keep upstream's `ic_signal_*`, so no Kotlin changed. The four status-bar icons are the same
+  picture (upstream draws a lock and arrows on two of them). Not done: the `ic_kbs_splash` PIN
+  illustration and the onboarding images, which are generic pictures.
+- **Names in code:** saved media goes to a `Vernam` folder (upstream: `Signal`); the APK updater's
+  download titles say Vernam.
+
+**Stays Signal on purpose:** every string that names the Signal service, account, PIN, Secure Backups,
+Signal Login, safety numbers, "is on Signal", calls over Signal, other people's copy of the app
+("reinstalled Signal"), and Signal the organization (legal lines, release-notes chat, donations text).
+The Help legal lines say Vernam is a modified, unaffiliated version.
+
+### 3b. Third-party keys
+
+Signal's keys are bound to Signal's package and a fork must not spend them.
+
+| Key | Where it was | Now | Feature state |
+|---|---|---|---|
+| Google Maps | `manifestPlaceholders["mapsKey"]`, `getMapsKey()` (`-PmapsKey`, `MAPS_KEY`), the `com.google.android.geo.API_KEY` manifest entry | removed | The location picker is not in the attachment keyboard (`AttachmentKeyboard.java`, `VernamFeatures.LOCATION_PICKER`). A location message that arrives still shows its address text; its map thumbnail will not load. I did not check that on a device. |
+| Giphy | `BuildConfig.GIPHY_API_KEY` | empty string | `VernamFeatures.GIF_SEARCH` is false: `ChatScreen` drops the GIF tab from the media keyboard, `ConversationFragment` never picks it as the remembered tab and `GiphyActivity` closes itself. `RemoteConfig.gifSearchAvailable` stays upstream's, because the media-keyboard tests mock it (a first attempt that forced it to `false` made 11 of them fail with a mockk error). Stickers and emoji are unchanged. |
+| Stripe | `STRIPE_PUBLISHABLE_KEY` (live, and the staging test key) | empty string | Donations were already off (`VernamFeatures.DONATIONS`). |
+
+To turn a feature on again: put the fork's own key into `app/build.gradle.kts` (Giphy, Stripe) or a
+manifest placeholder (Maps), flip the switch, and change the hook line; `check-rebrand.sh` and
+`checkVernamHooks` fail until the guard text is updated, on purpose. `GIPHY_API_KEY` is still read by
+`SignalGifKeyboardRepository`, which is never reached with GIF search off.
 
 New in this fork (no Molly equivalent): donations off, MobileCoin payments off
 (`im.vernam.VernamFeatures`), the debuglogs.org upload off, the upstream GitHub workflows moved to
@@ -118,9 +168,8 @@ pad text and pad files out of it.
 
 ## 5. Build
 
-Run on the build Mac. Variant: **`githubProdDebug`**. It needs no Google services keys: Firebase is off,
-and `github` has no updater and no Play billing. (The Google Maps key in the manifest is still
-upstream's default, `getMapsKey()`; open item O8.)
+Run on the build Mac. Variant: **`githubProdDebug`**. It needs no third-party keys: Firebase is off, `github`
+has no updater and no Play billing, and the Maps, Giphy and Stripe keys are gone (section 3b).
 `githubProdDebug` was added to `selectableVariants`, and `github` is the default distribution.
 
 ```sh
@@ -140,16 +189,48 @@ The `.so` build uses NDK `27.0.12077973` through the core's `build-android.sh` (
 this box) for arm64-v8a, armeabi-v7a and x86_64. Upstream's `ndkVersion` (28.0.13004108) is not
 installed and not needed: no Gradle module compiles native code.
 
-**Release (not done, no key exists):** the Mes convention (`<mes>/docs/release/android.md`).
-Set `VERNAM_ANDROID_SIGNING` to a properties file (`storeFile`, `storePassword`, `keyAlias`,
-`keyPassword`) kept under `~/.vernam-android/` and never committed; the release
-build type then signs with it (`signingConfigs.vernamRelease`). Without it, a release build stays
-unsigned: there is no fallback to the debug key. `.gitignore` refuses `*.keystore`, `*.jks`,
-`*.p12` and `vernam-signing.properties`. Versions: upstream's `versionCode`
-(`canonicalVersionCode * 100 + hotfix slot`) and `versionName` stay, because the Signal server reads
-the version from the user agent; a Vernam-only rebuild uses the next hotfix slot
-(`currentHotfixVersion`). A keygen and build script like Mes's `scripts/android/build.mjs` is open
-item O6.
+### Release
+
+`node vernam/scripts/release.mjs` (plan; changes nothing), `build`, `inspect <apk>`, `ledger`. It
+follows Mes (`<mes>/scripts/android/build.mjs`, `<mes>/docs/release/android.md`). It has no
+upload, publish or install verb. **No release key exists and none was created.**
+
+1. **Make the key (once, by hand, when Andrew decides D6).** In a directory outside the repo, for
+   example `~/.vernam-android/` (outside any repository):
+
+   ```sh
+   keytool -genkeypair -v -keystore release.keystore -storetype PKCS12 -alias vernam-release \
+     -keyalg RSA -keysize 4096 -validity 9125 -dname "CN=Vernam"
+   ```
+
+   `keytool` asks for the password; PKCS12 uses one password for store and key. Then write
+   `release-signing.properties` next to it (mode 0600) with `storeFile` (absolute path),
+   `storePassword`, `keyAlias=vernam-release` and `keyPassword` (the same value). Back the keystore up
+   before any device that is not ours gets a build: an app signed with another key can only replace
+   this one by uninstalling it.
+2. **Point the script at it:** `VERNAM_ANDROID_SIGNING=<that file>`, or leave it at
+   `<state>/release-signing.properties`, or `<repo>/vernam-signing.properties` (gitignored; so are
+   `*.keystore`, `*.jks`, `*.p12`), or set `VERNAM_KEYSTORE`, `VERNAM_KEYSTORE_PASSWORD`,
+   `VERNAM_KEY_ALIAS`, `VERNAM_KEY_PASSWORD` (the script writes a 0600 temporary properties file for
+   Gradle and removes it). State directory: `VERNAM_ANDROID_STATE`, default
+   `~/.vernam-android`. Passwords are never printed or put on a command line.
+3. **Build:** commit first (the build refuses a dirty tracked tree and a core pin whose `.so` stamp does
+   not match `vernam/FFI_REV`), then `node vernam/scripts/release.mjs build`. It runs
+   `check-rebrand.sh`, then `:Signal-Android:assembleGithubProdRelease` through
+   `~/git/vernam/scripts/heavy.sh` with `--max-workers=4`, then inspects every APK: named `Vernam-*`,
+   application id `im.vernam.android`, label Vernam, not debuggable, no Maps key or Firebase id, has
+   `libvernam_ffi.so` and JNA, not signed with a debug key, versionCode above 178602, signed by the
+   recorded signer (the first kept build records its SHA-256 in `release-cert.sha256`).
+4. **Kept build:** `<state>/builds/<versionCode>-<sha7>/` has the APKs, `mapping.txt` (to read a stack
+   trace) and `build.json`; `ledger.jsonl` gets one line (time, versionCode, commit, core rev, signer,
+   APK hashes); `version-code` is written last.
+
+Version codes: releases start at **1000001** and rise by one per kept build (`-PvernamVersionCode`;
+`app/build.gradle.kts` uses it when set). Upstream's scheme (`canonicalVersionCode * 100 + hotfix slot`,
+178601 for 8.37.3) is below the old Molly fork's 178602 under the same application id, so Android would
+refuse to update it. Debug builds keep upstream's value. `versionName` stays upstream's, because the
+Signal server reads the version from the user agent. Unlike Mes, this script builds in the main
+checkout (not a fresh worktree): the gitignored `.so` files live there.
 
 ## 6. Build and test results
 
@@ -162,36 +243,42 @@ Logs are in the session scratchpad, not in git.
 | `:vernam:testDebugUnitTest :Signal-Android:assembleGithubProdDebug` (first run, before the commits) | `BUILD SUCCESSFUL in 5m 26s`, 729 tasks (595 executed, 123 from the local build cache). `checkVernamHooks`, `checkVernamNative` and `checkVernamNoSignalFcm` ran and passed. The ported glue and all hooks compiled with no source change. |
 | Unit tests (`:vernam`) | 20 tests in 9 classes, 0 failures, 0 skipped. |
 | The same command at `7cce9e5b77` (the last code commit) | `BUILD SUCCESSFUL in 1m`. |
+| `VERNAM_REPO=~/git/vernam vernam/scripts/sync-ffi.sh --update` (core `4e5e57f`, 2026-12-09, later session) | Exit 0. The generated `vernam_ffi.kt` is byte-identical to the one pinned at `d42d5e6` (the core's formatting, SPDX, serde and doc commits do not touch the bindings). `libvernam_ffi.so`: arm64-v8a 1,749,384 bytes, armeabi-v7a 1,328,636, x86_64 1,860,904. |
+| Same command as above with the rebrand, key, APK-name and pin commits (`004150a03a`, then the GIF hook rework below), `--max-workers=4`, `:vernam:testDebugUnitTest --rerun`, plus `:feature:media-keyboard:testDebugUnitTest` | `BUILD SUCCESSFUL in 30s` (729 tasks, 11 executed; the first run after the edits was `1m 16s`). `checkVernamNative`, `checkVernamHooks` and `checkVernamNoSignalFcm` ran and passed. `:vernam` tests: 20 tests in 8 result files, 0 failures, 0 errors, 0 skipped. `:feature:media-keyboard` tests: 65, 0 failures (they mock `RemoteConfig.gifSearchAvailable`, which is why that property stays upstream's). `vernam/scripts/check-rebrand.sh`: `rebrand: ok`. APKs are named `Vernam-github-prod-<abi>-debug-8.37.3.apk` (arm64-v8a 233 MB, armeabi-v7a 231 MB, x86_64 235 MB, universal 421 MB); the first run's `Signal-Android-*` files from before the rename are still in the directory until `app/build` is cleaned. arm64-v8a: package `im.vernam.android`, label `Vernam`, versionCode 178601, minSdk 27, targetSdk 36, no `geo.API_KEY` in the manifest, has `libvernam_ffi.so`, `libjnidispatch.so`, `libsignal_jni.so`. |
 | APK check (`aapt2 dump badging`, arm64-v8a split) | package `im.vernam.android`, label `Vernam`, versionCode 178601, versionName 8.37.3, minSdk 27, targetSdk 36. Contains `libvernam_ffi.so`, `libjnidispatch.so` and `libsignal_jni.so`. No `google_app_id` or `gcm_defaultSenderId` resource and no `FirebaseInitProvider` in the manifest. |
 
-Outputs: `app/build/outputs/apk/githubProd/debug/Signal-Android-github-prod-<abi>-debug-8.37.3.apk`
-(arm64-v8a, armeabi-v7a, x86_64 and universal; the file names still say Signal-Android, from the
-Gradle project name). The first build also made an x86 split without `libvernam_ffi.so`; x86 is
+Outputs: `app/build/outputs/apk/githubProd/debug/Vernam-github-prod-<abi>-debug-8.37.3.apk`
+(arm64-v8a, armeabi-v7a, x86_64 and universal; the rename task replaces the Gradle project name
+`Signal-Android`). The first build also made an x86 split without `libvernam_ffi.so`; x86 is
 now off.
 
 Not done: no install, no run on a device or an emulator, no instrumentation tests, no app-module
-unit tests (`:Signal-Android:testGithubProdDebugUnitTest`), no lint, no release build.
+unit tests (`:Signal-Android:testGithubProdDebugUnitTest`, not run), no lint, no real
+release build (no key).
 
 ## 7. Open items (in order)
 
 - **O1. Push:** port UnifiedPush + MollySocket and the Vernam push setup screen (section 4).
 - **O2. Device run:** nothing ran on a phone or an emulator. Register, bind a pad, send and
   receive a pad text and a pad file between this build and the Molly build or iOS.
-- **O3. Rebrand depth:** 227 app-name strings are covered. Not covered: strings that mix the app and
-  the service (only three are hand-written in English), images with Signal artwork other than the
-  launcher (onboarding illustrations, the "Signal" wordmark if any), notification channel names
-  that say Signal, and the app icon picker (every choice now shows the Vernam icon).
+- **O3. Rebrand depth (mostly done, section 3a):** guard script, channel name, status-bar and logo
+  artwork, English overrides for six mixed strings. Left: the other mixed strings are still
+  upstream's wording where I judged "Signal" to mean the network, account or organization (about 265
+  English strings still say Signal; I read all of them once, a second reader may disagree on a few); onboarding illustrations (`ic_kbs_splash` and the registration images) are
+  generic pictures, not checked one by one; the app icon picker (every choice shows the Vernam icon);
+  the translated channel and string text is not proofread.
 - **O4. Upstream links:** support, FAQ and donation links still open signal.org pages (support
   articles describe the Signal service, so most are correct). The support email and install link
   are `usevernam.invalid` placeholders (TODO(andrew)).
 - **O5. Remote config:** Signal's remote config still controls upstream features (for example new
   backup tiers). A fork may want to pin some flags locally.
-- **O6. Release tooling:** a keygen and build script with an APK inspection, as in Mes.
+- **O6. Release tooling (script done, section 5 "Release"):** `release.mjs` is written and its refusals
+  were run against the old debug APK, but no release build has run: there is no key (D6).
 - **O7. Upstream tracking:** a job that tries the next upstream merge and reports hook conflicts.
-- **O8. Google keys still upstream's:** the Maps API key (`getMapsKey()` default and the
-  `defaultConfig` placeholder), the Giphy key and Stripe's publishable key (unused with donations
-  off) are Signal's. The Maps key is likely restricted to Signal's package, so the location picker
-  may not show a map. Set Vernam's own (`-PmapsKey` / `MAPS_KEY`) or remove the feature.
+- **O8. Google keys (done, section 3b):** Signal's Maps, Giphy and Stripe keys are removed; GIF
+  search and the location picker are off. Open: whether Vernam wants its own Giphy and Maps keys
+  (each needs an account and a key restricted to `im.vernam.android`), and what a received location
+  message shows on a device.
 
 ## 8. Decisions needed from Andrew
 
