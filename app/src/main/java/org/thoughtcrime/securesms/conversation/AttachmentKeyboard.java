@@ -38,7 +38,7 @@ public class AttachmentKeyboard extends FrameLayout implements InputAwareLayout.
       AttachmentKeyboardButton.FILE,
       AttachmentKeyboardButton.POLL,
       AttachmentKeyboardButton.CONTACT,
-      AttachmentKeyboardButton.LOCATION,
+      // VERNAM: no location picker without a Maps key (VernamFeatures.LOCATION_PICKER). Upstream: AttachmentKeyboardButton.LOCATION,
       AttachmentKeyboardButton.PAYMENT
   );
 

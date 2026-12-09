@@ -50,6 +50,8 @@ val checkVernamNative = tasks.register("checkVernamNative") {
 // drops a hook without a compile error (the app still builds, and pad messages silently break or
 // leak). Each entry is a file and a string its hook line must contain.
 val vernamHooks = listOf(
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/AttachmentKeyboard.java" to "no location picker without a Maps key",
+  "lib/remote-config/src/main/java/org/signal/remoteconfig/RemoteConfig.kt" to "val gifSearchAvailable: Boolean get() = false",
   "app/src/main/java/org/thoughtcrime/securesms/sms/MessageSender.java" to "VernamOutgoing.prepare(",
   "app/src/main/java/org/thoughtcrime/securesms/util/SignalServiceTransformExtensions.kt" to "VernamOutgoing.seal(",
   "app/src/main/java/org/thoughtcrime/securesms/jobs/IndividualSendJobV2.kt" to "VernamOutgoing.willSeal(",

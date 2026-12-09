@@ -292,8 +292,6 @@ android {
     vectorDrawables.useSupportLibrary = true
     project.ext.set("archivesBaseName", "Vernam") // VERNAM (upstream: Signal)
 
-    manifestPlaceholders["mapsKey"] = "AIzaSyCSx9xea86GwDKGznCAULE9Y5a8b-TfN9U"
-
     buildConfigField("long", "BUILD_TIMESTAMP", getLastCommitTimestamp() + "L")
     buildConfigField("String", "GIT_HASH", "\"${getGitHash()}\"")
     buildConfigField("String", "SIGNAL_URL", "\"https://chat.signal.org\"")
@@ -330,7 +328,7 @@ android {
     buildConfigField("boolean", "LANGUAGE_SPLITS", "$languageSplits")
     buildConfigField("int", "CANONICAL_VERSION_CODE", "$canonicalVersionCode")
     buildConfigField("String", "DEFAULT_CURRENCIES", "\"EUR,AUD,GBP,CAD,CNY\"")
-    buildConfigField("String", "GIPHY_API_KEY", "\"3o6ZsYH6U6Eri53TXy\"")
+    buildConfigField("String", "GIPHY_API_KEY", "\"\"") // VERNAM: no Giphy key (upstream: Signal's). GIF search is off: VernamFeatures.GIF_SEARCH
     buildConfigField("String", "SIGNAL_CAPTCHA_URL", "\"https://signalcaptchas.org/registration/generate.html\"")
     buildConfigField("String", "RECAPTCHA_PROOF_URL", "\"https://signalcaptchas.org/challenge/generate.html\"")
     buildConfigField("String", "WEBAUTHN_RP_ID", "\"login.signal.org\"")
@@ -342,7 +340,7 @@ android {
     buildConfigField("String", "BUILD_VARIANT_TYPE", "\"unset\"")
     buildConfigField("String", "BADGE_STATIC_ROOT", "\"https://updates2.signal.org/static/badges/\"")
     buildConfigField("String", "STRIPE_BASE_URL", "\"https://api.stripe.com/v1\"")
-    buildConfigField("String", "STRIPE_PUBLISHABLE_KEY", "\"pk_live_6cmGZopuTsV8novGgJJW9JpC00vLIgtQ1D\"")
+    buildConfigField("String", "STRIPE_PUBLISHABLE_KEY", "\"\"") // VERNAM: no Stripe key (upstream: Signal's). Donations are off: VernamFeatures.DONATIONS
     buildConfigField("boolean", "TRACING_ENABLED", "false")
     buildConfigField("boolean", "LINK_DEVICE_UX_ENABLED", "false")
 
@@ -398,8 +396,6 @@ android {
         "proguard/proguard-automation.pro",
         "proguard/proguard.cfg"
       )
-
-      manifestPlaceholders["mapsKey"] = getMapsKey()
 
       buildConfigField("String", "BUILD_VARIANT_TYPE", "\"Debug\"")
       buildConfigField("boolean", "LINK_DEVICE_UX_ENABLED", "true")
@@ -542,7 +538,6 @@ android {
       buildConfigField("int", "LIBSIGNAL_LOG_LEVEL", "org.signal.libsignal.protocol.logging.SignalProtocolLogger.DEBUG")
 
       buildConfigField("String", "BUILD_ENVIRONMENT_TYPE", "\"Staging\"")
-      buildConfigField("String", "STRIPE_PUBLISHABLE_KEY", "\"pk_test_sngOd8FnXNkpce9nPXawKrJD00kIDngZkD\"")
     }
   }
 
@@ -980,14 +975,6 @@ fun getLastCommitDateTimeUtc(): String {
   return formatter.format(instant)
 }
 
-fun getMapsKey(): String {
-  return providers
-    .gradleProperty("mapsKey")
-    .orElse(providers.environmentVariable("MAPS_KEY"))
-    .orElse("AIzaSyCSx9xea86GwDKGznCAULE9Y5a8b-TfN9U")
-    .get()
-}
-
 abstract class LanguageListValueSource : ValueSource<List<String>, LanguageListValueSource.Params> {
   interface Params : ValueSourceParameters {
     @get:InputDirectory
@@ -1231,10 +1218,12 @@ abstract class RenameApkTask : DefaultTask() {
     transformationRequest.get().submit(this) { artifact ->
       val originalFile = File(artifact.outputFile)
       val versionName = artifact.versionName?.substringBefore(" |")
+      // VERNAM: the file name says Vernam (upstream: Signal-Android, the Gradle project name).
+      val baseName = originalFile.name.replaceFirst("Signal-Android", "Vernam")
       val newName = if (!versionName.isNullOrEmpty()) {
-        originalFile.name.replace(".apk", "-$versionName.apk")
+        baseName.replace(".apk", "-$versionName.apk")
       } else {
-        originalFile.name
+        baseName
       }
       val newFile = File(outFolder.get().asFile, newName)
       originalFile.copyTo(newFile, overwrite = true)

@@ -94,9 +94,8 @@
         <meta-data
             android:name="com.google.android.gms.wallet.api.enabled"
             android:value="true" />
-        <meta-data
-            android:name="com.google.android.geo.API_KEY"
-            android:value="${mapsKey}" />
+        <!-- VERNAM: no com.google.android.geo.API_KEY. Signal's Maps key belongs to Signal's package, and this
+             app has none of its own (VERNAM.md, "Third-party keys"). The location picker is hidden. -->
         <meta-data
             android:name="android.supports_size_changes"
             android:value="true" />

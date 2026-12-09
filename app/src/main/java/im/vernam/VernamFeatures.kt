@@ -10,6 +10,11 @@ package im.vernam
  *   badge purchase) and the donate row in `feature/app-settings` `AppSettingsScreen`.
  * - MobileCoin payments: `PaymentsValues.paymentsAvailability` reports `DISABLED_REMOTELY`, which
  *   hides the payments menu and the send-payment action.
+ * - GIF search needs a Giphy API key. Upstream's belongs to Signal, so the build config holds none.
+ *   Hook: `RemoteConfig.gifSearchAvailable` (in `lib/remote-config`, which cannot see this object,
+ *   so it returns a literal false). It hides the GIF tab of the media keyboard and GiphyActivity.
+ * - The location picker needs Google Maps. Signal's key is for Signal's package, so the manifest
+ *   holds none. Hook: the attachment keyboard no longer lists `AttachmentKeyboardButton.LOCATION`.
  * - Paid backups (Google Play billing) need no hook: upstream enables billing only when
  *   `BuildConfig.APPLICATION_ID` is Signal's (`Environment.supportsGooglePlayBilling`), and this
  *   app's id is `im.vernam.android`.
@@ -17,4 +22,6 @@ package im.vernam
 object VernamFeatures {
   const val DONATIONS: Boolean = false
   const val MOBILECOIN_PAYMENTS: Boolean = false
+  const val GIF_SEARCH: Boolean = false
+  const val LOCATION_PICKER: Boolean = false
 }
