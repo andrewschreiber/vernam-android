@@ -23,6 +23,8 @@ public final class FcmUtil {
    */
   @WorkerThread
   public static Optional<String> getToken(Context context) {
+    if (!im.vernam.push.VernamFcmPolicy.mayFetchFcmToken()) return Optional.empty(); // VERNAM: never ask Signal's Firebase sender for a token
+
     String token = null;
 
     // Must be called manually if running outside of main process
