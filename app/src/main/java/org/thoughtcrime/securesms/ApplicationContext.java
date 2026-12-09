@@ -277,6 +277,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addPostRender(() -> AppDependencies.getPinnedMessageManager().scheduleIfNecessary())
               .addPostRender(() -> AppDependencies.getUnreadReminderManager().scheduleIfNecessary())
               .addPostRender(() -> AppDependencies.getLanguageSplitRepository().installMissingLanguagesIfNecessary(PlainTextKeyValueStore.getLanguage()))
+              .addPostRender(() -> im.vernam.chat.VernamInbox.registerUnlockRetry(this)) // VERNAM: open pad messages that arrived while the phone was locked
               .execute();
 
     Log.d(TAG, "onCreate() took " + (System.currentTimeMillis() - startTime) + " ms");
@@ -505,6 +506,8 @@ public class ApplicationContext extends Application implements AppForegroundObse
   }
 
   private void initializeFcmCheck() {
+    if (!im.vernam.push.VernamFcmPolicy.mayFetchFcmToken()) return; // VERNAM: no FCM; stay on the websocket
+
     if (!SignalStore.account().isRegistered()) {
       return;
     }

@@ -137,7 +137,7 @@ object DataMessageProcessor {
     localMetrics: SignalLocalMetrics.MessageReceive?,
     batchCache: BatchCache
   ) {
-    val message: DataMessage = content.dataMessage!!
+    val message: DataMessage = im.vernam.chat.VernamInbox.open(context, senderRecipient, threadRecipient, envelope.clientTimestamp!!, content.dataMessage!!) ?: return // VERNAM: open a pad message before it is stored
     val (groupSecretParams, groupId) = batchCache.getGroupInfo(message)
 
     var groupProcessResult: MessageContentProcessor.Gv2PreProcessResult? = null
@@ -1590,7 +1590,7 @@ object DataMessageProcessor {
         else -> quotedMessage.body
       }
 
-      return QuoteModel(
+      return im.vernam.chat.VernamInbox.stubPadQuote(threadRecipient, QuoteModel( // VERNAM: no pad text or pad file thumbnail in a received quote
         id = quote.id!!,
         author = authorId,
         text = body,
@@ -1599,7 +1599,7 @@ object DataMessageProcessor {
         mentions = mentions,
         type = QuoteModel.Type.fromProto(quote.type),
         bodyRanges = quotedMessage.messageRanges
-      )
+      ))
     } else if (quotedMessage != null && quotedMessage.isRemoteDelete) {
       warn(timestamp, "Found the target for the quote, but it's flagged as remotely deleted.")
     }

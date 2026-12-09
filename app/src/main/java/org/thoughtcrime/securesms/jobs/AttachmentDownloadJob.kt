@@ -369,6 +369,7 @@ class AttachmentDownloadJob private constructor(
       decryptingStream.use { input ->
         SignalDatabase.attachments.finalizeAttachmentAfterDownload(messageId, attachmentId, input)
       }
+      im.vernam.chat.VernamFiles.onDownloaded(messageId, attachmentId) // VERNAM: open a pad file's carrier
     } catch (e: RangeException) {
       Log.w(TAG, "[$attachmentId] Range exception, file size " + attachmentFile.length(), e)
       if (attachmentFile.delete()) {

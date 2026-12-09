@@ -817,6 +817,8 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     )
   }
 
+  fun updateMessageBodyKeepType(messageId: Long, body: String): InsertResult = updateMessageBodyAndType(messageId, body, 0, 0) // VERNAM: a pad message opened after unlock
+
   fun updateBundleMessageBody(messageId: Long, body: String): InsertResult {
     val type = MessageTypes.BASE_INBOX_TYPE or MessageTypes.SECURE_MESSAGE_BIT or MessageTypes.PUSH_MESSAGE_BIT
     return updateMessageBodyAndType(messageId, body, MessageTypes.TOTAL_MASK, type)
@@ -2471,6 +2473,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
   }
 
   private fun markAsRemoteDeleteInternal(messageId: Long, deletedBy: RecipientId) {
+    im.vernam.chat.VernamTexts.onDelete(messageId) // VERNAM: a remote delete deletes the pad text
     var deletedAttachments = false
     writableDatabase.withFtsSecureDelete(SearchTable.FTS_TABLE_NAME) {
       writableDatabase.withinTransaction { db ->
@@ -2526,9 +2529,10 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
   }
 
   fun clearScheduledStatus(threadId: Long, messageId: Long, expiresIn: Long, markUnread: Boolean = false): Boolean {
+    val vernamSentAt = System.currentTimeMillis().also { im.vernam.chat.VernamTexts.onScheduledSend(messageId, it) } // VERNAM: the pad row moves to the new sent time
     val values = contentValuesOf(
       SCHEDULED_DATE to -1,
-      DATE_SENT to System.currentTimeMillis(),
+      DATE_SENT to vernamSentAt,
       DATE_RECEIVED to System.currentTimeMillis(),
       EXPIRES_IN to expiresIn
     )
@@ -4130,6 +4134,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
   @VisibleForTesting
   fun deleteMessage(messageId: Long, threadId: Long, notify: Boolean = true, updateThread: Boolean = true, skipSecureDelete: Boolean = false): Boolean {
     Log.d(TAG, "deleteMessage($messageId)")
+    im.vernam.chat.VernamTexts.onDelete(messageId) // VERNAM: delete the pad text of the message
 
     attachments.deleteAttachmentsForMessage(messageId)
     groupReceipts.deleteRowsForMessage(messageId)

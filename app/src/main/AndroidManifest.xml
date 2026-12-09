@@ -829,6 +829,37 @@
             android:label="@string/PlacePickerActivity_title"
             android:theme="@style/Theme.Signal.DayNight.NoActionBar" />
 
+        <!-- VERNAM: one-time pad screen, pad QR scanner, RAW camera entropy -->
+        <activity
+            android:name="im.vernam.pad.PadActivity"
+            android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Signal.DayNight.NoActionBar" />
+        <activity
+            android:name="im.vernam.pad.VernamQrScanActivity"
+            android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
+            android:exported="false"
+            android:theme="@style/Theme.Signal.DayNight.NoActionBar" />
+        <activity
+            android:name="im.vernam.pad.VernamUnlinkPromptActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Signal.Transparent" />
+        <activity
+            android:name="im.vernam.entropy.RawCaptureActivity"
+            android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
+            android:exported="false"
+            android:theme="@style/Theme.Signal.DayNight.NoActionBar" />
+
+        <!-- VERNAM: no Firebase. Signal's FCM sender belongs to Signal's package and must never
+             issue a token to this app (VERNAM.md, "Push"). Without the init provider, Firebase
+             never starts; FcmUtil.getToken returns no token. -->
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="${applicationId}.firebaseinitprovider"
+            tools:node="remove" />
+
         <activity
             android:name=".MainActivity"
             android:configChanges="touchscreen|keyboard|keyboardHidden"

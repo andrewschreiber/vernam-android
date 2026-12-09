@@ -53,7 +53,7 @@ sealed class NotificationItem(val threadRecipient: Recipient, protected val reco
   val id: Long = record.id
   val thread = ConversationId.fromMessageRecord(record)
   val isMms: Boolean = record.isMms
-  val slideDeck: SlideDeck? = if (record.isViewOnce) null else (record as? MmsMessageRecord)?.slideDeck
+  val slideDeck: SlideDeck? = if (record.isViewOnce || im.vernam.chat.VernamInbox.hidesMedia(record)) null else (record as? MmsMessageRecord)?.slideDeck // VERNAM: no pad file media in notifications
   val isJoined: Boolean = record.isJoined
   val isPersonSelf: Boolean
     get() = authorRecipient.isSelf
@@ -242,6 +242,7 @@ class MessageNotification(threadRecipient: Recipient, record: MessageRecord, val
   private var thumbnailInfo: ThumbnailInfo = NotificationThumbnails.getWithoutModifying(this)
 
   override fun getPrimaryTextActual(context: Context): CharSequence {
+    if (!KeyCachingService.isLocked(context)) im.vernam.chat.VernamInbox.notificationText(record)?.let { return it } // VERNAM: a pad message notifies with the stub only
     return if (KeyCachingService.isLocked(context)) {
       SpanUtil.italic(context.getString(R.string.MessageNotifier_locked_message))
     } else if (record.isMms && (record as MmsMessageRecord).sharedContacts.isNotEmpty()) {

@@ -183,7 +183,7 @@ class IndividualSendJobV2 private constructor(parameters: Parameters, private va
       null
     }
 
-    if (message.body.utf8Size() > SignalServiceMessageLimits.MAX_INLINE_BODY_SIZE_BYTES) {
+    if (message.body.utf8Size() > SignalServiceMessageLimits.MAX_INLINE_BODY_SIZE_BYTES && !im.vernam.chat.VernamOutgoing.willSeal(message)) { // VERNAM: a sealed body goes in the envelope, the wire body is the stub
       Log.w(TAG, "${logPrefix(message.sentTimeMillis)} Body size exceeds limit of ${SignalServiceMessageLimits.MAX_INLINE_BODY_SIZE_BYTES} bytes; failing.")
       return Result.failure()
     }
@@ -228,6 +228,7 @@ class IndividualSendJobV2 private constructor(parameters: Parameters, private va
 
         SignalDatabase.messages.markAsSent(messageId, success.sentSealedSender)
         PushSendJob.markAttachmentsUploaded(messageId, message)
+        im.vernam.chat.VernamFiles.onSent(messageId, message) // VERNAM: the sender's row shows the original of a pad file
 
         SignalDatabase.threads.updateSilently(threadId, false)
 

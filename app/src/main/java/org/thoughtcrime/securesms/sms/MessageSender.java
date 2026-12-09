@@ -225,7 +225,7 @@ public class MessageSender {
 
       long         allocatedThreadId = threadTable.getOrCreateValidThreadId(message.getThreadRecipient(), threadId, message.getDistributionType());
       Recipient    recipient         = message.getThreadRecipient();
-      InsertResult insertResult      = database.insertMessageOutbox(applyUniversalExpireTimerIfNecessary(context, recipient, message, allocatedThreadId), allocatedThreadId, sendType != SendType.SIGNAL, insertListener);
+      InsertResult insertResult      = database.insertMessageOutbox(applyUniversalExpireTimerIfNecessary(context, recipient, im.vernam.chat.VernamOutgoing.prepare(context, message), allocatedThreadId), allocatedThreadId, sendType != SendType.SIGNAL, insertListener); // VERNAM: shape a pad chat's text before insert
       long         messageId         = insertResult.getMessageId();
 
 
@@ -304,7 +304,7 @@ public class MessageSender {
         return false;
       }
 
-      InsertResult insertResult = mmsDatabase.insertMessageOutbox(applyUniversalExpireTimerIfNecessary(context, recipient, message, allocatedThreadId),
+      InsertResult insertResult = mmsDatabase.insertMessageOutbox(applyUniversalExpireTimerIfNecessary(context, recipient, im.vernam.chat.VernamOutgoing.stubPadQuote(message), allocatedThreadId), // VERNAM: no pad quote text or thumbnail in the row
                                                                   allocatedThreadId,
                                                                   false,
                                                                   insertListener);
@@ -459,6 +459,11 @@ public class MessageSender {
    *         be enqueued (like in the case of a local self-send).
    */
   public static @Nullable PreUploadResult preUploadPushAttachment(@NonNull Context context, @NonNull Attachment attachment, @Nullable Recipient recipient, @NonNull Media media) {
+    if (im.vernam.chat.VernamAttachmentChoice.blocksPreUpload(context, recipient)) { // VERNAM: no pre-upload before the pad choice
+      Log.i(TAG, "Pad chat: no pre-upload for " + recipient.getId());
+      return null;
+    }
+
     Log.i(TAG, "Pre-uploading attachment for " + (recipient != null ? recipient.getId() : "null"));
 
     try {

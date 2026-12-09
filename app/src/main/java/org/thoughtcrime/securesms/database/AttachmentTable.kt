@@ -835,6 +835,7 @@ class AttachmentTable(
     var totalCount = 0
     var notQuoteOrStickerDupeNotFoundCount = 0
     var notQuoteOrStickerDupeFoundCount = 0
+    val vernamClause = im.vernam.chat.VernamExport.archiveExclusion(MESSAGE_ID, CONTENT_TYPE) // VERNAM: no archive key for a pad file
 
     val missingKeys: Map<String, List<AttachmentKeyDupeData>> = readableDatabase
       .select(ID, DATA_FILE, QUOTE, STICKER_ID)
@@ -844,6 +845,7 @@ class AttachmentTable(
         $ARCHIVE_TRANSFER_STATE = ${ArchiveTransferState.NONE.value} AND
         $DATA_FILE NOT NULL AND
         $TRANSFER_STATE = $TRANSFER_PROGRESS_DONE AND
+        $vernamClause
         ($REMOTE_KEY IS NULL OR LENGTH($REMOTE_KEY) = 0)
         """
       )
@@ -3871,6 +3873,8 @@ class AttachmentTable(
       "$TRANSFER_STATE = $TRANSFER_PROGRESS_DONE"
     }
 
+    val vernamClause = im.vernam.chat.VernamExport.archiveExclusion("$TABLE_NAME.$MESSAGE_ID", "$TABLE_NAME.$CONTENT_TYPE") // VERNAM: no pad files in the remote archive
+
     return """
       $archiveTransferStateFilter AND
       $dataFileClause AND
@@ -3881,6 +3885,7 @@ class AttachmentTable(
       (${MessageTable.EXPIRES_IN} IS NULL OR ${MessageTable.EXPIRES_IN} <= 0 OR ${MessageTable.EXPIRES_IN} > ${ChatItemArchiveExporter.EXPIRATION_CUTOFF.inWholeMilliseconds}) AND
       (${MessageTable.VIEW_ONCE} IS NULL OR ${MessageTable.VIEW_ONCE} = 0) AND
       $notReleaseChannelClause
+      $vernamClause
       $CONTENT_TYPE != '${MediaUtil.LONG_TEXT}'
     """
   }

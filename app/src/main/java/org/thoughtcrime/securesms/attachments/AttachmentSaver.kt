@@ -86,6 +86,7 @@ class AttachmentSaver(private val host: Host) {
   fun saveAttachmentsRx(records: Collection<MediaTable.MediaRecord>): Completable = rxCompletable { saveAttachments(records) }
 
   suspend fun saveAttachments(attachments: Set<SaveAttachment>) {
+    if (withContext(SignalDispatchers.IO) { im.vernam.chat.VernamFiles.blocksSave(attachments.map { it.uri }) }) { host.showSaveResult(SaveAttachmentsResult.Failure(attachments.size)); return } // VERNAM: pad files never go to MediaStore
     if (attachments.isEmpty()) {
       Log.w(TAG, "No saveable attachments (media has no local data). Skipping save.")
       host.showSaveResult(SaveAttachmentsResult.NoLongerAvailable)

@@ -286,6 +286,7 @@ public class ConversationMessage {
                                                                         @Nullable Map<RecipientId, MemberLabel> prefetchedLabels,
                                                                         @Nullable SharedContactPresentation sharedContactPresentation)
     {
+      body = im.vernam.chat.VernamTexts.displayBody(messageRecord, body); // VERNAM: a pad text is shown from Vernam's store, not Signal's table
       SpannableString      styledAndMentionBody = null;
       MessageStyler.Result styleResult          = MessageStyler.Result.none();
 

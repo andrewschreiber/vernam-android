@@ -590,7 +590,7 @@ class ChatItemArchiveExporter(
 
     val attachmentsFuture = executor.submitTyped {
       extraDataTimer.timeEvent("attachments") {
-        db.attachmentTable.getAttachmentsForMessagesArchive(messageIds)
+        im.vernam.chat.VernamExport.withoutPadFiles(db.attachmentTable.getAttachmentsForMessagesArchive(messageIds)) // VERNAM: no pad files
       }
     }
 
@@ -1951,7 +1951,7 @@ private fun Cursor.toBackupMessageRecord(skipIds: Set<Long>, backupStartTime: Lo
     dateServer = this.requireLong(MessageTable.DATE_SERVER).clampToValidBackupRange(),
     type = this.requireLong(MessageTable.TYPE),
     threadId = this.requireLong(MessageTable.THREAD_ID),
-    body = this.requireString(MessageTable.BODY),
+    body = im.vernam.chat.VernamExport.body(this.requireString(MessageTable.BODY), this.requireLong(MessageTable.FROM_RECIPIENT_ID), this.requireLong(MessageTable.TO_RECIPIENT_ID), this.requireLong(MessageTable.DATE_SENT)), // VERNAM: a pad message exports as the stub
     bodyRanges = this.requireBlob(MessageTable.MESSAGE_RANGES),
     fromRecipientId = this.requireLong(MessageTable.FROM_RECIPIENT_ID),
     toRecipientId = this.requireLong(MessageTable.TO_RECIPIENT_ID),
@@ -1962,7 +1962,7 @@ private fun Cursor.toBackupMessageRecord(skipIds: Set<Long>, backupStartTime: Lo
     sharedContacts = this.requireString(MessageTable.SHARED_CONTACTS),
     quoteTargetSentTimestamp = this.requireLong(MessageTable.QUOTE_ID).clampToValidBackupRange(),
     quoteAuthor = this.requireLong(MessageTable.QUOTE_AUTHOR),
-    quoteBody = this.requireString(MessageTable.QUOTE_BODY),
+    quoteBody = im.vernam.chat.VernamExport.quoteBody(this.requireString(MessageTable.QUOTE_BODY), this.requireLong(MessageTable.FROM_RECIPIENT_ID), this.requireLong(MessageTable.TO_RECIPIENT_ID), this.requireLong(MessageTable.QUOTE_ID)), // VERNAM: so does a quote of one
     quoteMissing = this.requireBoolean(MessageTable.QUOTE_MISSING),
     quoteBodyRanges = this.requireBlob(MessageTable.QUOTE_BODY_RANGES),
     quoteType = this.requireInt(MessageTable.QUOTE_TYPE),

@@ -110,6 +110,12 @@ class MediaSelectionRepository(context: Context) {
         Log.w(TAG, "$uri : trimmed=$transformProperties")
       }
 
+      when (val route = if (contacts.isEmpty()) im.vernam.chat.VernamMediaRoute.Route.Plain else im.vernam.chat.VernamMediaRoute.routeOf(context, contacts)) { // VERNAM: no pre-upload and no send to a pad chat before its per-file choice
+        is im.vernam.chat.VernamMediaRoute.Route.PadChat -> { uploadRepository.cancelAllUploads(); uploadRepository.deleteAbandonedAttachments(); if (im.vernam.chat.VernamMediaRoute.openChatOrRefuse(context, route.recipientId, updatedMedia, trimmedBody.ifBlank { null }, isViewOnce, scheduledTime)) emitter.onComplete() else emitter.onError(IllegalStateException("View-once or scheduled media to a pad chat")); return@create }
+        im.vernam.chat.VernamMediaRoute.Route.Refuse -> { uploadRepository.cancelAllUploads(); uploadRepository.deleteAbandonedAttachments(); emitter.onError(IllegalStateException("A pad chat with other destinations")); return@create }
+        im.vernam.chat.VernamMediaRoute.Route.Plain -> Unit
+      }
+
       val singleRecipient: Recipient? = singleContact?.let { Recipient.resolved(it.recipientId) }
       val storyType: StoryType = if (singleRecipient?.isDistributionList == true) {
         SignalDatabase.distributionLists.getStoryType(singleRecipient.requireDistributionListId())

@@ -138,6 +138,14 @@ class UploadAttachmentToArchiveJob private constructor(
       return Result.failure()
     }
 
+    if (im.vernam.chat.VernamExport.blocksArchive(attachmentId)) { // VERNAM: a pad file never goes to the archive
+      Log.i(TAG, "[$attachmentId] Pad file. Resetting transfer state to none and skipping.")
+      ArchiveDatabaseExecutor.runBlocking {
+        setArchiveTransferStateWithDelayedNotification(attachmentId, AttachmentTable.ArchiveTransferState.NONE)
+      }
+      return Result.success()
+    }
+
     val mediaIdLog: String = if (RemoteConfig.internalUser && attachment.remoteKey != null && attachment.dataHash != null) {
       val mediaId = MediaName.fromPlaintextHashAndRemoteKey(attachment.dataHash.decodeBase64()!!, attachment.remoteKey.decodeBase64()!!).toMediaId(SignalStore.backup.mediaRootBackupKey)
       "[$mediaId]"

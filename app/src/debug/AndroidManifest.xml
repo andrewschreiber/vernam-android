@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools">
 
   <application>
     <!-- Debug-only entry point for driving the language picker without a registered account. -->
@@ -7,6 +8,13 @@
       android:name=".testing.LanguageSplitTestActivity"
       android:exported="true"
       android:theme="@style/Signal.DayNight.NoActionBar" />
+
+    <!-- VERNAM: debug builds only. Lets `adb shell am start` open the RAW camera entropy screen
+         with no account, for a hardware check of the camera TRNG. Release builds keep it unexported. -->
+    <activity
+      android:name="im.vernam.entropy.RawCaptureActivity"
+      android:exported="true"
+      tools:replace="android:exported" />
   </application>
 
 </manifest>

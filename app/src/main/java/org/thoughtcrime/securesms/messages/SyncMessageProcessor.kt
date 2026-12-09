@@ -215,6 +215,7 @@ object SyncMessageProcessor {
     batchCache: BatchCache
   ) {
     log(envelope.clientTimestamp!!, "Processing sent transcript for message with ID ${sent.timestamp!!}")
+    @Suppress("NAME_SHADOWING") val sent: Sent = im.vernam.chat.VernamInbox.openSent(context, sent) ?: return // VERNAM: a pad envelope my other device sent opens as mine; a control makes no row
 
     try {
       handlePniIdentityKeys(envelope, sent)

@@ -118,6 +118,14 @@ class ArchiveThumbnailUploadJob private constructor(
       return Result.success()
     }
 
+    if (im.vernam.chat.VernamExport.blocksArchive(attachmentId)) { // VERNAM: a pad file never goes to the archive
+      Log.i(TAG, "$attachmentId is a pad file. Skipping.")
+      ArchiveDatabaseExecutor.runBlocking {
+        SignalDatabase.attachments.setArchiveThumbnailTransferState(attachmentId, AttachmentTable.ArchiveTransferState.NONE)
+      }
+      return Result.success()
+    }
+
     if (!MediaUtil.isImageOrVideoType(attachment.contentType)) {
       Log.w(TAG, "$attachmentId isn't visual media (contentType = ${attachment.contentType}). Skipping.")
       ArchiveDatabaseExecutor.runBlocking {
