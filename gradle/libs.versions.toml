@@ -172,6 +172,9 @@ com-google-devtools-ksp-gradle-plugin = "com.google.devtools.ksp:com.google.devt
 # Firebase
 firebase-messaging = "com.google.firebase:firebase-messaging:25.0.1"
 
+# VERNAM: UnifiedPush token source for MollySocket push (Apache-2.0; the Molly fork's version)
+unifiedpush-connector = "org.unifiedpush.android:connector:3.3.6"
+
 # 1st Party
 libsignal-client = { module = "org.signal:libsignal-client", version.ref = "libsignal-client" }
 libsignal-android = { module = "org.signal:libsignal-android", version.ref = "libsignal-client" }

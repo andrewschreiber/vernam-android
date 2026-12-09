@@ -47,6 +47,7 @@ public class FcmReceiveService extends FirebaseMessagingService {
       handleVerificationCodeRequested(verificationCodeRequest, remoteMessage.getSentTime());
     } else {
       handleReceivedNotification(AppDependencies.getApplication(), remoteMessage);
+      im.vernam.push.VernamPushManager.onWake(AppDependencies.getApplication(), false); // VERNAM: a wake from Vernam's FCM sender (push-gateway)
     }
   }
 
@@ -66,6 +67,7 @@ public class FcmReceiveService extends FirebaseMessagingService {
     }
 
     AppDependencies.getJobManager().add(new FcmRefreshJob());
+    im.vernam.push.VernamPushManager.onFcmToken(); // VERNAM: the token is Vernam's sender's; it goes to the push-gateway, never to Signal
   }
 
   @Override

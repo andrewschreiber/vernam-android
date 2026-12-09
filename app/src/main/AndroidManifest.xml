@@ -828,6 +828,27 @@
             android:label="@string/PlacePickerActivity_title"
             android:theme="@style/Theme.Signal.DayNight.NoActionBar" />
 
+        <!-- VERNAM: push server settings (MollySocket; im.vernam.push) -->
+        <activity
+            android:name="im.vernam.push.VernamPushSettingsActivity"
+            android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Signal.DayNight.NoActionBar" />
+
+        <!-- VERNAM: UnifiedPush token source (ntfy, Sunup, ...). Exported: distributors broadcast to it. -->
+        <receiver
+            android:name="im.vernam.push.VernamUnifiedPushReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.unifiedpush.android.connector.MESSAGE" />
+                <action android:name="org.unifiedpush.android.connector.UNREGISTERED" />
+                <action android:name="org.unifiedpush.android.connector.NEW_ENDPOINT" />
+                <action android:name="org.unifiedpush.android.connector.REGISTRATION_FAILED" />
+            </intent-filter>
+        </receiver>
+
         <!-- VERNAM: one-time pad screen, pad QR scanner, RAW camera entropy -->
         <activity
             android:name="im.vernam.pad.PadActivity"

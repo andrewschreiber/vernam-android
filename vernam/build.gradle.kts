@@ -106,6 +106,13 @@ val vernamHooks = listOf(
   "app/src/main/java/org/thoughtcrime/securesms/mediasend/v2/MediaSelectionRepository.kt" to "VernamMediaRoute.routeOf(",
   "app/src/main/java/org/thoughtcrime/securesms/sharing/MultiShareSender.java" to "VernamMediaRoute.refusesMultiShare(",
   "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationFragment.kt" to "VernamAttachmentChoice.blocksStoppedPad(",
+  // Push (VERNAM.md, Push): start, websocket fallback, FCM token and wake, the settings row, the UnifiedPush receiver.
+  "app/src/main/java/org/thoughtcrime/securesms/ApplicationContext.java" to "im.vernam.push.VernamPushManager::onAppStart",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/SettingsValues.kt" to "SignalStore.account.fcmEnabled || im.vernam.push.VernamPushManager.isActive()",
+  "app/src/main/java/org/thoughtcrime/securesms/gcm/FcmReceiveService.java" to "im.vernam.push.VernamPushManager.onWake(",
+  "app/src/main/java/org/thoughtcrime/securesms/gcm/FcmReceiveService.java" to "im.vernam.push.VernamPushManager.onFcmToken()",
+  "feature/app-settings/src/main/java/org/signal/appsettings/notifications/NotificationsSettingsScreen.kt" to "item { VernamPushRow() }",
+  "app/src/main/AndroidManifest.xml" to "im.vernam.push.VernamUnifiedPushReceiver",
 )
 val checkVernamHooks = tasks.register("checkVernamHooks") {
   val root = rootProject.layout.projectDirectory.asFile

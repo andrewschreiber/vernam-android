@@ -1,94 +1,99 @@
 package im.vernam.push
 
-import java.net.URI
-import java.net.URISyntaxException
-import java.net.URLEncoder
+import im.vernam.ffi.MollySocketLink
+import im.vernam.ffi.PushInputException
+import im.vernam.ffi.mollysocketLink
+import im.vernam.ffi.parseMollysocketLink
+import im.vernam.ffi.pushIsHosted
+import im.vernam.ffi.pushParseServerUrl
 
 /**
- * The two push modes of SPEC-v0 section 6, for Android.
+ * Push configuration for Android (SPEC-v0 section 6; `~/git/vernam/docs/research/15-push-architecture-2026-12-09.md`).
  *
- * Planned Android push: UnifiedPush + MollySocket (not ported yet in the Signal-Android fork;
- * VERNAM.md, Push). Both modes make the same
- * MollySocket linked device (`fetchesMessages = true`) and differ only in the MollySocket URL
- * and VAPID key:
- * 1. **Self-host (default):** the user enters the URL and VAPID public key of their own
- *    MollySocket, or scans its QR code.
- * 2. **Hosted (opt-in):** [HOSTED_MOLLYSOCKET_URL], only after the user accepts
- *    [ConsentDocument].
+ * The push contract itself (every request, every parser, the state machine, the consent text) is
+ * in the Vernam core (`crates/vernam-push`, through `vernam-ffi`: [im.vernam.ffi.PushMachine] and
+ * the free functions). This object holds only the Android constants and thin wrappers that turn
+ * the core's errors into [InputError].
  *
- * The result of either mode is a `mollysocket://link` URI, the same format as MollySocket's QR
- * code, so a ported MollySocket parser and server check handle it.
+ * Two server modes, both making the same MollySocket linked device (`fetchesMessages = true`):
+ * 1. **Own server (default):** the user's MollySocket URL and VAPID public key.
+ * 2. **Hosted (opt-in):** [HOSTED_MOLLYSOCKET_URL], only after the user accepts [ConsentDocument].
+ *
+ * Three wake paths: Vernam's own FCM sender through the push-gateway (the `fcm` flavor only), a
+ * UnifiedPush distributor (every flavor), or none (the websocket foreground service).
  */
 object VernamPush {
 
-  // TODO(andrew): the hosted MollySocket is not deployed yet (deploy/hosted/README.md uses the
-  // placeholder molly.vernam.example). Set the real URL, and the VAPID public key that matches
-  // the hosted MOLLY_VAPID_PRIVKEY (`mollysocket vapid test <endpoint>` prints `k=<key>`).
-  // Until both are set, the app shows the consent text but cannot turn hosted push on.
-  const val HOSTED_MOLLYSOCKET_URL = "https://molly.vernam.example"
+  /**
+   * Off until Vernam runs its servers. `molly.vernam.chat` (hosted MollySocket) and
+   * `push.vernam.chat` (push-gateway, the only sender for Vernam's FCM project) do not exist yet
+   * (research 15, section 10). While false, the app hides the hosted option and offers FCM only
+   * in a build that names its own gateway (`-PvernamPushGatewayUrl`). TODO(andrew): set true
+   * after the production deploy (research 15, section 8 step 9).
+   */
+  const val HOSTED_SERVERS_LIVE = false
+
+  const val HOSTED_MOLLYSOCKET_URL = "https://molly.vernam.chat"
+
+  /** The push-gateway that holds the service account of Vernam's Firebase project. */
+  const val DEFAULT_GATEWAY_URL = "https://push.vernam.chat"
+
+  // TODO(andrew): the VAPID public key that matches the hosted MOLLY_VAPID_PRIVKEY
+  // (`mollysocket vapid test <endpoint>` prints `k=<key>`). UnifiedPush with the hosted server
+  // needs it; FCM does not.
   const val HOSTED_VAPID_PUBLIC_KEY = ""
 
   // TODO(andrew): the Vernam source repo is not public yet. Point this at the published copy of
   // deploy/self-host/README.md.
-  const val SELF_HOST_GUIDE_URL = "https://github.com/andrewschreiber/vernam/blob/main/deploy/self-host/README.md"
+  const val SELF_HOST_GUIDE_URL = "https://vernam.chat/self-host"
 
-  private val VAPID = Regex("^[A-Za-z0-9_-]{87}$")
+  enum class InputError { BAD_URL, NOT_HTTPS, BAD_VAPID, AIR_GAPPED }
 
-  enum class InputError { BAD_URL, NOT_HTTPS, BAD_VAPID }
+  /** A MollySocket server the user typed, scanned or pasted. */
+  data class Server(val url: String, val vapid: String)
 
-  sealed interface LinkResult {
-    data class Ok(val link: String) : LinkResult
-    data class Error(val error: InputError) : LinkResult
+  sealed interface ParseResult {
+    data class Ok(val server: Server) : ParseResult
+    data class Error(val error: InputError) : ParseResult
   }
 
   /**
-   * Builds a `mollysocket://link?type=webserver` URI from a typed URL and VAPID public key.
-   * The URL must be https: MollySocket receives the linked-device password over it.
+   * Checks a typed URL and VAPID key, or a pasted `mollysocket://link?...` in [urlOrLink] (then
+   * [vapid] is ignored). The URL must be https: MollySocket receives the linked-device password
+   * over it. An air-gapped link is refused: the core needs a MollySocket URL to post to.
    */
-  fun webServerLink(url: String, vapid: String): LinkResult {
-    val u = url.trim()
-    val v = vapid.trim()
-    val uri = try {
-      URI(u)
-    } catch (e: URISyntaxException) {
-      return LinkResult.Error(InputError.BAD_URL)
+  fun parseServer(urlOrLink: String, vapid: String, allowInsecureLocalhost: Boolean = false): ParseResult {
+    val text = urlOrLink.trim()
+    if (text.startsWith("mollysocket://", ignoreCase = true)) {
+      return when (val link = parseMollysocketLink(text)) {
+        is MollySocketLink.WebServer -> ParseResult.Ok(Server(link.url, link.vapid))
+        is MollySocketLink.AirGapped -> ParseResult.Error(InputError.AIR_GAPPED)
+        null -> ParseResult.Error(InputError.BAD_URL)
+      }
     }
-    if (!uri.isAbsolute || uri.scheme.isNullOrEmpty()) return LinkResult.Error(InputError.BAD_URL)
-    if (!uri.scheme.equals("https", ignoreCase = true)) return LinkResult.Error(InputError.NOT_HTTPS)
-    if (uri.host.isNullOrEmpty() || uri.rawUserInfo != null || uri.rawFragment != null) {
-      return LinkResult.Error(InputError.BAD_URL)
+    return try {
+      val url = pushParseServerUrl(text, allowInsecureLocalhost)
+      // The core checks the VAPID format while it builds the link.
+      mollysocketLink(url, vapid.trim())
+      ParseResult.Ok(Server(url, vapid.trim()))
+    } catch (e: PushInputException) {
+      ParseResult.Error(e.toInputError())
     }
-    if (!VAPID.matches(v)) return LinkResult.Error(InputError.BAD_VAPID)
-    return LinkResult.Ok("mollysocket://link?vapid=${enc(v)}&type=webserver&url=${enc(u)}")
   }
 
-  /** The hosted link, or null while [HOSTED_MOLLYSOCKET_URL] is a placeholder or has no key. */
-  fun hostedLink(): String? {
-    if (isPlaceholder(HOSTED_MOLLYSOCKET_URL)) return null
-    return (webServerLink(HOSTED_MOLLYSOCKET_URL, HOSTED_VAPID_PUBLIC_KEY) as? LinkResult.Ok)?.link
+  /** The hosted server, or null while it is off or not configured. */
+  fun hostedServer(): Server? {
+    if (!HOSTED_SERVERS_LIVE) return null
+    return Server(HOSTED_MOLLYSOCKET_URL, HOSTED_VAPID_PUBLIC_KEY)
   }
 
-  /**
-   * True when [mollySocketUrl] points at the hosted MollySocket's host: compared by host only
-   * (case, a trailing dot, the port and the path ignored), so no spelling of the hosted URL
-   * avoids the consent screen.
-   */
-  fun isHosted(mollySocketUrl: String?): Boolean {
-    val host = hostOf(mollySocketUrl ?: return false) ?: return false
-    return host == hostOf(HOSTED_MOLLYSOCKET_URL)
-  }
+  /** Any spelling of the hosted MollySocket's host counts as hosted (core `is_hosted`). */
+  fun isHosted(mollySocketUrl: String?): Boolean =
+    mollySocketUrl != null && pushIsHosted(mollySocketUrl, HOSTED_MOLLYSOCKET_URL)
 
-  private fun hostOf(url: String): String? {
-    val u = url.trim()
-    val withScheme = if (u.contains("://")) u else "https://$u"
-    val host = try { URI(withScheme).host } catch (e: URISyntaxException) { null } ?: return null
-    return host.trimEnd('.').lowercase(java.util.Locale.ROOT).ifEmpty { null }
+  private fun PushInputException.toInputError(): InputError = when (this) {
+    is PushInputException.BadUrl -> InputError.BAD_URL
+    is PushInputException.NotHttps -> InputError.NOT_HTTPS
+    is PushInputException.BadVapid -> InputError.BAD_VAPID
   }
-
-  private fun isPlaceholder(url: String): Boolean {
-    val host = try { URI(url).host } catch (e: URISyntaxException) { null } ?: return true
-    return host == "example" || host.endsWith(".example")
-  }
-
-  private fun enc(s: String): String = URLEncoder.encode(s, "UTF-8")
 }

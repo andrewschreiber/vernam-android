@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- VERNAM: the attribution and not-affiliated line under Help > legal notice (HelpSettingsScreen.kt). English only for now. -->
+<!-- VERNAM: the attribution and not-affiliated line under Help > legal notice (HelpSettingsScreen.kt),
+     and the push server row under Notifications (VernamPushRow.kt). English only for now. -->
 <resources>
+    <string name="vernam_push_row_title">Push server</string>
+    <string name="vernam_push_row_summary">Wake this phone through MollySocket instead of a permanent connection</string>
     <string name="vernam_help_based_on">Vernam is a modified version of Signal for Android. It is not affiliated with Signal Messenger, LLC.</string>
 </resources>

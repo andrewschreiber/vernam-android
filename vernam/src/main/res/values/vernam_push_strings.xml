@@ -3,22 +3,41 @@
 <resources>
     <string name="vernam_push_title">Push server</string>
     <string name="vernam_push_intro">To wake this phone when a message arrives, a MollySocket server stays logged in to your Signal account as a linked device. Whoever runs it can take over the account. Messages protected by a pad stay safe.</string>
+    <string name="vernam_push_off">No push</string>
+    <string name="vernam_push_off_summary">Vernam keeps its own connection open, with a permanent notification. Uses more battery.</string>
     <string name="vernam_push_own_server">Use my own server</string>
     <string name="vernam_push_own_server_summary">Recommended. You, or someone you trust, runs MollySocket.</string>
     <string name="vernam_push_hosted">Vernam hosted push</string>
     <string name="vernam_push_hosted_summary">We run MollySocket for you. Read what that allows before you turn it on.</string>
-    <string name="vernam_push_url">MollySocket URL</string>
+    <string name="vernam_push_url">MollySocket URL or link</string>
     <string name="vernam_push_url_hint">https://molly.example.org</string>
     <string name="vernam_push_vapid">VAPID public key</string>
     <string name="vernam_push_vapid_hint">The k= value of: mollysocket vapid test</string>
+    <string name="vernam_push_delivery">Wake-ups through</string>
+    <string name="vernam_push_delivery_auto">Automatic</string>
+    <string name="vernam_push_delivery_auto_summary">Google\'s push service when this phone has it, else a UnifiedPush app.</string>
+    <string name="vernam_push_delivery_unifiedpush">UnifiedPush app</string>
+    <string name="vernam_push_delivery_unifiedpush_summary">ntfy, Sunup or another distributor installed on this phone.</string>
+    <string name="vernam_push_choose_distributor">Choose UnifiedPush app</string>
     <string name="vernam_push_save">Save</string>
-    <string name="vernam_push_scan_qr">Scan QR code</string>
+    <string name="vernam_push_check_now">Check now</string>
     <string name="vernam_push_setup_guide">Self-host setup guide</string>
     <string name="vernam_push_continue">Continue</string>
     <string name="vernam_push_error_bad_url">Enter a full URL, for example https://molly.example.org</string>
     <string name="vernam_push_error_not_https">The URL must start with https://</string>
     <string name="vernam_push_error_bad_vapid">The VAPID public key has 87 characters (letters, digits, - and _)</string>
-    <string name="vernam_push_error_not_found">No MollySocket answered at %1$s</string>
+    <string name="vernam_push_error_air_gapped">Air-gapped MollySocket links are not supported. Use a link with type=webserver.</string>
     <string name="vernam_push_hosted_unavailable">Hosted push is not available in this build yet.</string>
-    <string name="vernam_push_checking">Checking the server…</string>
+    <string name="vernam_push_status">Status</string>
+    <string name="vernam_push_status_off">Off. Vernam keeps its own connection open.</string>
+    <string name="vernam_push_status_running">Checking the server…</string>
+    <string name="vernam_push_status_connected_fcm">On. MollySocket %1$s wakes this phone through Google\'s push service.</string>
+    <string name="vernam_push_status_connected_unifiedpush">On. MollySocket %1$s wakes this phone through your UnifiedPush app.</string>
+    <string name="vernam_push_status_error">Not working: %1$s. Vernam keeps its own connection open until it works.</string>
+    <string name="vernam_push_status_waiting_distributor">Waiting for the UnifiedPush app to register Vernam. Open it if it asks for a choice.</string>
+    <string name="vernam_push_status_no_provider">No way to wake this phone: install a UnifiedPush app such as ntfy or Sunup, then save again.</string>
+    <string name="vernam_push_status_no_fcm_token">Google\'s push service gave no token. Vernam keeps its own connection open.</string>
+    <string name="vernam_push_status_not_registered">Register this phone first.</string>
+    <string name="vernam_push_last_wake">Last wake-up: %1$s</string>
+    <string name="vernam_push_never">never</string>
 </resources>

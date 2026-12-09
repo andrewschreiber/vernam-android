@@ -8,9 +8,12 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Contracts of the push setup (SPEC-v0 section 6):
- * - the app's consent text is CONSENT.md byte for byte, and keeps its three buttons;
- * - a typed MollySocket URL must be https (MollySocket gets a linked-device password over it).
+ * Contracts of the push setup (SPEC-v0 section 6): the app's consent text is CONSENT.md byte for
+ * byte, and keeps its three buttons.
+ *
+ * The URL, VAPID and hosted-host rules are the core's now (`vernam-push`, golden vectors in
+ * `~/git/vernam/crates/vernam-push/tests/vectors/push.json`); the unit tests have no host build of
+ * `libvernam_ffi` to call them through.
  */
 class VernamPushContractTest {
 
@@ -36,31 +39,5 @@ class VernamPushContractTest {
     assertEquals("I understand, turn on hosted push", doc.acceptLabel)
     assertEquals(ConsentDocument.Block.Heading("Turn on hosted push?"), doc.blocks.first())
     assertTrue(doc.blocks.any { it is ConsentDocument.Block.Bullet && it.text.startsWith("**Delete your Signal account.**") })
-  }
-
-  @Test
-  fun `typed MollySocket URL must be https`() {
-    val vapid = "B".repeat(87)
-    assertEquals(
-      VernamPush.LinkResult.Error(VernamPush.InputError.NOT_HTTPS),
-      VernamPush.webServerLink("http://molly.example.org", vapid),
-    )
-    assertEquals(
-      VernamPush.LinkResult.Error(VernamPush.InputError.BAD_VAPID),
-      VernamPush.webServerLink("https://molly.example.org", "short"),
-    )
-    assertEquals(
-      VernamPush.LinkResult.Ok("mollysocket://link?vapid=$vapid&type=webserver&url=https%3A%2F%2Fmolly.example.org%2Fms"),
-      VernamPush.webServerLink(" https://molly.example.org/ms ", vapid),
-    )
-  }
-
-  @Test
-  fun `any spelling of the hosted MollySocket counts as hosted`() {
-    val host = java.net.URI(VernamPush.HOSTED_MOLLYSOCKET_URL).host
-    for (url in listOf("https://$host", "https://${host.uppercase()}/", "https://$host.:443/ms?x=1", host)) {
-      assertTrue(url, VernamPush.isHosted(url))
-    }
-    assertEquals(false, VernamPush.isHosted("https://molly.example.org"))
   }
 }

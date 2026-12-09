@@ -114,7 +114,7 @@ class VernamMessageDatabase private constructor(
   companion object {
     private val TAG = Log.tag(VernamMessageDatabase::class.java)
     private const val KEY_WHERE = "peer_recipient_id = ? AND sent_ts = ? AND outgoing = ?"
-    private const val VERSION = 4
+    private const val VERSION = 5
     private const val FILE = "vernam-messages.db"
 
     private const val TABLE = "vernam_message"
@@ -131,6 +131,11 @@ class VernamMessageDatabase private constructor(
     private const val KIND = "kind"
     private const val FILE_REF = "file_ref"
     private const val TEXT_SEALED = "text_sealed"
+
+    /** Small values of other Vernam parts (since v5): the push state ([im.vernam.push.VernamPushStore]). */
+    private const val KV_TABLE = "vernam_kv"
+    private const val KV_KEY = "key"
+    private const val KV_VALUE = "value"
 
     private val COLUMNS = arrayOf(PEER_ID, SENT_TS, OUTGOING, LABEL, STATUS, ENVELOPE, ERROR, BODY, KIND, FILE_REF)
 
@@ -173,6 +178,11 @@ class VernamMessageDatabase private constructor(
       """
     )
     db.execSQL("CREATE INDEX vernam_message_status ON $TABLE ($STATUS, $OUTGOING)")
+    createKvTable(db)
+  }
+
+  private fun createKvTable(db: SQLiteDatabase) {
+    db.execSQL("CREATE TABLE IF NOT EXISTS $KV_TABLE ($KV_KEY TEXT PRIMARY KEY, $KV_VALUE TEXT NOT NULL)")
   }
 
   override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -187,6 +197,33 @@ class VernamMessageDatabase private constructor(
     }
     if (oldVersion < 4) {
       db.execSQL("ALTER TABLE $TABLE ADD COLUMN $TEXT_SEALED BLOB")
+    }
+    if (oldVersion < 5) {
+      createKvTable(db)
+    }
+  }
+
+  /** A value of [KV_TABLE], or null. */
+  fun kvGet(key: String): String? {
+    readableDatabase.query(KV_TABLE, arrayOf(KV_VALUE), "$KV_KEY = ?", arrayOf(key), null, null, null).use { c ->
+      return if (c.moveToFirst()) c.getString(0) else null
+    }
+  }
+
+  /** Sets a value of [KV_TABLE]; null deletes it. */
+  fun kvPut(key: String, value: String?) {
+    if (value == null) {
+      writableDatabase.delete(KV_TABLE, "$KV_KEY = ?", arrayOf(key))
+    } else {
+      writableDatabase.insertWithOnConflict(
+        KV_TABLE,
+        null,
+        ContentValues().apply {
+          put(KV_KEY, key)
+          put(KV_VALUE, value)
+        },
+        SQLiteDatabase.CONFLICT_REPLACE
+      )
     }
   }
 

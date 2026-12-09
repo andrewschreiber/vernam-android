@@ -272,6 +272,8 @@ fun NotificationsSettingsScreen(
         )
       }
 
+      item { VernamPushRow() } // VERNAM: push server (MollySocket) settings, im.vernam.push.VernamPushSettingsActivity
+
       if (messages.troubleshootNotifications) {
         item {
           Rows.TextRow(

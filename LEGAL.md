@@ -10,7 +10,9 @@ Vernam for Android is a modified version of Signal for Android
   `vernam` branch after that tag. Each change to an upstream file carries a `VERNAM:` marker.
 - Main changes: the one-time-pad layer (the `vernam/` Gradle module and
   `app/src/main/java/im/vernam/`), a separate application id (`im.vernam.android`) and name,
-  no Firebase Cloud Messaging, no debug-log upload, and no donations or MobileCoin payments.
+  no use of Signal's Firebase Cloud Messaging sender (push goes through MollySocket, to a
+  UnifiedPush distributor or, in the `fcm` build only, Vernam's own Firebase project), no debug-log
+  upload, and no donations or MobileCoin payments.
   The full list is in `VERNAM.md`.
 
 The work as a whole stays under the GNU Affero General Public License, version 3
@@ -29,6 +31,8 @@ The upstream notices in `NOTICE` and in each module still apply. Vernam adds:
 
 - JNA (`net.java.dev.jna:jna`), used under the Apache License 2.0 (it is dual-licensed
   Apache-2.0 OR LGPL-2.1-or-later).
+- The UnifiedPush Android connector (`org.unifiedpush.android:connector`), Apache License 2.0,
+  and its dependency Tink (`com.google.crypto.tink:tink`), Apache License 2.0.
 
 ## Cryptography notice
 
