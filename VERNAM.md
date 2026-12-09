@@ -39,7 +39,7 @@ All of it compiles and the module's unit tests pass (section 6). None of it ran 
 - **Build wiring:** `include(":vernam")`, `implementation(project(":vernam"))`, JNA `5.18.1@aar`
   with its checksum in `gradle/verification-metadata.xml`, `vernam/scripts/sync-ffi.sh` and the
   `FFI_REV` pin (`4e5e57fa6a33927026852c133844a35b3ab9c9dd`), and the `preBuild` checks:
-  `checkVernamNative` (the `.so` files exist and were built at the pin), `checkVernamHooks` (48
+  `checkVernamNative` (the `.so` files exist and were built at the pin), `checkVernamHooks` (52
   `VERNAM:` hook lines in upstream files) and the new `checkVernamNoSignalFcm` (section 4).
 - **App glue** `app/src/main/java/im/vernam/` (byte copies except comments): send
   (`VernamOutgoing`, `VernamAttachmentChoice`, `VernamMediaRoute`), receive (`VernamInbox`),
@@ -136,8 +136,19 @@ from a properties file (section 5), and `README.md`, `LEGAL.md`, `SECURITY.md`.
 
 Paid backups (Google Play billing) need no change: upstream turns billing on only when
 `BuildConfig.APPLICATION_ID` is `org.thoughtcrime.securesms` (`Environment.supportsGooglePlayBilling`).
-The free tier of Signal's remote backups is still in the app; the Molly fork's exclusion hooks keep
-pad text and pad files out of it.
+**Remote backups are off (D7, 2026-12-09).** `VernamFeatures.REMOTE_BACKUPS = false`:
+`BackupValues.backupTier` reads null and refuses a non-null write, so no backup job, check or
+subscription flow sees an enabled tier, and `BackupsSettingsScreen` shows only "On-device backups".
+Local backups and device transfer stay, with the pad exclusions. The exclusion hooks stay too, in case the
+flag comes back. Users who lose a phone lose their history unless they use a local backup: the app and
+the site must say so. I did not run this on a device.
+
+**User agent:** `StandardUserAgentInterceptor.USER_AGENT` is `Signal-Android/<upstream version>
+Android/<sdk> Vernam/<version>` (`im.vernam.VernamUserAgent`, marker `Vernam/0.1.0`, a constant in
+that object, to be raised with a Vernam release). It still matches the server pattern
+`^Signal-(Android|Desktop|iOS)/([^ ]+)( (.+))?$` (unit test `VernamUserAgentTest`). The libsignal
+`Network` object takes the same string. I did not test it against Signal's servers; test the
+registration, message, attachment and remote-config paths with a test number before release.
 
 ## 4. Push design
 
@@ -271,8 +282,8 @@ release build (no key; the pipeline ran once with a throwaway key, above).
 - **O4. Upstream links:** support, FAQ and donation links still open signal.org pages (support
   articles describe the Signal service, so most are correct). The support email and install link
   are `usevernam.invalid` placeholders (TODO(andrew)).
-- **O5. Remote config:** Signal's remote config still controls upstream features (for example new
-  backup tiers). A fork may want to pin some flags locally.
+- **O5. Remote config:** Signal's remote config still controls upstream features. A fork may want
+  to pin some flags locally. (Remote backups are no longer one of them: they are off in code, D7.)
 - **O6. Release tooling (script done, section 5 "Release"):** `release.mjs` is written and its refusals
   were run against the old debug APK, but no release build has run: there is no key (D6).
 - **O7. Upstream tracking:** a job that tries the next upstream merge and reports hook conflicts.
@@ -283,17 +294,24 @@ release build (no key; the pipeline ran once with a throwaway key, above).
 
 ## 8. Decisions needed from Andrew
 
-- **D1. GitHub repo:** create `andrewschreiber/vernam-android` (or rename the Molly one) for this
-  branch? Nothing was pushed.
-- **D2. Push:** confirm websocket-only for the first test builds, then the UnifiedPush +
-  MollySocket port (O1). Or another design (for example a Vernam FCM project with its own sender:
-  that would need Vernam's own push gateway, because Signal's server pushes only to Signal's
-  sender).
-- **D3. The Molly fork:** archive `~/git/vernam-android`, or keep it building until this fork
-  passes O2?
-- **D4. minSdk 27** (upstream 23): drops Android 6.0-7.1 devices.
-- **D5. URLs and addresses:** the website, the install page, the support email and the hosted
-  MollySocket URL and VAPID key (all `TODO(andrew)`).
-- **D6. Release key:** where its backup lives, before any device that is not ours gets a build.
-- **D7. Remote backups:** keep Signal's free remote-backup tier (pad data is excluded), or turn it
-  off in this fork?
+Andrew decided these on 2026-12-09 (`~/git/vernam/docs/research/16-launch-decisions-2026-12-09.md`;
+the numbers D1 to D7 below are this file's own, doc 16 numbers differ):
+
+- **D1. GitHub repo:** still open. Nothing was pushed. Doc 16 section 4: rewrite history once
+  before the first push.
+- **D2. Push:** still open: websocket-only for the first test builds, then the UnifiedPush +
+  MollySocket port (O1).
+- **D3. The Molly fork: frozen** (doc 16 section 6, 2026-12-09). `~/git/vernam-android` has a FROZEN
+  note, its push URL is `no_push`. It is archived (tag `molly-final`, kept local) after O1 and O2.
+- **D4. minSdk 27: kept** (doc 16 section 5; upstream is 23). Drops Android 6.0-7.1, about 0.7% of
+  devices; the native library is built for API 27.
+- **D5. URLs and addresses:** open. Doc 16 section 12: finish the Fastmail setup, then replace the
+  `.invalid` placeholders with the real vernam.chat aliases. The hosted MollySocket URL and VAPID key stay
+  `TODO(andrew)`.
+- **D6. Release key:** doc 16 section 8: one self-made key (RSA 4096, PKCS12) for every channel, two
+  offline encrypted copies, package and key registered with Google's developer verification. Andrew
+  still has to make and hold the key.
+- **D7. Remote backups: off in v0** (doc 16 section 7), as above. It can return if Signal says yes.
+- Also from doc 16: ask Signal before the first public binary (section 3); user agent with a Vernam
+  suffix (section 3, done above); channel order: source, GitHub Releases APK, own F-Droid repo,
+  TestFlight, App Store, Desktop, Play last or never (section 11).

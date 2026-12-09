@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import assertk.assertThat
 import assertk.assertions.containsExactly
+import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -44,6 +45,7 @@ class BackupsSettingsScreenTest {
     assertThat(events).containsExactly(BackupsSettingsEvent.NavigateBackClicked)
   }
 
+  @Ignore("VERNAM: remote backups are off (VernamFeatures.REMOTE_BACKUPS), so the row is not shown")
   @Test
   fun givenNoBackups_whenITapSetUp_thenIExpectBackupsRowClickedEvent() {
     setContent()
@@ -62,6 +64,7 @@ class BackupsSettingsScreenTest {
     assertThat(events).containsExactly(BackupsSettingsEvent.OnDeviceBackupsRowClicked)
   }
 
+  @Ignore("VERNAM: remote backups are off (VernamFeatures.REMOTE_BACKUPS), so the row is not shown")
   @Test
   fun givenNoBackups_whenIDisplayScreen_thenIExpectTheSecureBackupsRow() {
     setContent()

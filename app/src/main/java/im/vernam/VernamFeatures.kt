@@ -16,6 +16,11 @@ package im.vernam
  *   stays upstream's: the media-keyboard tests mock it, and a lib module cannot see this object.)
  * - The location picker needs Google Maps. Signal's key is for Signal's package, so the manifest
  *   holds none. Hook: the attachment keyboard no longer lists `AttachmentKeyboardButton.LOCATION`.
+ * - Remote backups (Signal's free backup tier, on Signal's servers) are off in v0 (launch decision 7,
+ *   2026-12-09, D7). Users cannot pay for the storage, a restore holds only stubs for pad messages,
+ *   and it is one more path for a pad file to leave the device. Local backups and device transfer stay.
+ *   Hooks: `BackupValues.backupTier` (reads null, refuses a non-null write, so every backup job and
+ *   check sees "no backups") and `BackupsSettingsScreen` (no remote row, only "On-device backups").
  * - Paid backups (Google Play billing) need no hook: upstream enables billing only when
  *   `BuildConfig.APPLICATION_ID` is Signal's (`Environment.supportsGooglePlayBilling`), and this
  *   app's id is `im.vernam.android`.
@@ -25,4 +30,5 @@ object VernamFeatures {
   const val MOBILECOIN_PAYMENTS: Boolean = false
   const val GIF_SEARCH: Boolean = false
   const val LOCATION_PICKER: Boolean = false
+  const val REMOTE_BACKUPS: Boolean = false
 }

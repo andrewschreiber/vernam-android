@@ -130,7 +130,7 @@ private fun BackupsSettingsContent(
       }
 
       item {
-        when (backupsSettingsState.backupState) {
+        if (im.vernam.VernamFeatures.REMOTE_BACKUPS) when (backupsSettingsState.backupState) { // VERNAM: no remote backups row
           is BackupState.LocalStore -> {
             LocalStoreBackupRow(
               backupState = backupsSettingsState.backupState,
