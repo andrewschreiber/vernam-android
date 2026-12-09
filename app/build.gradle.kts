@@ -48,6 +48,55 @@ val nightlyTagRegex = Regex("^v\\d+\\.\\d+\\.\\d+-nightly-(\\d+)-(\\d)$")
 // config and stays unsigned; there is no fallback to the debug key.
 val vernamSigningPropsFile: File? = System.getenv("VERNAM_ANDROID_SIGNING")?.let { File(it) }?.takeIf { it.isFile }
 
+// VERNAM: the `fcm` flavor wakes the phone through Vernam's own Firebase project (research 15, option A1):
+// MollySocket -> push-gateway -> FCM. The Firebase values are never committed. They come from, in order:
+//   1. -PvernamFcmAppId, -PvernamFcmApiKey, -PvernamFcmProjectId, -PvernamFcmSenderId (all four);
+//   2. -PvernamFcmConfig=<path to google-services.json>;
+//   3. app/src/fcm/google-services.json (gitignored).
+// Only the `fcm` variants need them: their preBuild runs checkVernamFcmConfig, which fails with the reason.
+// Every other flavor has no Firebase values and never starts Firebase. Signal's sender 312334754206 is refused
+// here and by :vernam:checkVernamNoSignalFcm. -PvernamPushGatewayUrl names the push-gateway that holds this
+// project's service account (default https://push.vernam.chat, not deployed yet).
+val vernamSignalFcmSender = "312334754206"
+val vernamFcmPackage = "im.vernam.android"
+val vernamFcm: Pair<Map<String, String>?, String?> = run {
+  val keys = listOf("appId", "apiKey", "projectId", "senderId")
+  val props = keys.associateWith { providers.gradleProperty("vernamFcm" + it.replaceFirstChar(Char::uppercase)).orNull }
+  val values: Map<String, String>? = if (props.values.all { !it.isNullOrBlank() }) {
+    props.mapValues { it.value!!.trim() }
+  } else {
+    val jsonFile = providers.gradleProperty("vernamFcmConfig").orNull?.let { File(it) } ?: file("src/fcm/google-services.json")
+    if (!jsonFile.isFile) {
+      null
+    } else {
+      @Suppress("UNCHECKED_CAST")
+      val root = groovy.json.JsonSlurper().parseText(jsonFile.readText()) as Map<String, Any?>
+      val project = root["project_info"] as? Map<String, Any?>
+      val clients = (root["client"] as? List<Map<String, Any?>>).orEmpty()
+      val client = clients.firstOrNull { ((it["client_info"] as? Map<*, *>)?.get("android_client_info") as? Map<*, *>)?.get("package_name") == vernamFcmPackage }
+      if (project == null || client == null) {
+        mapOf("error" to "$jsonFile has no Android client for $vernamFcmPackage")
+      } else {
+        mapOf(
+          "appId" to ((client["client_info"] as? Map<*, *>)?.get("mobilesdk_app_id") as? String).orEmpty(),
+          "apiKey" to (((client["api_key"] as? List<*>)?.firstOrNull() as? Map<*, *>)?.get("current_key") as? String).orEmpty(),
+          "projectId" to (project["project_id"] as? String).orEmpty(),
+          "senderId" to (project["project_number"]?.toString()).orEmpty(),
+        )
+      }
+    }
+  }
+  val problem = when {
+    values == null -> "no Firebase configuration for the fcm flavor. Put Vernam's google-services.json at app/src/fcm/google-services.json (gitignored), or pass -PvernamFcmConfig=<file>, or all of -PvernamFcmAppId/-PvernamFcmApiKey/-PvernamFcmProjectId/-PvernamFcmSenderId"
+    values["error"] != null -> values["error"]
+    keys.any { values[it].isNullOrBlank() } -> "the Firebase configuration lacks ${keys.filter { values[it].isNullOrBlank() }}"
+    values["senderId"] == vernamSignalFcmSender || values.values.any { it.contains(vernamSignalFcmSender) } -> "the Firebase configuration is Signal's project ($vernamSignalFcmSender); the fcm flavor uses Vernam's own"
+    else -> null
+  }
+  (if (problem == null) values else null) to problem
+}
+val vernamPushGatewayUrl: String = providers.gradleProperty("vernamPushGatewayUrl").orNull ?: "https://push.vernam.chat"
+
 val debugKeystorePropertiesProvider: Provider<Properties> = providers.of(PropertiesFileValueSource::class.java) {
   parameters.file.set(rootProject.layout.projectDirectory.file("keystore.debug.properties"))
 }
@@ -98,7 +147,9 @@ val selectableVariants = listOf(
   "websiteProdRelease",
   "githubProdSpinner",
   "githubProdRelease",
-  "githubProdDebug" // VERNAM: the Vernam dev variant (no updater, not Play; VERNAM.md, Build)
+  "githubProdDebug", // VERNAM: the Vernam dev variant (no updater, not Play; VERNAM.md, Build)
+  "fcmProdDebug", // VERNAM: github plus Vernam's own FCM sender (needs the Firebase values; see vernamFcm)
+  "fcmProdRelease"
 )
 
 // Wire 5.x iterates Android source sets and expects matching Kotlin source sets.
@@ -222,7 +273,7 @@ android {
 
   sourceSets {
     // VERNAM: user-visible app-name strings rebranded by an overlay (vernam/scripts/rebrand-strings.py)
-    listOf("play", "website", "github", "nightly").forEach { maybeCreate(it).res.directories += "src/vernamBrand/res" }
+    listOf("play", "website", "github", "nightly", "fcm").forEach { maybeCreate(it).res.directories += "src/vernamBrand/res" }
 
     getByName("test") {
       java.directories += "$projectDir/src/testShared"
@@ -499,6 +550,21 @@ android {
       buildConfigField("String", "BUILD_DISTRIBUTION_TYPE", "\"github\"")
     }
 
+    // VERNAM: `github` plus Vernam's own FCM sender (research 15, option A1). Its code is app/src/fcm
+    // (VernamFcmInit registers it at process start); the other flavors never start Firebase.
+    create("fcm") {
+      dimension = "distribution"
+      buildConfigField("boolean", "MANAGES_APP_UPDATES", "false")
+      buildConfigField("String", "APK_UPDATE_MANIFEST_URL", "null")
+      buildConfigField("String", "BUILD_DISTRIBUTION_TYPE", "\"fcm\"")
+      val fcm = vernamFcm.first.orEmpty()
+      buildConfigField("String", "VERNAM_FCM_APP_ID", "\"${fcm["appId"].orEmpty()}\"")
+      buildConfigField("String", "VERNAM_FCM_API_KEY", "\"${fcm["apiKey"].orEmpty()}\"")
+      buildConfigField("String", "VERNAM_FCM_PROJECT_ID", "\"${fcm["projectId"].orEmpty()}\"")
+      buildConfigField("String", "VERNAM_FCM_SENDER_ID", "\"${fcm["senderId"].orEmpty()}\"")
+      buildConfigField("String", "VERNAM_PUSH_GATEWAY_URL", "\"$vernamPushGatewayUrl\"")
+    }
+
     create("nightly") {
       dimension = "distribution"
       versionNameSuffix = "-nightly-untagged-${getGitHash()}"
@@ -715,6 +781,17 @@ kotlin {
     freeCompilerArgs.addAll("-Xjvm-default=all")
     suppressWarnings = true
   }
+}
+
+// VERNAM: an fcm variant without Vernam's Firebase values (or with Signal's) fails here, before it compiles.
+val checkVernamFcmConfig = tasks.register("checkVernamFcmConfig") {
+  val problem = vernamFcm.second
+  doLast {
+    if (problem != null) throw GradleException("VERNAM: $problem. See VERNAM.md, Push.")
+  }
+}
+tasks.configureEach {
+  if (name.startsWith("preFcm") && name.endsWith("Build")) dependsOn(checkVernamFcmConfig)
 }
 
 dependencies {

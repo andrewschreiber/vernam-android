@@ -40,3 +40,6 @@ sample-videos/
 *.jks
 *.p12
 vernam-signing.properties
+
+# VERNAM: Vernam's Firebase values for the fcm flavor (VERNAM.md, Push); never commit them.
+google-services.json
