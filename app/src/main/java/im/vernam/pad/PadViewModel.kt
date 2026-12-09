@@ -1,7 +1,6 @@
 package im.vernam.pad
 
 import android.app.Application
-import android.net.Uri
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.AndroidViewModel
@@ -83,13 +82,10 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     /** Receiver over TCP: a QR, or a code with the addresses to type. */
     data class Receiving(val qrText: String?, val code: String?, val hints: List<String>, val wifi: Pair<String, String>?) : Stage
 
-    /** Receiver by courier file: the QR for the sender, then the file picker. */
-    data class CourierWaiting(val qrText: String) : Stage
-
     data class Progress(val label: String, val done: ULong = 0uL, val total: ULong = 0uL) : Stage
 
-    /** The verify-code compare (SPEC-v0 5.8). [courierFile] is set on a courier sender. */
-    data class Verify(val words: List<String>, val digits: String, val courierFile: File?) : Stage
+    /** The verify-code compare (SPEC-v0 5.8). */
+    data class Verify(val words: List<String>, val digits: String) : Stage
 
     /** Primary: choose the share and the method for Signal linked device [signalDevice] (SPEC-v0 2.10). */
     data class DeviceCopy(val signalDevice: VernamLinkedShares.SignalDevice, val name: String, val percent: Int) : Stage
@@ -97,8 +93,8 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     /** Primary, device copy: type the computer's code and address. */
     data class EnterDeviceCode(val copy: DeviceCopy) : Stage
 
-    /** Device copy sent: the verify-code compare with the computer. [courierFile]: share it first. */
-    data class DeviceVerify(val name: String, val words: List<String>, val digits: String, val courierFile: File?) : Stage
+    /** Device copy sent: the verify-code compare with the computer. */
+    data class DeviceVerify(val name: String, val words: List<String>, val digits: String) : Stage
   }
 
   data class UiState(
@@ -123,7 +119,6 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
   private var ids: PadTransfers.Identities? = null
 
   private var receiver: PadTransfers.Receiver? = null
-  private var courier: PadTransfers.CourierReceiver? = null
   private var pending: PadTransfers.Pending? = null
   private var hotspot: LocalNet.Hotspot? = null
 
@@ -183,6 +178,8 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
 
     val vault = VernamChats.vault(app)
     if (!vault.isDeviceLocked() && pending == null) PadDirs.shredUnconfirmed(app, vault)
+    // Courier files written by older builds (ciphertext only; the courier is gone, SPEC-v0 5.11).
+    for (base in listOfNotNull(app.externalCacheDir, app.cacheDir)) File(base, "vernam-courier").deleteRecursively()
 
     val pad = when (val st = VernamChats.padFor(app, peerAci)) {
       VernamChats.PadState.None -> PadView(PadView.Status.NONE)
@@ -263,7 +260,6 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     cancelled.set(true)
     receiver?.cancel()
     receiver = null
-    courier = null
     hotspot?.stop()
     hotspot = null
     joined?.leave()
@@ -277,9 +273,9 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     }
   }
 
-  private fun toVerify(p: PadTransfers.Pending, courierFile: File? = null) {
+  private fun toVerify(p: PadTransfers.Pending) {
     pending = p
-    update { it.copy(stage = Stage.Verify(p.words, p.digits, courierFile)) }
+    update { it.copy(stage = Stage.Verify(p.words, p.digits)) }
   }
 
   private fun describe(e: Exception): String = when (e) {
@@ -334,41 +330,6 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
         receiver = null
         hotspot?.stop()
         hotspot = null
-      }
-    }
-  }
-
-  fun startCourierReceive() {
-    val ids = ids ?: return fail(app.getString(VernamR.string.vernam_pad_no_safety_number))
-    val peerAci = aci ?: return
-    viewModelScope.launch {
-      val c = withContext(Dispatchers.IO) { PadTransfers.CourierReceiver(app, ids, peerAci) }
-      courier = c
-      update { it.copy(stage = Stage.CourierWaiting(c.qrText)) }
-    }
-  }
-
-  /** The receiver picked the `*.vpadx` file. */
-  fun onCourierFile(uri: Uri) {
-    val c = courier ?: return fail(app.getString(VernamR.string.vernam_xfer_pairing_gone))
-    cancelled.set(false)
-    update { it.copy(stage = Stage.Progress(app.getString(VernamR.string.vernam_xfer_reading))) }
-    viewModelScope.launch {
-      val tmp = File(app.cacheDir, "vernam-in.vpadx")
-      try {
-        val p = withContext(Dispatchers.IO) {
-          app.contentResolver.openInputStream(uri)?.use { input -> tmp.outputStream().use { input.copyTo(it) } }
-            ?: throw java.io.IOException("cannot open the file")
-          c.read(tmp, progress(app.getString(VernamR.string.vernam_xfer_reading)))
-        }
-        courier = null
-        toVerify(p)
-      } catch (e: Exception) {
-        Log.w(TAG, "courier read failed: ${e.javaClass.simpleName}")
-        // A failed read keeps the pairing (SPEC-v0 5.9), so the user can pick another file.
-        update { it.copy(stage = Stage.CourierWaiting(c.qrText), message = describe(e)) }
-      } finally {
-        withContext(Dispatchers.IO) { tmp.delete() }
       }
     }
   }
@@ -441,29 +402,6 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     }
   }
 
-  /** Sender, courier: writes the file after scanning the receiver's QR, then offers the share sheet. */
-  fun writeCourier(qrText: String) {
-    val ids = ids ?: return fail(app.getString(VernamR.string.vernam_pad_no_safety_number))
-    val peerAci = aci ?: return
-    val src = takeSource() ?: return
-    cancelled.set(false)
-    update { it.copy(stage = Stage.Progress(app.getString(VernamR.string.vernam_xfer_writing))) }
-    viewModelScope.launch {
-      try {
-        val dir = File(app.externalCacheDir ?: app.cacheDir, "vernam-courier").also { it.mkdirs() }
-        withContext(Dispatchers.IO) { dir.listFiles()?.forEach { it.delete() } }
-        val out = File(dir, "pad-${System.currentTimeMillis()}.vpadx")
-        val p = withContext(Dispatchers.IO) { PadTransfers.writeCourierFile(app, out, qrText, src, ids, peerAci, progress(app.getString(VernamR.string.vernam_xfer_writing))) }
-        src.destroy()
-        toVerify(p, out)
-      } catch (e: Exception) {
-        Log.w(TAG, "courier write failed: ${e.javaClass.simpleName}")
-        giveBack(src)
-        if (!cancelled.get()) fail(describe(e))
-      }
-    }
-  }
-
   // ---- linked devices (SPEC-v0 2.10) ----------------------------------------------------
 
   /** Primary: start giving Signal linked device [device] a pad share. */
@@ -480,21 +418,10 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     s.copy(stage = Stage.EnterDeviceCode(st))
   }
 
-  private enum class DeviceMode { QR, CODE, COURIER }
-
-  /** Device copy after scanning the computer's QR: over TCP ([courier] false) or as a courier file. */
-  fun sendDeviceScanned(qrText: String, courier: Boolean) {
+  /** Device copy after scanning the computer's QR, over local TCP. */
+  fun sendDeviceScanned(qrText: String) {
     val copy = _state.value.stage as? Stage.DeviceCopy ?: return
-    sendDeviceCopy(copy, if (courier) DeviceMode.COURIER else DeviceMode.QR) { pad, device, ids, progress ->
-      if (courier) {
-        val dir = File(app.externalCacheDir ?: app.cacheDir, "vernam-courier").also { it.mkdirs() }
-        dir.listFiles()?.forEach { it.delete() }
-        val out = File(dir, "pad-device-${System.currentTimeMillis()}.vpadx")
-        PadTransfers.writeDeviceCourierFile(out, qrText, pad, device, ids, progress) to out
-      } else {
-        PadTransfers.sendDeviceByQr(qrText, pad, device, ids, progress) to null
-      }
-    }
+    sendDeviceCopy(copy) { pad, device, ids, progress -> PadTransfers.sendDeviceByQr(qrText, pad, device, ids, progress) }
   }
 
   /** Device copy, code mode: the code and an address as the computer shows them. */
@@ -502,7 +429,7 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     val copy = (_state.value.stage as? Stage.EnterDeviceCode)?.copy ?: return
     val hints = address.split(',', ' ', '\n').map { it.trim() }.filter { it.isNotEmpty() }
     if (hints.isEmpty()) return update { it.copy(message = app.getString(VernamR.string.vernam_xfer_type_address)) }
-    sendDeviceCopy(copy, DeviceMode.CODE) { pad, device, ids, progress -> PadTransfers.sendDeviceByCode(code, hints, pad, device, ids, progress) to null }
+    sendDeviceCopy(copy) { pad, device, ids, progress -> PadTransfers.sendDeviceByCode(code, hints, pad, device, ids, progress) }
   }
 
   /**
@@ -511,12 +438,12 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
    * retried with the same device number: the number is revoked (`reclaim = 0`) and the next try
    * assigns a new one.
    */
-  private fun sendDeviceCopy(copy: Stage.DeviceCopy, mode: DeviceMode, transfer: (VernamPad, UInt, PadTransfers.Identities, TransferProgress) -> Pair<VerifyCode, File?>) {
+  private fun sendDeviceCopy(copy: Stage.DeviceCopy, transfer: (VernamPad, UInt, PadTransfers.Identities, TransferProgress) -> VerifyCode) {
     val ids = ids ?: return fail(app.getString(VernamR.string.vernam_pad_no_safety_number))
     val peerAci = aci ?: return
     val r = recipient ?: return
     cancelled.set(false)
-    val label = app.getString(if (mode == DeviceMode.COURIER) VernamR.string.vernam_xfer_writing else VernamR.string.vernam_device_copy_sending)
+    val label = app.getString(VernamR.string.vernam_device_copy_sending)
     update { it.copy(stage = Stage.Progress(label)) }
     viewModelScope.launch {
       var assigned: UInt? = null
@@ -533,11 +460,11 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
           VernamControlSender.send(app, r, peerAci, st.pad.takeDueControls())
         }
         if (splitLeft > 0) Log.w(TAG, "SPLIT not sent yet; $splitLeft control envelopes wait")
-        val (code, file) = withContext(Dispatchers.IO) { transfer(pad!!, assigned!!, ids, progress(label)) }
+        val code = withContext(Dispatchers.IO) { transfer(pad!!, assigned!!, ids, progress(label)) }
         deviceInFlight = assigned
         update {
           it.copy(
-            stage = Stage.DeviceVerify(copy.name, code.words, code.digits, file),
+            stage = Stage.DeviceVerify(copy.name, code.words, code.digits),
             message = if (splitLeft > 0) app.getString(VernamR.string.vernam_device_copy_split_waiting, it.name) else null,
           )
         }

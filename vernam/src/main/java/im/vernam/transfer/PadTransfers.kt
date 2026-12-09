@@ -15,20 +15,19 @@ import im.vernam.ffi.TransferProgress
 import im.vernam.ffi.VerifyCode
 import im.vernam.ffi.VernamPad
 import im.vernam.ffi.generatePairingCode
-import im.vernam.ffi.readCourierObserved
 import im.vernam.ffi.sendDeviceCode
 import im.vernam.ffi.sendDeviceQr
 import im.vernam.ffi.sendPadCode
 import im.vernam.ffi.sendPadQr
 import im.vernam.ffi.wifiHint
-import im.vernam.ffi.writeCourier
-import im.vernam.ffi.writeDeviceCourier
 import im.vernam.pad.PadDirs
 import java.io.File
 
 /**
- * The four SPEC-v0 5 transfer modes over vernam-ffi, with the pad-directory bookkeeping of
- * [PadDirs]. A receiver streams the pad to disk (memory stays about two 1 MiB chunks; the default
+ * The SPEC-v0 5 transfers over local TCP (QR and code; peer pad and party-internal device copy)
+ * over vernam-ffi, with the pad-directory bookkeeping of [PadDirs]. The courier file is not offered:
+ * a share sheet can send it over the internet, and pad material never crosses the internet
+ * (SPEC-v0 5.11). A receiver streams the pad to disk (memory stays about two 1 MiB chunks; the default
  * `maxPadLen` is 8 GiB) and refuses it before the first byte is stored when the phone lacks room
  * ([NotEnoughSpace]). The sender still holds the whole [PadSource] in memory (STATUS gap 8). Every call blocks: run it on a background thread. Every success is a [Pending]:
  * the pad files exist but the pad is not usable until both users compare the verify code and
@@ -151,18 +150,6 @@ object PadTransfers {
     fun cancel() = listener.cancel()
   }
 
-  /** A courier-only pairing (no listener, no hints) for the `*.vpadx` file. Keep it until the file is read. */
-  class CourierReceiver(private val context: Context, private val ids: Identities, private val peerAci: String) {
-    private val pairing = ReceiverPairing(emptyList())
-    val qrText: String get() = pairing.qrText()
-
-    fun read(file: File, progress: TransferProgress, options: TransferOptions = TransferOptions()): Pending {
-      val dir = PadDirs.newUnconfirmed(context)
-      val p = observed(context, dir, progress) { readCourierObserved(file.absolutePath, pairing, setup(context, dir, ids), options, VernamChats.vault(context), it) }
-      return Pending(context, p, dir, peerAci)
-    }
-  }
-
   /** Sender, QR mode: [qrText] was scanned from the receiver's screen. */
   @JvmStatic
   fun sendQr(context: Context, qrText: String, source: PadSource, ids: Identities, peerAci: String, progress: TransferProgress): Pending {
@@ -176,14 +163,6 @@ object PadTransfers {
   fun sendCode(context: Context, code: String, hints: List<String>, source: PadSource, ids: Identities, peerAci: String, progress: TransferProgress): Pending {
     val dir = PadDirs.newUnconfirmed(context)
     val p = guarded(context, dir) { sendPadCode(code, hints, source, setup(context, dir, ids), TransferOptions(), VernamChats.vault(context), progress) }
-    return Pending(context, p, dir, peerAci)
-  }
-
-  /** Sender, courier file: writes `out` (ciphertext only) for the receiver whose QR was scanned. */
-  @JvmStatic
-  fun writeCourierFile(context: Context, out: File, qrText: String, source: PadSource, ids: Identities, peerAci: String, progress: TransferProgress): Pending {
-    val dir = PadDirs.newUnconfirmed(context)
-    val p = guarded(context, dir) { writeCourier(out.absolutePath, qrText, source, setup(context, dir, ids), VernamChats.vault(context), progress) }
     return Pending(context, p, dir, peerAci)
   }
 
@@ -207,9 +186,4 @@ object PadTransfers {
   @JvmStatic
   fun sendDeviceByCode(code: String, hints: List<String>, pad: VernamPad, device: UInt, ids: Identities, progress: TransferProgress): VerifyCode =
     sendDeviceCode(code, hints, pad, device, ids.mine, ids.peer, TransferOptions(), progress)
-
-  /** Device copy, courier: writes [out] (ciphertext only) for the computer whose QR was scanned. */
-  @JvmStatic
-  fun writeDeviceCourierFile(out: File, qrText: String, pad: VernamPad, device: UInt, ids: Identities, progress: TransferProgress): VerifyCode =
-    writeDeviceCourier(out.absolutePath, qrText, pad, device, ids.mine, ids.peer, progress)
 }

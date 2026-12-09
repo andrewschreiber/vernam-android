@@ -86,22 +86,17 @@
     <string name="vernam_xfer_send_first">Start \"Receive a pad\" on the other phone first.</string>
     <string name="vernam_xfer_send_scan">Scan its QR code (Wi-Fi or its hotspot)</string>
     <string name="vernam_xfer_send_code">Type its code and address (no camera)</string>
-    <string name="vernam_xfer_send_courier">Scan its QR code, then send a pad file</string>
-    <string name="vernam_xfer_send_courier_note">A pad file holds only ciphertext. Send it by any route (Nearby Share, a USB drive). Anyone who also saw the QR code can open it, so keep the QR code private.</string>
     <string name="vernam_xfer_code_heading">Code and address from the receiving phone</string>
     <string name="vernam_xfer_code_label">Code (10 digits)</string>
     <string name="vernam_xfer_address_label">Address, for example 192.168.1.20:40123</string>
     <string name="vernam_xfer_code_once">Each code works once. After a failure, make a new code on the receiving phone.</string>
     <string name="vernam_xfer_type_address">Type the address shown on the receiving phone, for example 192.168.1.20:40123.</string>
-    <string name="vernam_xfer_share_failed">The pad file cannot be shared from here.</string>
-    <string name="vernam_xfer_share_chooser">Send the pad file (ciphertext only)</string>
 
     <!-- Pad transfer: receive -->
     <string name="vernam_xfer_receive_heading">Receive a pad</string>
     <string name="vernam_xfer_receive_qr">Show a QR code (same Wi-Fi)</string>
     <string name="vernam_xfer_receive_qr_hotspot">Show a QR code with a hotspot (no shared Wi-Fi)</string>
     <string name="vernam_xfer_receive_code">Show a code (other phone has no camera)</string>
-    <string name="vernam_xfer_receive_courier">Receive a pad file</string>
     <string name="vernam_xfer_scan_this">Scan this with the sending phone</string>
     <string name="vernam_xfer_qr_secret">The QR code is a secret: show it only to the other phone.</string>
     <string name="vernam_xfer_type_this">Type this on the sending phone</string>
@@ -110,11 +105,6 @@
     <string name="vernam_xfer_hotspot_on">Hotspot \"%1$s\" is on. The sending phone joins it from the QR code. Password: %2$s</string>
     <string name="vernam_xfer_no_address">This phone has no network address. Connect to Wi-Fi, or go back and use a hotspot.</string>
     <string name="vernam_xfer_waiting">Waiting for the other phone…</string>
-    <string name="vernam_xfer_courier_step1">1. Let the sending phone scan this</string>
-    <string name="vernam_xfer_courier_step2">2. Open the pad file it sends you</string>
-    <string name="vernam_xfer_courier_choose">Choose the pad file (.vpadx)</string>
-    <string name="vernam_xfer_courier_stay">Stay on this screen until the file is read. If you leave, the pairing is gone and the file cannot be opened.</string>
-    <string name="vernam_xfer_pairing_gone">Show the QR code again: the pairing for this file is gone.</string>
 
     <!-- Pad transfer: progress -->
     <string name="vernam_xfer_starting">Starting…</string>
@@ -124,8 +114,6 @@
     <string name="vernam_xfer_join_failed">Could not join the other phone\'s hotspot: %1$s. Name: %2$s</string>
     <string name="vernam_xfer_receiving">Receiving the pad…</string>
     <string name="vernam_xfer_sending">Sending the pad…</string>
-    <string name="vernam_xfer_reading">Reading the pad file…</string>
-    <string name="vernam_xfer_writing">Writing the pad file…</string>
     <string name="vernam_xfer_no_source">Create the pad bytes first (camera, or without camera).</string>
 
     <!-- Pad transfer: errors -->
@@ -142,9 +130,6 @@
     <string name="vernam_xfer_err_failed">The transfer failed (%1$s).</string>
 
     <!-- Pad transfer: the verify-code compare (SPEC-v0 5.8) -->
-    <string name="vernam_verify_send_file_to">Send the pad file to %1$s</string>
-    <string name="vernam_verify_share">Share the pad file</string>
-    <string name="vernam_verify_then">Then compare the words below when %1$s has opened the file.</string>
     <string name="vernam_verify_compare">Compare these words with %1$s</string>
     <string name="vernam_verify_how">Read them aloud, or compare the screens side by side. Both phones must show the same words.</string>
     <string name="vernam_verify_differ_note">If they differ, someone may be in the middle. Tap \"They differ\": the pad is shredded on this phone, and nothing is sent.</string>
@@ -316,7 +301,6 @@
     <string name="vernam_device_copy_first">On the computer, open this chat\'s pad panel and choose to receive the pad from your phone. It shows a QR code or a 10-digit code.</string>
     <string name="vernam_device_copy_scan">Scan its QR code</string>
     <string name="vernam_device_copy_code">Type its 10-digit code</string>
-    <string name="vernam_device_copy_courier">Write a courier file for its QR code</string>
     <string name="vernam_device_copy_retry_note">Each try gives the share a new pad device number. A failed try is revoked, so nothing is ever sent twice.</string>
     <string name="vernam_device_copy_sending">Sending the pad share</string>
     <string name="vernam_device_copy_failed">The pad share was not sent: %1$s. The failed share was revoked; try again for a new one.</string>
@@ -329,7 +313,6 @@
     <string name="vernam_device_verify_how">The computer must show the same words and digits. Confirm there too.</string>
     <string name="vernam_device_verify_differ_note">If they differ, another device may have received the share. The share holds the whole pad, so tap \"They differ\": the pad is retired at once, and you make a new one.</string>
     <string name="vernam_device_verify_answer_first">Compare the codes first, then tap \"They match\" or \"They differ\".</string>
-    <string name="vernam_device_send_file_to">Move the courier file to %1$s and import it in the pad panel</string>
     <string name="vernam_unlink_title">Revoke the pad share of the unlinked device?</string>
     <string name="vernam_unlink_body">The device you unlinked holds pad shares for %1$s. Revoke them now so it cannot send with your pads. Its messages that this phone has not seen yet are lost.</string>
     <string name="vernam_unlink_revoke">Revoke</string>

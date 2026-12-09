@@ -4,10 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
@@ -48,7 +46,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import im.vernam.R as VernamR
@@ -63,15 +60,14 @@ import org.signal.core.ui.compose.QrCodeData
 import org.signal.core.ui.compose.Scaffolds
 import org.signal.core.ui.compose.SignalIcons
 import org.signal.core.ui.compose.theme.SignalTheme
-import org.thoughtcrime.securesms.BuildConfig
 import org.signal.core.models.recipients.RecipientId
 import org.thoughtcrime.securesms.util.DynamicTheme
-import java.io.File
 
 /**
  * The one-time pad screen of a 1:1 chat: status, budget per direction, create (camera or
- * system generator), transfer (QR / code over TCP or a hotspot, courier file), the verify-code
- * compare and retire. SPEC-v0 sections 2, 4 and 5.
+ * system generator), transfer (QR / code over a local link: Wi-Fi, a hotspot or a cable), the
+ * verify-code compare and retire. SPEC-v0 sections 2, 4 and 5. No courier file: pad material never
+ * crosses the internet, and a share sheet can send a file over it (SPEC-v0 5.11).
  *
  * The window is FLAG_SECURE: the transfer QR code and the verify code are secrets while shown.
  */
@@ -86,7 +82,7 @@ class PadActivity : AppCompatActivity() {
     }
   }
 
-  private enum class ScanFor { NETWORK, COURIER, DEVICE_NETWORK, DEVICE_COURIER }
+  private enum class ScanFor { NETWORK, DEVICE_NETWORK }
 
   private var scanFor = ScanFor.NETWORK
 
@@ -98,14 +94,11 @@ class PadActivity : AppCompatActivity() {
       if (text != null) {
         when (scanFor) {
           ScanFor.NETWORK -> vm.sendScanned(text)
-          ScanFor.COURIER -> vm.writeCourier(text)
-          ScanFor.DEVICE_NETWORK -> vm.sendDeviceScanned(text, courier = false)
-          ScanFor.DEVICE_COURIER -> vm.sendDeviceScanned(text, courier = true)
+          ScanFor.DEVICE_NETWORK -> vm.sendDeviceScanned(text)
         }
       }
     }
     val capture = registerForActivityResult(RawCaptureActivity.Contract()) { vm.refresh() }
-    val pickFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.onCourierFile(uri) }
 
     setContent {
       SignalTheme(isDarkMode = DynamicTheme.isDarkTheme(LocalContext.current)) {
@@ -140,36 +133,30 @@ class PadActivity : AppCompatActivity() {
               Stage.ChooseSend -> ChooseSend(
                 onScan = { scanFor = ScanFor.NETWORK; scan.launch(Unit) },
                 onCode = { vm.enterCode() },
-                onCourier = { scanFor = ScanFor.COURIER; scan.launch(Unit) },
               )
               Stage.ChooseReceive -> ChooseReceive(
                 onQr = { vm.startReceive(code = false, withHotspot = false) },
                 onQrHotspot = { vm.startReceive(code = false, withHotspot = true) },
                 onCode = { vm.startReceive(code = true, withHotspot = false) },
-                onCourier = { vm.startCourierReceive() },
               )
               Stage.EnterCode -> EnterCode(onSend = { code, address -> vm.sendWithCode(code, address) })
               is Stage.Receiving -> Receiving(stage)
-              is Stage.CourierWaiting -> CourierWaiting(stage, onPick = { pickFile.launch(arrayOf("*/*")) })
               is Stage.Progress -> ProgressStage(stage, onCancel = { vm.back() })
               is Stage.DeviceCopy -> DeviceCopyStage(
                 stage = stage,
                 onPercent = { vm.setSharePercent(it) },
                 onScan = { scanFor = ScanFor.DEVICE_NETWORK; scan.launch(Unit) },
                 onCode = { vm.enterDeviceCode() },
-                onCourier = { scanFor = ScanFor.DEVICE_COURIER; scan.launch(Unit) },
               )
               is Stage.EnterDeviceCode -> EnterCode(onSend = { code, address -> vm.sendDeviceCode(code, address) })
               is Stage.DeviceVerify -> DeviceVerifyStage(
                 stage = stage,
-                onShare = { f -> share(f) },
                 onMatch = { vm.deviceCodesMatch() },
                 onNoMatch = { vm.deviceCodesDiffer() },
               )
               is Stage.Verify -> VerifyStage(
                 stage = stage,
                 peer = state.name,
-                onShare = { f -> share(f) },
                 onMatch = { vm.acceptCode() },
                 onNoMatch = { vm.rejectCode() },
               )
@@ -190,20 +177,6 @@ class PadActivity : AppCompatActivity() {
   override fun onResume() {
     super.onResume()
     vm.refresh()
-  }
-
-  private fun share(file: File) {
-    val uri = try {
-      FileProvider.getUriForFile(this, "${BuildConfig.APPLICATION_ID}.fileprovider", file)
-    } catch (e: IllegalArgumentException) {
-      Toast.makeText(this, VernamR.string.vernam_xfer_share_failed, Toast.LENGTH_LONG).show()
-      return
-    }
-    val send = Intent(Intent.ACTION_SEND)
-      .setType("application/octet-stream")
-      .putExtra(Intent.EXTRA_STREAM, uri)
-      .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    startActivity(Intent.createChooser(send, getString(VernamR.string.vernam_xfer_share_chooser)))
   }
 
   companion object {
@@ -348,22 +321,19 @@ private fun BudgetCard(title: String, d: PadBudgets.Direction) {
 }
 
 @Composable
-private fun ChooseSend(onScan: () -> Unit, onCode: () -> Unit, onCourier: () -> Unit) {
+private fun ChooseSend(onScan: () -> Unit, onCode: () -> Unit) {
   Heading(stringResource(VernamR.string.vernam_xfer_send_heading))
   Body(stringResource(VernamR.string.vernam_xfer_send_first))
   Button(onClick = onScan, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_scan)) }
   OutlinedButton(onClick = onCode, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_code)) }
-  OutlinedButton(onClick = onCourier, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_courier)) }
-  Body(stringResource(VernamR.string.vernam_xfer_send_courier_note))
 }
 
 @Composable
-private fun ChooseReceive(onQr: () -> Unit, onQrHotspot: () -> Unit, onCode: () -> Unit, onCourier: () -> Unit) {
+private fun ChooseReceive(onQr: () -> Unit, onQrHotspot: () -> Unit, onCode: () -> Unit) {
   Heading(stringResource(VernamR.string.vernam_xfer_receive_heading))
   Button(onClick = onQr, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_qr)) }
   OutlinedButton(onClick = onQrHotspot, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_qr_hotspot)) }
   OutlinedButton(onClick = onCode, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_code)) }
-  OutlinedButton(onClick = onCourier, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_courier)) }
 }
 
 @Composable
@@ -402,15 +372,6 @@ private fun Receiving(stage: Stage.Receiving) {
 }
 
 @Composable
-private fun CourierWaiting(stage: Stage.CourierWaiting, onPick: () -> Unit) {
-  Heading(stringResource(VernamR.string.vernam_xfer_courier_step1))
-  QrBox(stage.qrText)
-  Heading(stringResource(VernamR.string.vernam_xfer_courier_step2))
-  Button(onClick = onPick, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_courier_choose)) }
-  Body(stringResource(VernamR.string.vernam_xfer_courier_stay))
-}
-
-@Composable
 private fun EnterCode(onSend: (String, String) -> Unit) {
   var code by rememberSaveable { mutableStateOf("") }
   var address by rememberSaveable { mutableStateOf("") }
@@ -435,12 +396,7 @@ private fun ProgressStage(stage: Stage.Progress, onCancel: () -> Unit) {
 }
 
 @Composable
-private fun VerifyStage(stage: Stage.Verify, peer: String, onShare: (File) -> Unit, onMatch: () -> Unit, onNoMatch: () -> Unit) {
-  if (stage.courierFile != null) {
-    Heading(stringResource(VernamR.string.vernam_verify_send_file_to, peer))
-    Button(onClick = { onShare(stage.courierFile) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_verify_share)) }
-    Body(stringResource(VernamR.string.vernam_verify_then, peer))
-  }
+private fun VerifyStage(stage: Stage.Verify, peer: String, onMatch: () -> Unit, onNoMatch: () -> Unit) {
   Heading(stringResource(VernamR.string.vernam_verify_compare, peer))
   Body(stringResource(VernamR.string.vernam_verify_how))
   Card(modifier = Modifier.fillMaxWidth()) {
@@ -536,7 +492,7 @@ private fun ShareLine(share: LinkedDevices.Share) {
 }
 
 @Composable
-private fun DeviceCopyStage(stage: Stage.DeviceCopy, onPercent: (Int) -> Unit, onScan: () -> Unit, onCode: () -> Unit, onCourier: () -> Unit) {
+private fun DeviceCopyStage(stage: Stage.DeviceCopy, onPercent: (Int) -> Unit, onScan: () -> Unit, onCode: () -> Unit) {
   Heading(stringResource(VernamR.string.vernam_device_copy_heading, stage.name))
   Body(stringResource(VernamR.string.vernam_device_copy_share, stage.percent.toString()))
   Slider(
@@ -548,16 +504,11 @@ private fun DeviceCopyStage(stage: Stage.DeviceCopy, onPercent: (Int) -> Unit, o
   Body(stringResource(VernamR.string.vernam_device_copy_first))
   Button(onClick = onScan, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_device_copy_scan)) }
   OutlinedButton(onClick = onCode, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_device_copy_code)) }
-  OutlinedButton(onClick = onCourier, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_device_copy_courier)) }
   Body(stringResource(VernamR.string.vernam_device_copy_retry_note))
 }
 
 @Composable
-private fun DeviceVerifyStage(stage: Stage.DeviceVerify, onShare: (File) -> Unit, onMatch: () -> Unit, onNoMatch: () -> Unit) {
-  if (stage.courierFile != null) {
-    Heading(stringResource(VernamR.string.vernam_device_send_file_to, stage.name))
-    Button(onClick = { onShare(stage.courierFile) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_verify_share)) }
-  }
+private fun DeviceVerifyStage(stage: Stage.DeviceVerify, onMatch: () -> Unit, onNoMatch: () -> Unit) {
   Heading(stringResource(VernamR.string.vernam_device_verify_compare, stage.name))
   Body(stringResource(VernamR.string.vernam_device_verify_how))
   Card(modifier = Modifier.fillMaxWidth()) {
