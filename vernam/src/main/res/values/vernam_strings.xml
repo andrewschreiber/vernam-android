@@ -89,6 +89,7 @@
     <string name="vernam_xfer_code_heading">Code and address from the receiving phone</string>
     <string name="vernam_xfer_code_label">Code (10 digits)</string>
     <string name="vernam_xfer_address_label">Address, for example 192.168.1.20:40123</string>
+    <string name="vernam_xfer_code_warning">Code mode: Not quantum-safe if recorded. Use the QR code when you can.</string>
     <string name="vernam_xfer_code_once">Each code works once. After a failure, make a new code on the receiving phone.</string>
     <string name="vernam_xfer_type_address">Type the address shown on the receiving phone, for example 192.168.1.20:40123.</string>
 

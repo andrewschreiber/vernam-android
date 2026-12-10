@@ -330,6 +330,7 @@ private fun ChooseSend(state: PadViewModel.UiState, onScan: () -> Unit, onCode: 
   Body(stringResource(VernamR.string.vernam_xfer_send_first))
   Button(onClick = onScan, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_scan)) }
   OutlinedButton(onClick = onCode, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_code)) }
+  Body(stringResource(VernamR.string.vernam_xfer_code_warning))
 }
 
 @Composable
@@ -340,6 +341,7 @@ private fun ChooseReceive(state: PadViewModel.UiState, onQr: () -> Unit, onQrHot
   Button(onClick = onQr, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_qr)) }
   OutlinedButton(onClick = onQrHotspot, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_qr_hotspot)) }
   OutlinedButton(onClick = onCode, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_code)) }
+  Body(stringResource(VernamR.string.vernam_xfer_code_warning))
 }
 
 /** "Wired" when a cable link is up, and the airplane-mode hint while airplane mode is off (SPEC-v0 5.12). */
@@ -396,6 +398,7 @@ private fun EnterCode(onSend: (String, String) -> Unit) {
   Heading(stringResource(VernamR.string.vernam_xfer_code_heading))
   OutlinedTextField(value = code, onValueChange = { code = it }, label = { Text(stringResource(VernamR.string.vernam_xfer_code_label)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true, modifier = Modifier.fillMaxWidth())
   OutlinedTextField(value = address, onValueChange = { address = it }, label = { Text(stringResource(VernamR.string.vernam_xfer_address_label)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), singleLine = true, modifier = Modifier.fillMaxWidth())
+  Body(stringResource(VernamR.string.vernam_xfer_code_warning))
   Body(stringResource(VernamR.string.vernam_xfer_code_once))
   Button(onClick = { onSend(code, address) }, enabled = code.count { it.isDigit() } == 10, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_heading)) }
 }
@@ -523,6 +526,7 @@ private fun DeviceCopyStage(stage: Stage.DeviceCopy, onPercent: (Int) -> Unit, o
   Body(stringResource(VernamR.string.vernam_device_copy_first))
   Button(onClick = onScan, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_device_copy_scan)) }
   OutlinedButton(onClick = onCode, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_device_copy_code)) }
+  Body(stringResource(VernamR.string.vernam_xfer_code_warning))
   Body(stringResource(VernamR.string.vernam_device_copy_retry_note))
 }
 
