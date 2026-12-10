@@ -364,7 +364,7 @@ class MultiselectForwardFragment :
   }
 
   private fun onSend() {
-    if (im.vernam.chat.VernamMediaRoute.interceptForward(this, contactSearchViewModel.getSelectedContacts(), args.multiShareArgs, args.forceSelectionOnly, viewModel.bottomBarState.value.message, args.isViewOnce) { callback.onFinishForwardAction(); dismissibleDialog?.dismiss(); callback.exitFlow() }) return // VERNAM: media to a pad chat goes through the chat's own choice
+    if (chat.vernam.chat.VernamMediaRoute.interceptForward(this, contactSearchViewModel.getSelectedContacts(), args.multiShareArgs, args.forceSelectionOnly, viewModel.bottomBarState.value.message, args.isViewOnce) { callback.onFinishForwardAction(); dismissibleDialog?.dismiss(); callback.exitFlow() }) return // VERNAM: media to a pad chat goes through the chat's own choice
     ViewUtil.hideKeyboard(requireContext(), requireView())
     viewModel.setSendEnabled(false)
     viewModel.send(contactSearchViewModel.getSelectedContacts())

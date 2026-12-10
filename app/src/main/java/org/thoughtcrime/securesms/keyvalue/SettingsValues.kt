@@ -475,7 +475,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     }
 
   /** Whether the websocket should be kept open while the app is in the background. */
-  fun shouldStayConnectedInBackground(): Boolean = forceWebsocketMode.shouldStayConnected(SignalStore.account.fcmEnabled || im.vernam.push.VernamPushManager.isActive()) // VERNAM: MollySocket push replaces the websocket service while healthy
+  fun shouldStayConnectedInBackground(): Boolean = forceWebsocketMode.shouldStayConnected(SignalStore.account.fcmEnabled || chat.vernam.push.VernamPushManager.isActive()) // VERNAM: MollySocket push replaces the websocket service while healthy
 
   var mediaKeyboardMode: MediaKeyboardMode
     get() = MediaKeyboardMode.valueOf(getNonNullString(MEDIA_KEYBOARD_MODE, MediaKeyboardMode.EMOJI.name))

@@ -722,7 +722,7 @@ object BackupRepository {
       val localArchivableAttachments = dbSnapshot
         .attachmentTable
         .getLocalArchivableAttachments()
-        .filterNot { im.vernam.chat.VernamExport.isPadFile(it.attachmentId) } // VERNAM: no pad files
+        .filterNot { chat.vernam.chat.VernamExport.isPadFile(it.attachmentId) } // VERNAM: no pad files
         .associateBy { MediaName.forLocalBackupFilename(it.plaintextHash, it.localBackupKey.key) }
 
       localBackupProgressEmitter.onAttachment(0, localArchivableAttachments.size.toLong())
@@ -767,7 +767,7 @@ object BackupRepository {
       messageInclusionCutoffTime = 0
     ) { dbSnapshot ->
       if (includeMedia) {
-        collectedAttachments.addAll(dbSnapshot.attachmentTable.getLocalArchivableAttachmentsForPlaintextExport().filterNot { im.vernam.chat.VernamExport.isPadFile(it.attachmentId) }) // VERNAM: no pad files
+        collectedAttachments.addAll(dbSnapshot.attachmentTable.getLocalArchivableAttachmentsForPlaintextExport().filterNot { chat.vernam.chat.VernamExport.isPadFile(it.attachmentId) }) // VERNAM: no pad files
       }
     }
 

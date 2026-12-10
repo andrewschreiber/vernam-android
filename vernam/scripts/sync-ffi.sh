@@ -2,7 +2,7 @@
 # Builds vernam-ffi for Android in ~/git/vernam and brings the outputs into this module:
 #   vernam/src/main/jniLibs/<abi>/libvernam_ffi.so   (gitignored)
 #   vernam/src/main/jniLibs/VERNAM_FFI_REV           (gitignored stamp: the core revision built)
-#   vernam/src/main/java/im/vernam/ffi/vernam_ffi.kt (generated, committed)
+#   vernam/src/main/java/chat/vernam/ffi/vernam_ffi.kt (generated, committed)
 #
 #   vernam/scripts/sync-ffi.sh            # build the core revision pinned in vernam/FFI_REV
 #   vernam/scripts/sync-ffi.sh --update   # pin the core's current HEAD instead, then build it
@@ -21,8 +21,8 @@ MODULE_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 CORE="${VERNAM_REPO:-$HOME/git/vernam}"
 BUILD="$CORE/crates/vernam-ffi/scripts/build-android.sh"
 REV_FILE="$MODULE_DIR/FFI_REV"
-KT="$MODULE_DIR/src/main/java/im/vernam/ffi/vernam_ffi.kt"
-GEN_KT="$CORE/crates/vernam-ffi/bindings/kotlin/im/vernam/ffi/vernam_ffi.kt"
+KT="$MODULE_DIR/src/main/java/chat/vernam/ffi/vernam_ffi.kt"
+GEN_KT="$CORE/crates/vernam-ffi/bindings/kotlin/chat/vernam/ffi/vernam_ffi.kt"
 [ -x "$BUILD" ] || { echo "no $BUILD (set VERNAM_REPO)" >&2; exit 1; }
 
 UPDATE=0

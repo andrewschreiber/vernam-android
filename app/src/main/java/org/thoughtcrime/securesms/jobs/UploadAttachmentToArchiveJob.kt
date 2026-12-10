@@ -138,7 +138,7 @@ class UploadAttachmentToArchiveJob private constructor(
       return Result.failure()
     }
 
-    if (im.vernam.chat.VernamExport.blocksArchive(attachmentId)) { // VERNAM: a pad file never goes to the archive
+    if (chat.vernam.chat.VernamExport.blocksArchive(attachmentId)) { // VERNAM: a pad file never goes to the archive
       Log.i(TAG, "[$attachmentId] Pad file. Resetting transfer state to none and skipping.")
       ArchiveDatabaseExecutor.runBlocking {
         setArchiveTransferStateWithDelayedNotification(attachmentId, AttachmentTable.ArchiveTransferState.NONE)

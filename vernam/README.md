@@ -9,15 +9,15 @@ files get only small hooks marked `VERNAM:` (`git grep -n VERNAM:` lists them).
 
 | Path | What |
 |---|---|
-| `src/main/java/im/vernam/ffi/vernam_ffi.kt` | Generated UniFFI bindings of `vernam-ffi`. Do not edit. Refresh with `scripts/sync-ffi.sh`. |
+| `src/main/java/chat/vernam/ffi/vernam_ffi.kt` | Generated UniFFI bindings of `vernam-ffi`. Do not edit. Refresh with `scripts/sync-ffi.sh`. |
 | `src/main/jniLibs/<abi>/libvernam_ffi.so` | Native library, gitignored. `scripts/sync-ffi.sh` builds and copies it, and writes the core revision it built to `src/main/jniLibs/VERNAM_FFI_REV`. |
 | `FFI_REV` | The `~/git/vernam` revision the committed bindings belong to. `preBuild` (`checkVernamNative`) fails when the `.so` files are missing or their stamp differs. `sync-ffi.sh` builds only that revision (or an identical later one); `sync-ffi.sh --update` moves the pin to the core's HEAD. |
-| `src/main/java/im/vernam/vault/` | `KeystoreKeyVault`, the `KeyVault` over Android Keystore (below). |
-| `src/main/java/im/vernam/VernamStorage.kt` | Pad, state, vault and tmp directories, all under `no_backup/vernam`. |
-| `src/main/java/im/vernam/carrier/VernamCarrier.kt` | The SPEC-v0 section 3 wire mapping (below), inline field and file carrier. Pure, tested by `VernamCarrierTest`. |
-| `src/main/java/im/vernam/chat/VernamChats.kt` | Which peer (ACI) uses which pad, and the open pads. |
-| `src/main/java/im/vernam/chat/VernamLinkedShares.kt` | Which Signal linked device holds which pad share (SPEC-v0 2.10): pad tag and pad device number -> Signal device id. |
-| `src/main/java/im/vernam/pad/LinkedDevices.kt` | The primary's live pad shares from `deviceInfo`, and the share bounds (1-90 %, default 20 %). Pure, tested by `LinkedDevicesTest`. |
+| `src/main/java/chat/vernam/vault/` | `KeystoreKeyVault`, the `KeyVault` over Android Keystore (below). |
+| `src/main/java/chat/vernam/VernamStorage.kt` | Pad, state, vault and tmp directories, all under `no_backup/vernam`. |
+| `src/main/java/chat/vernam/carrier/VernamCarrier.kt` | The SPEC-v0 section 3 wire mapping (below), inline field and file carrier. Pure, tested by `VernamCarrierTest`. |
+| `src/main/java/chat/vernam/chat/VernamChats.kt` | Which peer (ACI) uses which pad, and the open pads. |
+| `src/main/java/chat/vernam/chat/VernamLinkedShares.kt` | Which Signal linked device holds which pad share (SPEC-v0 2.10): pad tag and pad device number -> Signal device id. |
+| `src/main/java/chat/vernam/pad/LinkedDevices.kt` | The primary's live pad shares from `deviceInfo`, and the share bounds (1-90 %, default 20 %). Pure, tested by `LinkedDevicesTest`. |
 | `src/main/res/xml/vernam_*.xml`, `src/main/AndroidManifest.xml` | Backup exclusions, merged into the app manifest. |
 | `src/main/res/drawable/vernam_launcher_*.xml`, `src/main/res/values/vernam_colors.xml` | The launcher icon from `~/git/vernam/design/icon.svg`: a `#0961FE` background colour, and one white silhouette (notepad, rings, dashed V cut out) for the foreground and monochrome layers, scaled 0.72 into the safe circle. Also the splash icon. |
 
@@ -55,7 +55,7 @@ and not-affiliated line (`feature/app-settings/src/main/res/values/vernam_string
 
 ## KeyVault (SPEC-v0 2.3)
 
-`KeystoreKeyVault(context)` implements `im.vernam.ffi.KeyVault`. Make one per process, off the UI
+`KeystoreKeyVault(context)` implements `chat.vernam.ffi.KeyVault`. Make one per process, off the UI
 thread (the constructor may run a Keystore probe), and pass it to every `VernamPad` and transfer call.
 
 - **Wrap keys.** Rust needs the 32 key bytes, and a Keystore key never leaves the Keystore. So each
@@ -92,7 +92,7 @@ thread (the constructor may run a Keystore probe), and pass it to every `VernamP
   attributes into the app. Upstream itself uses a key/value backup agent (`SignalBackupAgent`, only
   `SvrAuthTokens`), so file backup does not run today.
 - **Pad text is not in Signal's tables** (since 2026-12-06, "Pad text store" below). Signal's row
-  holds the stub. `app/.../im/vernam/chat/VernamExport.kt` still turns the body, and the quote body,
+  holds the stub. `app/.../chat/vernam/chat/VernamExport.kt` still turns the body, and the quote body,
   of every pad-protected row into the stub in the v2 exporter (`ChatItemArchiveExporter`: Signal
   backups and the "transfer message history" archive for a newly linked device) and in the v1
   exporter (`FullBackupExporter`), for rows the move has not reached yet. An export that cannot
@@ -111,7 +111,7 @@ Firebase project, which a fork with its own package id must not use. So:
 - `res/values/firebase_messaging.xml` (Signal's sender id and keys) is deleted, and the manifest
   removes `FirebaseInitProvider`. `checkVernamNoSignalFcm` (on `preBuild`) fails when the sender id
   comes back in any app resource.
-- `app/.../im/vernam/push/VernamFcmPolicy.kt` gates the `VERNAM:` hooks in `FcmUtil.getToken`,
+- `app/.../chat/vernam/push/VernamFcmPolicy.kt` gates the `VERNAM:` hooks in `FcmUtil.getToken`,
   `ApplicationContext.initializeFcmCheck` and `FcmRefreshJob.onRun`: no token is ever fetched or sent.
 - Registration therefore stores `fcmEnabled = false`, the account reports `fetchesMessages = true`,
   and upstream keeps the websocket open in a foreground service (`IncomingMessageObserver`).
@@ -130,7 +130,7 @@ attachments and the quote's text and attachments. `unwrap` refuses two copies of
 - **Pad binding:** `VernamChats.bind(context, peerAci, padDirName)` (the pad screen calls it after
   `PendingPad.confirm()`), stored in `no_backup/vernam/chats.properties`. A 1:1 chat with a bound,
   live pad is a "pad chat".
-- **Send** (app glue `app/src/main/java/im/vernam/chat/VernamOutgoing.kt`):
+- **Send** (app glue `app/src/main/java/chat/vernam/chat/VernamOutgoing.kt`):
   - `MessageSender.send(...)` hook `prepare`: in a chat with a bound, not retired pad, user text is
     shaped before the row is inserted: the long-text slide is folded into the body, and link
     previews, shared contacts, the quote's attachment and the styles are dropped, so they are
@@ -172,9 +172,9 @@ attachments and the quote's text and attachments. `unwrap` refuses two copies of
   `CONTROL`), the outgoing envelope, the failure reason and the sealed pad text. `label(...)` is the
   read for the UI badge.
 
-### Pad text store (STATUS gap 2, finding 4; `app/.../im/vernam/chat/VernamTexts.kt`)
+### Pad text store (STATUS gap 2, finding 4; `app/.../chat/vernam/chat/VernamTexts.kt`)
 
-- **Where:** column `text_sealed` of `VernamMessageDatabase`, AES-256-GCM (`im.vernam.vault.TextSealer`)
+- **Where:** column `text_sealed` of `VernamMessageDatabase`, AES-256-GCM (`chat.vernam.vault.TextSealer`)
   under one KeyVault wrap key (`TextKey`: Keystore, unlocked device required; its id in
   `no_backup/vernam/vault/text-store.id`), bound to the row id. The key is loaded once per process.
   If it cannot be loaded at write time, the text waits as plaintext in the same SQLCipher file
@@ -191,10 +191,10 @@ attachments and the quote's text and attachments. `unwrap` refuses two copies of
 - Not covered: copy and forward take the shown text (forward sends it Signal-only to the target
   chat, as before).
 
-### Automatic controls (STATUS gap 6; `app/.../im/vernam/chat/VernamControls.kt`)
+### Automatic controls (STATUS gap 6; `app/.../chat/vernam/chat/VernamControls.kt`)
 
 - **Launch `ACK`:** on a foreground (`AppForegroundObserver`), each live pad sends one `ACK` per
-  peer fixed region (`im.vernam.pad.ControlSchedule.ackRegions`), with the queued controls. Rate
+  peer fixed region (`chat.vernam.pad.ControlSchedule.ackRegions`), with the queued controls. Rate
   (`ackDue`): the first foreground of a process when the last `ACK` is at least 1 h old, later
   foregrounds every 6 h (`no_backup/vernam/controls.properties`). Android starts the process for
   every push, so a process start alone does not send.
@@ -206,21 +206,21 @@ attachments and the quote's text and attachments. `unwrap` refuses two copies of
 ## Pad screen, camera entropy and transfer (UI)
 
 Entry: chat settings -> "One-time pad" (hook `VERNAM:` in `IndividualSettingsScreen`, the
-composable `app/src/main/java/im/vernam/pad/PadSettingsRow.kt`). Strings are in
+composable `app/src/main/java/chat/vernam/pad/PadSettingsRow.kt`). Strings are in
 `vernam/src/main/res/values/vernam_strings.xml` and `vernam_push_strings.xml` (English only; no
-translations yet), referenced as `im.vernam.R as VernamR`. The message placeholders stored in the
+translations yet), referenced as `chat.vernam.R as VernamR`. The message placeholders stored in the
 message table ("🔒 Vernam message ...", `VernamInbox`/`VernamFiles` `*_BODY`) and the wire stub
 stay English constants: code matches on them, and the stub goes to the peer.
 
 - **`PadActivity`** (app glue, `FLAG_SECURE`): status (pad tag, size, role, grade, rollback
-  warning), the budget per direction (`im.vernam.pad.PadBudgets.split`: "You can send" = my
+  warning), the budget per direction (`chat.vernam.pad.PadBudgets.split`: "You can send" = my
   regions, "<peer> can send" = the peer's; the reserve is shown apart), create, send, receive,
   the verify-code compare (4 words + 12 digits), retire, and "send pad notices now" for queued
   control envelopes.
 - **Create:** the camera (`RawCaptureActivity`), or "without the camera" = `PadSource.csprng`,
-  labelled grade 2 and "not a one-time pad". The bytes wait in `im.vernam.entropy.EntropyHub`
+  labelled grade 2 and "not a one-time pad". The bytes wait in `chat.vernam.entropy.EntropyHub`
   (process memory, a Rust object) until a transfer takes them.
-- **Transfer** (`im.vernam.transfer.PadTransfers`: QR and code over local TCP, peer pad and the
+- **Transfer** (`chat.vernam.transfer.PadTransfers`: QR and code over local TCP, peer pad and the
   party-internal device copy). The receiver streams the pad into its directory (`receive*Observed`;
   up to 8 GiB) and refuses it in `onHeader`, before any byte is stored, when the pad plus 256 MiB
   does not fit in the free space. The sender still holds the whole pad source in memory (STATUS gap
@@ -250,23 +250,23 @@ stay English constants: code matches on them, and the stub goes to the peer.
 - **No courier file:** the `.vpadx` courier and its share sheet are removed, because a share sheet
   can send the file over the internet. The core keeps the courier API for a later local-drive mode.
   Courier files left by older builds are deleted when the pad screen loads.
-- **Hotspot** (`im.vernam.transfer.LocalNet`): the receiver starts a LocalOnlyHotspot and puts its
+- **Hotspot** (`chat.vernam.transfer.LocalNet`): the receiver starts a LocalOnlyHotspot and puts its
   SSID and passphrase in the QR as a Wi-Fi hint (`wifi:<b64>:<b64>`, vernam-transfer spec note
   16). The sender reads it with `qrWifiHint`, joins with `WifiNetworkSpecifier` (Android 10+; the
   system asks), and binds the process to that network for the transfer, then unbinds.
 - **Install rule:** every transfer gets a fresh `pads/pad-<hex>` directory and a sibling marker
-  `pads/pad-<hex>.unconfirmed` (`im.vernam.pad.PadDirs`). Only "They match" (`confirm()`) removes
+  `pads/pad-<hex>.unconfirmed` (`chat.vernam.pad.PadDirs`). Only "They match" (`confirm()`) removes
   the marker and binds the pad to the chat. The pad screen shreds marked directories on open.
 - **Retire:** `pad.retire()`, then the `RETIRE` envelope goes to the peer without a message row
-  (`app/.../im/vernam/chat/VernamControlSender.kt`, the carrier with `ContentHint.IMPLICIT`). A
+  (`app/.../chat/vernam/chat/VernamControlSender.kt`, the carrier with `ContentHint.IMPLICIT`). A
   failed send waits in `no_backup/vernam/outbox/<peer>/` and the pad screen offers a retry.
 
 ### RAW camera entropy (`RawCaptureActivity`, SPEC-v0 4)
 
-- **Probe** (`im.vernam.entropy.RawProbe`, tested): Camera2 `RAW` + `MANUAL_SENSOR`, a
+- **Probe** (`chat.vernam.entropy.RawProbe`, tested): Camera2 `RAW` + `MANUAL_SENSOR`, a
   `RAW_SENSOR` size, a Bayer filter, noise reduction that can be off. Otherwise the screen refuses
   and lists the reason per camera. It never uses processed frames.
-- **Capture** (`im.vernam.entropy.RawCapture`): `TEMPLATE_MANUAL`, AE/AF/AWB off, NR/edge/hot
+- **Capture** (`chat.vernam.entropy.RawCapture`): `TEMPLATE_MANUAL`, AE/AF/AWB off, NR/edge/hot
   pixel/shading off where offered, fixed ISO (slider capped at the analog limit), exposure (log
   slider, 1-100 ms) and frame duration. Each frame is paired with its capture result by timestamp,
   a centred 1024 x 1024 crop with even offsets is copied, and the image is closed at once. The
@@ -283,7 +283,7 @@ stay English constants: code matches on them, and the stub goes to the peer.
 
 ### Per-message lock badge and per-file choice
 
-- **Badge** (`app/.../im/vernam/chat/VernamBadges.kt`): a lock before the footer time for
+- **Badge** (`app/.../chat/vernam/chat/VernamBadges.kt`): a lock before the footer time for
   `PAD_PROTECTED` + `OK` rows. One hook line each in `V2ConversationItemTextOnlyViewHolder.presentDate`
   and `ConversationItemFooter.setMessageRecord`, no layout change. The main thread reads only a
   per-peer cache, loaded once in the background and updated by every `VernamMessageDatabase.put`.
@@ -293,7 +293,7 @@ stay English constants: code matches on them, and the stub goes to the peer.
   one message each (below); the Signal-only files then go with the text as one normal message. When
   every file is pad-protected, the text goes alone through the pad.
 
-### Pad-protected files (SPEC-v0 2.9, `app/.../im/vernam/chat/VernamFiles.kt`)
+### Pad-protected files (SPEC-v0 2.9, `app/.../chat/vernam/chat/VernamFiles.kt`)
 
 Carrier: carrier decision section 3. One `B_*` envelope per file, sent as ONE attachment
 `application/vnd.vernam.otp` / `vernam.bin` with the stub body and no field 22094. The file's content

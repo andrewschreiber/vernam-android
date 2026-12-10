@@ -181,7 +181,7 @@ public class FullBackupExporter extends FullBackupBase {
         } else if (table.equals(GroupReceiptTable.TABLE_NAME)) {
           count = exportTable(table, input, outputStream, cursor -> isForNonExpiringMessage(input, cursor.getLong(cursor.getColumnIndexOrThrow(GroupReceiptTable.MMS_ID))), null, count, estimatedCount, cancellationSignal);
         } else if (table.equals(AttachmentTable.TABLE_NAME)) {
-          count = exportTable(table, input, outputStream, cursor -> isForNonExpiringMessage(input, cursor.getLong(cursor.getColumnIndexOrThrow(AttachmentTable.MESSAGE_ID))) && !im.vernam.chat.VernamExport.isPadMessageId(cursor.getLong(cursor.getColumnIndexOrThrow(AttachmentTable.MESSAGE_ID))) /* VERNAM: no pad files */, (cursor, innerCount) -> exportAttachment(attachmentSecret, cursor, outputStream, innerCount, estimatedCount), count, estimatedCount, cancellationSignal);
+          count = exportTable(table, input, outputStream, cursor -> isForNonExpiringMessage(input, cursor.getLong(cursor.getColumnIndexOrThrow(AttachmentTable.MESSAGE_ID))) && !chat.vernam.chat.VernamExport.isPadMessageId(cursor.getLong(cursor.getColumnIndexOrThrow(AttachmentTable.MESSAGE_ID))) /* VERNAM: no pad files */, (cursor, innerCount) -> exportAttachment(attachmentSecret, cursor, outputStream, innerCount, estimatedCount), count, estimatedCount, cancellationSignal);
         } else if (table.equals(PollTables.PollTable.TABLE_NAME)) {
           count = exportTable(table, input, outputStream, cursor -> isForNonExpiringMessage(input, cursor.getLong(cursor.getColumnIndexOrThrow(PollTables.PollTable.MESSAGE_ID))), null, count, estimatedCount, cancellationSignal);
         } else if (table.equals(PollTables.PollOptionTable.TABLE_NAME)) {
@@ -416,7 +416,7 @@ public class FullBackupExporter extends FullBackupBase {
             statement.append('?');
 
             if (cursor.getType(i) == Cursor.FIELD_TYPE_STRING) {
-              statementBuilder.parameters.add(new SqlStatement.SqlParameter.Builder().stringParamter(im.vernam.chat.VernamExport.v1String(table, cursor, i)).build()); // VERNAM: a pad message exports as the stub
+              statementBuilder.parameters.add(new SqlStatement.SqlParameter.Builder().stringParamter(chat.vernam.chat.VernamExport.v1String(table, cursor, i)).build()); // VERNAM: a pad message exports as the stub
             } else if (cursor.getType(i) == Cursor.FIELD_TYPE_FLOAT) {
               statementBuilder.parameters.add(new SqlStatement.SqlParameter.Builder().doubleParameter(cursor.getDouble(i)).build());
             } else if (cursor.getType(i) == Cursor.FIELD_TYPE_INTEGER) {

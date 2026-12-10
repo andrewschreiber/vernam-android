@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Android 11 and older (and the agent's default onFullBackup). Keep in step with
-  vernam_data_extraction_rules.xml and im.vernam.VernamStorage. no_backup/ is never backed up;
+  vernam_data_extraction_rules.xml and chat.vernam.VernamStorage. no_backup/ is never backed up;
   the lines below are a second guard.
 -->
 <full-backup-content>

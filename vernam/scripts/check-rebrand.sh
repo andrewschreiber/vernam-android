@@ -15,7 +15,7 @@
 #    features off are in place (the Gradle check checkVernamHooks guards the same two lines).
 # 5. The APK file names say Vernam (the rename task), and no built APK in app/build/outputs says
 #    Signal-Android.
-# 6. The app id is im.vernam.android and the manifest label is @string/app_name.
+# 6. The app id is chat.vernam.android and the manifest label is @string/app_name.
 #
 # Strings that name the Signal network, the account, the PIN or the protocol stay Signal on purpose
 # (VERNAM.md, "Rebrand"). This script does not look at them.
@@ -81,7 +81,7 @@ if grep -nE 'android:name="com\.google\.android\.geo\.API_KEY"|manifestPlacehold
 fi
 grep -q -- '- MediaKeyboardTab.GIF, // VERNAM' app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ChatScreen.kt \
   || bad "ChatScreen no longer drops the GIF tab (it would call Giphy with no key)"
-grep -q 'im.vernam.VernamFeatures.GIF_SEARCH' app/src/main/java/org/thoughtcrime/securesms/giph/ui/GiphyActivity.java \
+grep -q 'chat.vernam.VernamFeatures.GIF_SEARCH' app/src/main/java/org/thoughtcrime/securesms/giph/ui/GiphyActivity.java \
   || bad "GiphyActivity no longer checks VernamFeatures.GIF_SEARCH"
 if grep -vE '^\s*//' app/src/main/java/org/thoughtcrime/securesms/conversation/AttachmentKeyboard.java | grep -q 'AttachmentKeyboardButton.LOCATION'; then
   bad "the attachment keyboard lists the location picker again (no Maps key)"
@@ -96,7 +96,7 @@ if [ -d app/build/outputs/apk ]; then
 fi
 
 # 6. Identity.
-grep -q 'applicationId = "im.vernam.android"' app/build.gradle.kts || bad "applicationId is not im.vernam.android"
+grep -q 'applicationId = "chat.vernam.android"' app/build.gradle.kts || bad "applicationId is not chat.vernam.android"
 grep -q 'android:label="@string/app_name"' app/src/main/AndroidManifest.xml || bad "the application label is not @string/app_name"
 
 if [ "$fail" = 0 ]; then echo "rebrand: ok"; fi

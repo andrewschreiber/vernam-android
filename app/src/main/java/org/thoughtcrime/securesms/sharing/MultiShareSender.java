@@ -100,7 +100,7 @@ public final class MultiShareSender {
       return new MultiShareSendResultCollection(results);
     }
 
-    if (im.vernam.chat.VernamMediaRoute.refusesMultiShare(context, multiShareArgs)) { // VERNAM: no media to a pad chat without its per-file choice
+    if (chat.vernam.chat.VernamMediaRoute.refusesMultiShare(context, multiShareArgs)) { // VERNAM: no media to a pad chat without its per-file choice
       for (ContactSearchKey.RecipientSearchKey recipientSearchKey : multiShareArgs.getRecipientSearchKeys()) {
         results.add(new MultiShareSendResult(recipientSearchKey, MultiShareSendResult.Type.GENERIC_ERROR));
       }

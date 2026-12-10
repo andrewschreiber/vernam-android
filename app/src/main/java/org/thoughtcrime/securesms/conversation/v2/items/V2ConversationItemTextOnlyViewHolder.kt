@@ -745,7 +745,7 @@ open class V2ConversationItemTextOnlyViewHolder<Model : MappingModel<Model>>(
     binding.footerDate.setOnClickListener(null)
     binding.footerDate.visible = true
     binding.footerDate.setTextColor(themeDelegate.getFooterForegroundColor(conversationMessage))
-    im.vernam.chat.VernamBadges.present(binding.footerDate, conversationMessage.messageRecord) // VERNAM: lock badge on pad-protected messages
+    chat.vernam.chat.VernamBadges.present(binding.footerDate, conversationMessage.messageRecord) // VERNAM: lock badge on pad-protected messages
 
     val record = conversationMessage.messageRecord
     if (record.isFailed) {

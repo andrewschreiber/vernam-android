@@ -2,5 +2,5 @@
 # bindings declare Structure subclasses and Callback interfaces that it reaches that way.
 -keep class com.sun.jna.** { *; }
 -keepclassmembers class * extends com.sun.jna.** { public *; }
--keep class im.vernam.ffi.** { *; }
+-keep class chat.vernam.ffi.** { *; }
 -dontwarn java.awt.**

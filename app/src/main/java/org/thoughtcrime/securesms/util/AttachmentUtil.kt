@@ -70,7 +70,7 @@ object AttachmentUtil {
       return false
     }
 
-    if (im.vernam.chat.VernamFiles.forceDownload(attachment)) return true // VERNAM: a pad file's carrier downloads on any network
+    if (chat.vernam.chat.VernamFiles.forceDownload(attachment)) return true // VERNAM: a pad file's carrier downloads on any network
 
     val allowedTypes = getAllowedAutoDownloadTypes(context)
     val contentType = attachment.contentType

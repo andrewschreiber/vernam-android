@@ -272,7 +272,7 @@ fun NotificationsSettingsScreen(
         )
       }
 
-      item { VernamPushRow() } // VERNAM: push server (MollySocket) settings, im.vernam.push.VernamPushSettingsActivity
+      item { VernamPushRow() } // VERNAM: push server (MollySocket) settings, chat.vernam.push.VernamPushSettingsActivity
 
       if (messages.troubleshootNotifications) {
         item {

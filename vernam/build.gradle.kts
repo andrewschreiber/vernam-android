@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-  namespace = "im.vernam"
+  namespace = "chat.vernam"
 
   defaultConfig {
     consumerProguardFiles("consumer-rules.pro")
@@ -16,7 +16,7 @@ android {
 
 // libvernam_ffi.so is a build output of ~/git/vernam (crates/vernam-ffi), copied here by
 // vernam/scripts/sync-ffi.sh. It is gitignored. vernam/FFI_REV pins the core revision that the
-// committed bindings (src/main/java/im/vernam/ffi/vernam_ffi.kt) belong to, and sync-ffi.sh writes
+// committed bindings (src/main/java/chat/vernam/ffi/vernam_ffi.kt) belong to, and sync-ffi.sh writes
 // the revision it built next to the .so files (jniLibs/VERNAM_FFI_REV). A missing library, or one
 // built from another revision, fails here instead of at the first pad call ("UniFFI API checksum
 // mismatch").
@@ -52,8 +52,8 @@ val checkVernamNative = tasks.register("checkVernamNative") {
 val vernamHooks = listOf(
   "app/src/main/java/org/thoughtcrime/securesms/conversation/AttachmentKeyboard.java" to "no location picker without a Maps key",
   "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ChatScreen.kt" to "- MediaKeyboardTab.GIF, // VERNAM",
-  "app/src/main/java/org/thoughtcrime/securesms/giph/ui/GiphyActivity.java" to "im.vernam.VernamFeatures.GIF_SEARCH",
-  "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationFragment.kt" to "gifSearchAvailable && im.vernam.VernamFeatures.GIF_SEARCH",
+  "app/src/main/java/org/thoughtcrime/securesms/giph/ui/GiphyActivity.java" to "chat.vernam.VernamFeatures.GIF_SEARCH",
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationFragment.kt" to "gifSearchAvailable && chat.vernam.VernamFeatures.GIF_SEARCH",
   "app/src/main/java/org/thoughtcrime/securesms/sms/MessageSender.java" to "VernamOutgoing.prepare(",
   "app/src/main/java/org/thoughtcrime/securesms/util/SignalServiceTransformExtensions.kt" to "VernamOutgoing.seal(",
   "app/src/main/java/org/thoughtcrime/securesms/jobs/IndividualSendJobV2.kt" to "VernamOutgoing.willSeal(",
@@ -83,15 +83,15 @@ val vernamHooks = listOf(
   "app/src/main/java/org/thoughtcrime/securesms/attachments/AttachmentSaver.kt" to "VernamFiles.blocksSave(",
   "app/src/main/java/org/thoughtcrime/securesms/backup/FullBackupExporter.java" to "VernamExport.isPadMessageId(",
   "app/src/main/java/org/thoughtcrime/securesms/backup/v2/exporters/ChatItemArchiveExporter.kt" to "VernamExport.withoutPadFiles(",
-  "app/src/main/java/org/thoughtcrime/securesms/backup/v2/BackupRepository.kt" to ".filterNot { im.vernam.chat.VernamExport.isPadFile(it.attachmentId) } // VERNAM:",
-  "app/src/main/java/org/thoughtcrime/securesms/backup/v2/BackupRepository.kt" to "getLocalArchivableAttachmentsForPlaintextExport().filterNot { im.vernam.chat.VernamExport.isPadFile(",
+  "app/src/main/java/org/thoughtcrime/securesms/backup/v2/BackupRepository.kt" to ".filterNot { chat.vernam.chat.VernamExport.isPadFile(it.attachmentId) } // VERNAM:",
+  "app/src/main/java/org/thoughtcrime/securesms/backup/v2/BackupRepository.kt" to "getLocalArchivableAttachmentsForPlaintextExport().filterNot { chat.vernam.chat.VernamExport.isPadFile(",
   "app/src/main/java/org/thoughtcrime/securesms/conversation/ConversationMessage.java" to "VernamTexts.displayBody(",
   "app/src/main/java/org/thoughtcrime/securesms/database/MessageTable.kt" to "VernamTexts.onScheduledSend(",
   "app/src/main/java/org/thoughtcrime/securesms/database/MessageTable.kt" to "DATE_SENT to vernamSentAt,",
-  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/BackupValues.kt" to "if (!im.vernam.VernamFeatures.REMOTE_BACKUPS) return null // VERNAM:",
-  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/BackupValues.kt" to "if (value != null && !im.vernam.VernamFeatures.REMOTE_BACKUPS) return // VERNAM:",
-  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/backups/BackupsSettingsScreen.kt" to "if (im.vernam.VernamFeatures.REMOTE_BACKUPS) when (backupsSettingsState.backupState) { // VERNAM:",
-  "app/src/main/java/org/thoughtcrime/securesms/net/StandardUserAgentInterceptor.java" to "im.vernam.VernamUserAgent.build(",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/BackupValues.kt" to "if (!chat.vernam.VernamFeatures.REMOTE_BACKUPS) return null // VERNAM:",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/BackupValues.kt" to "if (value != null && !chat.vernam.VernamFeatures.REMOTE_BACKUPS) return // VERNAM:",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/backups/BackupsSettingsScreen.kt" to "if (chat.vernam.VernamFeatures.REMOTE_BACKUPS) when (backupsSettingsState.backupState) { // VERNAM:",
+  "app/src/main/java/org/thoughtcrime/securesms/net/StandardUserAgentInterceptor.java" to "chat.vernam.VernamUserAgent.build(",
   "app/src/main/java/org/thoughtcrime/securesms/database/MessageTable.kt" to "VernamTexts.onDelete(messageId) // VERNAM: delete the pad text",
   "app/src/main/java/org/thoughtcrime/securesms/database/MessageTable.kt" to "VernamTexts.onDelete(messageId) // VERNAM: a remote delete",
   "feature/app-settings/src/main/java/org/signal/appsettings/help/HelpSettingsScreen.kt" to "R.string.vernam_help_based_on",
@@ -107,12 +107,12 @@ val vernamHooks = listOf(
   "app/src/main/java/org/thoughtcrime/securesms/sharing/MultiShareSender.java" to "VernamMediaRoute.refusesMultiShare(",
   "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationFragment.kt" to "VernamAttachmentChoice.blocksStoppedPad(",
   // Push (VERNAM.md, Push): start, websocket fallback, FCM token and wake, the settings row, the UnifiedPush receiver.
-  "app/src/main/java/org/thoughtcrime/securesms/ApplicationContext.java" to "im.vernam.push.VernamPushManager::onAppStart",
-  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/SettingsValues.kt" to "SignalStore.account.fcmEnabled || im.vernam.push.VernamPushManager.isActive()",
-  "app/src/main/java/org/thoughtcrime/securesms/gcm/FcmReceiveService.java" to "im.vernam.push.VernamPushManager.onWake(",
-  "app/src/main/java/org/thoughtcrime/securesms/gcm/FcmReceiveService.java" to "im.vernam.push.VernamPushManager.onFcmToken()",
+  "app/src/main/java/org/thoughtcrime/securesms/ApplicationContext.java" to "chat.vernam.push.VernamPushManager::onAppStart",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/SettingsValues.kt" to "SignalStore.account.fcmEnabled || chat.vernam.push.VernamPushManager.isActive()",
+  "app/src/main/java/org/thoughtcrime/securesms/gcm/FcmReceiveService.java" to "chat.vernam.push.VernamPushManager.onWake(",
+  "app/src/main/java/org/thoughtcrime/securesms/gcm/FcmReceiveService.java" to "chat.vernam.push.VernamPushManager.onFcmToken()",
   "feature/app-settings/src/main/java/org/signal/appsettings/notifications/NotificationsSettingsScreen.kt" to "item { VernamPushRow() }",
-  "app/src/main/AndroidManifest.xml" to "im.vernam.push.VernamUnifiedPushReceiver",
+  "app/src/main/AndroidManifest.xml" to "chat.vernam.push.VernamUnifiedPushReceiver",
 )
 val checkVernamHooks = tasks.register("checkVernamHooks") {
   val root = rootProject.layout.projectDirectory.asFile
@@ -154,6 +154,6 @@ dependencies {
   // The checksum is in gradle/verification-metadata.xml.
   implementation("net.java.dev.jna:jna:5.18.1@aar")
 
-  // The SPEC-v0 section 3 carrier maps Signal's Wire DataMessage (im.vernam.carrier).
+  // The SPEC-v0 section 3 carrier maps Signal's Wire DataMessage (chat.vernam.carrier).
   implementation(project(":lib:libsignal-service"))
 }

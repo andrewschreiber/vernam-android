@@ -145,7 +145,7 @@ public class ConversationItemFooter extends ConstraintLayout {
 
   public void setMessageRecord(@NonNull MessageRecord messageRecord, @NonNull Locale locale, @NonNull ConversationItemDisplayMode displayMode) {
     presentDate(messageRecord, locale, displayMode);
-    im.vernam.chat.VernamBadges.present(dateView, messageRecord); // VERNAM: lock badge on pad-protected messages
+    chat.vernam.chat.VernamBadges.present(dateView, messageRecord); // VERNAM: lock badge on pad-protected messages
     presentSimInfo(messageRecord);
     presentTimer(messageRecord);
     presentInsecureIndicator(messageRecord);

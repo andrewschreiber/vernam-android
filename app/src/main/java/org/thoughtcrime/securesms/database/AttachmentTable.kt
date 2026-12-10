@@ -835,7 +835,7 @@ class AttachmentTable(
     var totalCount = 0
     var notQuoteOrStickerDupeNotFoundCount = 0
     var notQuoteOrStickerDupeFoundCount = 0
-    val vernamClause = im.vernam.chat.VernamExport.archiveExclusion(MESSAGE_ID, CONTENT_TYPE) // VERNAM: no archive key for a pad file
+    val vernamClause = chat.vernam.chat.VernamExport.archiveExclusion(MESSAGE_ID, CONTENT_TYPE) // VERNAM: no archive key for a pad file
 
     val missingKeys: Map<String, List<AttachmentKeyDupeData>> = readableDatabase
       .select(ID, DATA_FILE, QUOTE, STICKER_ID)
@@ -3873,7 +3873,7 @@ class AttachmentTable(
       "$TRANSFER_STATE = $TRANSFER_PROGRESS_DONE"
     }
 
-    val vernamClause = im.vernam.chat.VernamExport.archiveExclusion("$TABLE_NAME.$MESSAGE_ID", "$TABLE_NAME.$CONTENT_TYPE") // VERNAM: no pad files in the remote archive
+    val vernamClause = chat.vernam.chat.VernamExport.archiveExclusion("$TABLE_NAME.$MESSAGE_ID", "$TABLE_NAME.$CONTENT_TYPE") // VERNAM: no pad files in the remote archive
 
     return """
       $archiveTransferStateFilter AND

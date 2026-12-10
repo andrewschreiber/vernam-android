@@ -2875,7 +2875,7 @@ class ConversationFragment :
     return when (SignalStore.settings.mediaKeyboardMode) {
       MediaKeyboardMode.EMOJI -> MediaKeyboardTab.EMOJI
       MediaKeyboardMode.STICKER -> MediaKeyboardTab.STICKER
-      MediaKeyboardMode.GIF -> if (RemoteConfig.gifSearchAvailable && im.vernam.VernamFeatures.GIF_SEARCH) MediaKeyboardTab.GIF else MediaKeyboardTab.STICKER
+      MediaKeyboardMode.GIF -> if (RemoteConfig.gifSearchAvailable && chat.vernam.VernamFeatures.GIF_SEARCH) MediaKeyboardTab.GIF else MediaKeyboardTab.STICKER
     }
   }
 
@@ -2901,7 +2901,7 @@ class ConversationFragment :
   }
 
   private fun updateLinkPreviewState() {
-    if (im.vernam.chat.VernamOutgoing.blocksLinkPreviews(viewModel.recipientSnapshot)) { linkPreviewViewModel.onUserCancel(); return } // VERNAM: no preview fetch in a pad chat
+    if (chat.vernam.chat.VernamOutgoing.blocksLinkPreviews(viewModel.recipientSnapshot)) { linkPreviewViewModel.onUserCancel(); return } // VERNAM: no preview fetch in a pad chat
     if (viewModel.isPushAvailable && !attachmentManager.isAttachmentPresent && context != null && inputPanel.editMessage?.hasNonTextSlide() != true) {
       linkPreviewViewModel.onEnabled()
       linkPreviewViewModel.onTextChanged(composeText.textTrimmed.toString(), composeText.selectionStart, composeText.selectionEnd)
@@ -3069,9 +3069,9 @@ class ConversationFragment :
       return
     }
 
-    if (im.vernam.chat.VernamAttachmentChoice.blocksStoppedPad(this, viewModel.recipientSnapshot, body.isNotBlank())) return // VERNAM: this copy of the pad stopped sending
+    if (chat.vernam.chat.VernamAttachmentChoice.blocksStoppedPad(this, viewModel.recipientSnapshot, body.isNotBlank())) return // VERNAM: this copy of the pad stopped sending
 
-    if (im.vernam.chat.VernamAttachmentChoice.ask(this, viewModel.recipientSnapshot, slideDeck, preUploadResults, body.isNotBlank(), { deck, pre -> sendMessage(body, mentions, bodyRanges, messageToEdit, quote, scheduledDate, deck, contacts, clearCompose, linkPreviews, pre, bypassPreSendSafetyNumberCheck, isViewOnce, afterSendComplete) }, { composeText.setText(""); attachmentManager.clear(Glide.with(this), false); inputPanel.clearQuote(); afterSendComplete() })) return // VERNAM: pad-protected or Signal-only, per file
+    if (chat.vernam.chat.VernamAttachmentChoice.ask(this, viewModel.recipientSnapshot, slideDeck, preUploadResults, body.isNotBlank(), { deck, pre -> sendMessage(body, mentions, bodyRanges, messageToEdit, quote, scheduledDate, deck, contacts, clearCompose, linkPreviews, pre, bypassPreSendSafetyNumberCheck, isViewOnce, afterSendComplete) }, { composeText.setText(""); attachmentManager.clear(Glide.with(this), false); inputPanel.clearQuote(); afterSendComplete() })) return // VERNAM: pad-protected or Signal-only, per file
 
     val metricId = viewModel.recipientSnapshot?.let { if (it.isGroup) SignalLocalMetrics.GroupMessageSend.start() else SignalLocalMetrics.IndividualMessageSend.start() }
 
@@ -5557,7 +5557,7 @@ class ConversationFragment :
     }
 
     override fun onCursorPositionChanged(start: Int, end: Int) {
-      if (im.vernam.chat.VernamOutgoing.blocksLinkPreviews(viewModel.recipientSnapshot)) return // VERNAM: no preview fetch in a pad chat
+      if (chat.vernam.chat.VernamOutgoing.blocksLinkPreviews(viewModel.recipientSnapshot)) return // VERNAM: no preview fetch in a pad chat
       linkPreviewViewModel.onTextChanged(composeText.textTrimmed.toString(), start, end)
     }
 

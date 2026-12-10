@@ -58,7 +58,7 @@ val vernamSigningPropsFile: File? = System.getenv("VERNAM_ANDROID_SIGNING")?.let
 // here and by :vernam:checkVernamNoSignalFcm. -PvernamPushGatewayUrl names the push-gateway that holds this
 // project's service account (default https://push.vernam.chat, not deployed yet).
 val vernamSignalFcmSender = "312334754206"
-val vernamFcmPackage = "im.vernam.android"
+val vernamFcmPackage = "chat.vernam.android"
 val vernamFcm: Pair<Map<String, String>?, String?> = run {
   val keys = listOf("appId", "apiKey", "projectId", "senderId")
   val props = keys.associateWith { providers.gradleProperty("vernamFcm" + it.replaceFirstChar(Char::uppercase)).orNull }
@@ -335,7 +335,7 @@ android {
 
     // VERNAM: a separate app that installs next to Signal (upstream: the namespace,
     // org.thoughtcrime.securesms). The namespace stays, so R and BuildConfig keep their package.
-    applicationId = "im.vernam.android"
+    applicationId = "chat.vernam.android"
 
     if (isInstrumentationTestRun) {
       applicationIdSuffix = ".test_run"
@@ -887,7 +887,7 @@ dependencies {
     exclude(group = "com.google.firebase", module = "firebase-analytics")
     exclude(group = "com.google.firebase", module = "firebase-measurement-connector")
   }
-  // VERNAM: UnifiedPush (im.vernam.push.VernamUnifiedPushReceiver); excludes as in the Molly fork.
+  // VERNAM: UnifiedPush (chat.vernam.push.VernamUnifiedPushReceiver); excludes as in the Molly fork.
   implementation(libs.unifiedpush.connector) {
     exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
     exclude(group = "com.google.protobuf", module = "protobuf-java")

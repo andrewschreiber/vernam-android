@@ -41,7 +41,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(HERE, '..', '..');
-export const APP_ID = 'im.vernam.android';
+export const APP_ID = 'chat.vernam.android';
 export const FIRST_VERSION_CODE = 1_000_001;
 export const OLD_MOLLY_FORK_CODE = 178_602;
 export const STATE = process.env.VERNAM_ANDROID_STATE || join(homedir(), '.vernam-android');

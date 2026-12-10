@@ -107,7 +107,7 @@ fun OutgoingMessage.toDataMessage(): Either<DataMessageError, DataMessage> = eit
 
   builder.requiredProtocolVersion = builder.getRequiredProtocolVersion(isViewOnce)
 
-  ensureNotNull(im.vernam.chat.VernamOutgoing.seal(this@toDataMessage, builder.build())) { DataMessageError.VernamSealFailed } // VERNAM: pad chats send the SPEC-v0 section 3 carrier
+  ensureNotNull(chat.vernam.chat.VernamOutgoing.seal(this@toDataMessage, builder.build())) { DataMessageError.VernamSealFailed } // VERNAM: pad chats send the SPEC-v0 section 3 carrier
 }
 
 private fun DataMessage.Builder.getRequiredProtocolVersion(isViewOnce: Boolean): Int? {

@@ -118,7 +118,7 @@ class PaymentsValues internal constructor(store: KeyValueStore) : SignalStoreVal
    */
   val paymentsAvailability: PaymentsAvailability
     get() {
-      if (!im.vernam.VernamFeatures.MOBILECOIN_PAYMENTS) return PaymentsAvailability.DISABLED_REMOTELY // VERNAM: no MobileCoin payments
+      if (!chat.vernam.VernamFeatures.MOBILECOIN_PAYMENTS) return PaymentsAvailability.DISABLED_REMOTELY // VERNAM: no MobileCoin payments
       if (!SignalStore.account.isRegistered) {
         return PaymentsAvailability.NOT_IN_REGION
       }

@@ -55,7 +55,7 @@ import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.emoji.Emojifier
 import org.signal.core.ui.R as CoreUiR
 
-// VERNAM: the donate row stays hidden in this fork (app glue: im.vernam.VernamFeatures.DONATIONS).
+// VERNAM: the donate row stays hidden in this fork (app glue: chat.vernam.VernamFeatures.DONATIONS).
 private const val VERNAM_SHOW_DONATE = false
 
 @VisibleForTesting

@@ -72,7 +72,7 @@ public class FcmRefreshJob extends BaseJob {
 
   @Override
   public void onRun() throws Exception {
-    if (!im.vernam.push.VernamFcmPolicy.mayFetchFcmToken()) return; // VERNAM: no FCM; never register a token with Signal
+    if (!chat.vernam.push.VernamFcmPolicy.mayFetchFcmToken()) return; // VERNAM: no FCM; never register a token with Signal
 
     if (SignalStore.account().isUnauthorizedReceived()) {
       Log.i(TAG, "No longer authorized. Ignoring.");

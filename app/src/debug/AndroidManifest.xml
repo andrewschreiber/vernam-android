@@ -12,7 +12,7 @@
     <!-- VERNAM: debug builds only. Lets `adb shell am start` open the RAW camera entropy screen
          with no account, for a hardware check of the camera TRNG. Release builds keep it unexported. -->
     <activity
-      android:name="im.vernam.entropy.RawCaptureActivity"
+      android:name="chat.vernam.entropy.RawCaptureActivity"
       android:exported="true"
       tools:replace="android:exported" />
   </application>

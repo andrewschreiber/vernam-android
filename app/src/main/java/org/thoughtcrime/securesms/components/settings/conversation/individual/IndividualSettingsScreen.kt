@@ -187,7 +187,7 @@ fun IndividualSettingsScreen(
       )
     }
 
-    item { im.vernam.pad.PadSettingsRow(state.recipient, enabled = !state.isDeprecatedOrUnregistered) } // VERNAM: one-time pad screen
+    item { chat.vernam.pad.PadSettingsRow(state.recipient, enabled = !state.isDeprecatedOrUnregistered) } // VERNAM: one-time pad screen
 
     sharedMediaSection(
       state = state.mediaRail,

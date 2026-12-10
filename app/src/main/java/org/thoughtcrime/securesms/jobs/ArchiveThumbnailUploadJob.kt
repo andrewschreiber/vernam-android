@@ -118,7 +118,7 @@ class ArchiveThumbnailUploadJob private constructor(
       return Result.success()
     }
 
-    if (im.vernam.chat.VernamExport.blocksArchive(attachmentId)) { // VERNAM: a pad file never goes to the archive
+    if (chat.vernam.chat.VernamExport.blocksArchive(attachmentId)) { // VERNAM: a pad file never goes to the archive
       Log.i(TAG, "$attachmentId is a pad file. Skipping.")
       ArchiveDatabaseExecutor.runBlocking {
         SignalDatabase.attachments.setArchiveThumbnailTransferState(attachmentId, AttachmentTable.ArchiveTransferState.NONE)

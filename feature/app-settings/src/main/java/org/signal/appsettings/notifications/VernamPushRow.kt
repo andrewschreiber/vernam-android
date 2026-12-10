@@ -8,7 +8,7 @@ import org.signal.appsettings.R
 import org.signal.core.ui.compose.Rows
 
 /**
- * VERNAM: the entry to the push server screen, `im.vernam.push.VernamPushSettingsActivity` in the
+ * VERNAM: the entry to the push server screen, `chat.vernam.push.VernamPushSettingsActivity` in the
  * app module. This module cannot see the app's classes, so the activity is named by its class
  * name; a rename there breaks this row at run time, not at compile time.
  */
@@ -22,4 +22,4 @@ internal fun VernamPushRow() {
   )
 }
 
-internal const val VERNAM_PUSH_ACTIVITY = "im.vernam.push.VernamPushSettingsActivity"
+internal const val VERNAM_PUSH_ACTIVITY = "chat.vernam.push.VernamPushSettingsActivity"

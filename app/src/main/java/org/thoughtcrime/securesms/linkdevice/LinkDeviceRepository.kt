@@ -63,7 +63,7 @@ object LinkDeviceRepository {
     return when (val result = AppDependencies.linkDeviceApi.removeDevice(deviceId)) {
       is RequestResult.Success -> {
         LinkedDeviceInactiveCheckJob.enqueue()
-        im.vernam.pad.VernamUnlinkPromptActivity.onUnlinked(AppDependencies.application, deviceId) // VERNAM: offer to revoke the unlinked device's pad shares (SPEC 2.10)
+        chat.vernam.pad.VernamUnlinkPromptActivity.onUnlinked(AppDependencies.application, deviceId) // VERNAM: offer to revoke the unlinked device's pad shares (SPEC 2.10)
         true
       }
       is RequestResult.RetryableNetworkError -> {

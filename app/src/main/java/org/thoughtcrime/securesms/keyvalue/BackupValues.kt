@@ -386,12 +386,12 @@ class BackupValues(store: KeyValueStore, context: Context) : SignalStoreValues(s
    */
   var backupTier: MessageBackupTier?
     get() {
-      if (!im.vernam.VernamFeatures.REMOTE_BACKUPS) return null // VERNAM: no remote backups
+      if (!chat.vernam.VernamFeatures.REMOTE_BACKUPS) return null // VERNAM: no remote backups
       backupTierInternalOverride?.let { return it }
       return MessageBackupTier.deserialize(getLong(KEY_BACKUP_TIER, -1))
     }
     set(value) {
-      if (value != null && !im.vernam.VernamFeatures.REMOTE_BACKUPS) return // VERNAM: remote backups cannot be enabled
+      if (value != null && !chat.vernam.VernamFeatures.REMOTE_BACKUPS) return // VERNAM: remote backups cannot be enabled
       Log.i(TAG, "Setting backup tier to $value", Throwable(), true)
       val serializedValue = MessageBackupTier.serialize(value)
       val storedValue = MessageBackupTier.deserialize(getLong(KEY_BACKUP_TIER, -1))

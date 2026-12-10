@@ -233,7 +233,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addNonBlocking(this::initializePendingRetryReceiptManager)
               .addNonBlocking(this::initializeScheduledMessageManager)
               .addNonBlocking(this::initializeFcmCheck)
-              .addNonBlocking(im.vernam.push.VernamPushManager::onAppStart) // VERNAM: MollySocket push (FCM via the push-gateway, or UnifiedPush)
+              .addNonBlocking(chat.vernam.push.VernamPushManager::onAppStart) // VERNAM: MollySocket push (FCM via the push-gateway, or UnifiedPush)
               .addNonBlocking(this::recordProcessExits)
               .addNonBlocking(PreKeysSyncJob::enqueueIfNeeded)
               .addNonBlocking(this::initializePeriodicTasks)
@@ -278,7 +278,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addPostRender(() -> AppDependencies.getPinnedMessageManager().scheduleIfNecessary())
               .addPostRender(() -> AppDependencies.getUnreadReminderManager().scheduleIfNecessary())
               .addPostRender(() -> AppDependencies.getLanguageSplitRepository().installMissingLanguagesIfNecessary(PlainTextKeyValueStore.getLanguage()))
-              .addPostRender(() -> im.vernam.chat.VernamInbox.registerUnlockRetry(this)) // VERNAM: open pad messages that arrived while the phone was locked
+              .addPostRender(() -> chat.vernam.chat.VernamInbox.registerUnlockRetry(this)) // VERNAM: open pad messages that arrived while the phone was locked
               .execute();
 
     Log.d(TAG, "onCreate() took " + (System.currentTimeMillis() - startTime) + " ms");
@@ -507,7 +507,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
   }
 
   private void initializeFcmCheck() {
-    if (!im.vernam.push.VernamFcmPolicy.mayFetchFcmToken()) return; // VERNAM: no FCM; stay on the websocket
+    if (!chat.vernam.push.VernamFcmPolicy.mayFetchFcmToken()) return; // VERNAM: no FCM; stay on the websocket
 
     if (!SignalStore.account().isRegistered()) {
       return;
