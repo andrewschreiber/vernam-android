@@ -73,8 +73,14 @@ object PadTransfers {
     }
   }
 
-  private fun setup(context: Context, dirName: String, ids: Identities) =
-    PadSetup(PadDirs.dir(context, dirName).absolutePath, ids.mine, ids.peer)
+  /**
+   * [existing]: re-pairing (SPEC-v0 5.14). The pad this phone already shares with the peer, passed
+   * on both phones or on neither (`TransferException.ExistingPad` otherwise). It burns about 96
+   * bytes of that pad's control lane on each side that reaches it, whether the transfer succeeds or
+   * fails. Never retry without it after an `ExistingPad` failure: that would drop every 5.14 guarantee.
+   */
+  private fun setup(context: Context, dirName: String, ids: Identities, existing: VernamPad?) =
+    PadSetup(PadDirs.dir(context, dirName).absolutePath, ids.mine, ids.peer, existing)
 
   /** This phone has no Wi-Fi, hotspot or cable link with a usable address. Nothing was sent. */
   class NoLocalLink : Exception("no local link")
@@ -168,7 +174,7 @@ object PadTransfers {
    * (cable, else hotspot, else Wi-Fi), because each connection is one guess at the code.
    * [hotspot], when given, is put in the QR as a Wi-Fi hint. Throws [NoLocalLink].
    */
-  class Receiver(private val context: Context, private val ids: Identities, private val peerAci: String, hotspot: LocalNet.Hotspot?, code: Boolean) {
+  class Receiver(private val context: Context, private val ids: Identities, private val peerAci: String, hotspot: LocalNet.Hotspot?, code: Boolean, private val existing: VernamPad? = null) {
     private val listeners: List<Pair<TransferListener, LocalNet.Endpoint>>
     val hints: List<String>
     val wifi: Pair<String, String>? = hotspot?.let { it.ssid to it.passphrase }
@@ -204,10 +210,10 @@ object PadTransfers {
     val links: List<LocalNet.Link> get() = listeners.map { it.second.link }.distinct()
 
     fun receiveQr(progress: TransferProgress, options: TransferOptions = TransferOptions()): Pending =
-      race(progress) { l, dir, obs -> l.receiveQrObserved(pairing, setup(context, dir, ids), options, VernamChats.vault(context), obs) }
+      race(progress) { l, dir, obs -> l.receiveQrObserved(pairing, setup(context, dir, ids, existing), options, VernamChats.vault(context), obs) }
 
     fun receiveCode(progress: TransferProgress, options: TransferOptions = TransferOptions()): Pending =
-      race(progress) { l, dir, obs -> l.receiveCodeObserved(code, setup(context, dir, ids), options, VernamChats.vault(context), obs) }
+      race(progress) { l, dir, obs -> l.receiveCodeObserved(code, setup(context, dir, ids, existing), options, VernamChats.vault(context), obs) }
 
     /**
      * Runs the receive on every listener and keeps the first one that ends (a pad or an error);
@@ -262,25 +268,25 @@ object PadTransfers {
    * VPN is up; the core refuses a QR whose hints are not local (`TransferException.NotLocal`).
    */
   @JvmStatic
-  fun sendQr(context: Context, qrText: String, source: PadSource, ids: Identities, peerAci: String, progress: TransferProgress): Pending {
+  fun sendQr(context: Context, qrText: String, source: PadSource, ids: Identities, peerAci: String, progress: TransferProgress, existing: VernamPad? = null): Pending {
     requireNoVpn(context)
     val links = LocalNet.links(context)
     if (links.isEmpty()) throw NoLocalLink()
     val dir = PadDirs.newUnconfirmed(context)
-    val p = guarded(context, dir) { sendPadQr(qrText, source, setup(context, dir, ids), senderOptions(links), VernamChats.vault(context), progress) }
+    val p = guarded(context, dir) { sendPadQr(qrText, source, setup(context, dir, ids, existing), senderOptions(links), VernamChats.vault(context), progress) }
     return onLocalLink(Pending(context, p, dir, peerAci), links)
   }
 
   /** Sender, code mode: the code and the receiver's `ip:port` were typed. Only addresses on a local link of this phone are tried ([OffLink]). */
   @JvmStatic
-  fun sendCode(context: Context, code: String, hints: List<String>, source: PadSource, ids: Identities, peerAci: String, progress: TransferProgress): Pending {
+  fun sendCode(context: Context, code: String, hints: List<String>, source: PadSource, ids: Identities, peerAci: String, progress: TransferProgress, existing: VernamPad? = null): Pending {
     requireNoVpn(context)
     val links = LocalNet.links(context)
     if (links.isEmpty()) throw NoLocalLink()
     val local = hints.filter { LocalNet.onLink(links, it) }
     if (local.isEmpty()) throw OffLink()
     val dir = PadDirs.newUnconfirmed(context)
-    val p = guarded(context, dir) { sendPadCode(code, local, source, setup(context, dir, ids), senderOptions(links), VernamChats.vault(context), progress) }
+    val p = guarded(context, dir) { sendPadCode(code, local, source, setup(context, dir, ids, existing), senderOptions(links), VernamChats.vault(context), progress) }
     return onLocalLink(Pending(context, p, dir, peerAci), links)
   }
 
@@ -294,6 +300,9 @@ object PadTransfers {
    * confirms. Nothing on this phone waits for the compare. The computer listens on the LAN or a
    * cable, so no hotspot is involved. The same local-only rules apply: no VPN, local hints only.
    * The core returns no route for a device copy, so there is no "wired" label or route check here.
+   * No existing pad is passed (SPEC-v0 5.14): each copy goes to a newly assigned device number, the
+   * phone cannot know whether the computer still holds an older copy, and the Desktop cannot pass
+   * one yet (vernam-node sets none), so passing one would fail every copy with `ExistingPad`.
    */
 
   /** Device copy, QR mode: [qrText] was scanned from the computer's screen. */

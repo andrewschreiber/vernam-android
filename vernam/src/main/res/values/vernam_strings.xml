@@ -138,6 +138,28 @@
     <string name="vernam_xfer_wired">Wired: a cable is connected</string>
     <string name="vernam_xfer_airplane_hint">For a cable-only transfer, turn on airplane mode and keep Wi-Fi off. A USB-C Ethernet adapter keeps working in airplane mode.</string>
     <string name="vernam_xfer_went_wired">Wired: this pad went over the cable.</string>
+    <string name="vernam_xfer_err_existing_pad">The transfer was refused: it must use bytes of the pad you already share, and the two phones did not agree on them. Both phones must have the current pad open and active. Nothing new was saved. The few pad bytes for this try are used up. Try again; if it fails again, retire the old pad on both phones first.</string>
+
+    <!-- Re-pairing with the existing pad (SPEC-v0 5.14) -->
+    <string name="vernam_pad_topup_heading">Make a new pad</string>
+    <string name="vernam_pad_topup_body">A new pad replaces the current one in this chat. Do it with both phones in the same room.</string>
+    <string name="vernam_xfer_repair_note">This transfer also uses 96 bytes of the pad you already share, on both phones, even if it fails. Both phones must still have that pad.</string>
+
+    <!-- Optical transfer, screen to camera (SPEC-v0 5.13) -->
+    <string name="vernam_xfer_send_optical">Show it on this screen (optical, no network)</string>
+    <string name="vernam_xfer_receive_optical">Read it with this camera (optical, no network)</string>
+    <string name="vernam_xfer_optical_warning">Optical: Not quantum-safe if the sender\'s screen was recorded. Put both phones face to face in a closed, opaque box. For pads of 16 to 256 MiB.</string>
+    <string name="vernam_xfer_optical_warning_repair">Optical: keep both phones face to face in a closed, opaque box. For pads of 16 to 256 MiB.</string>
+    <string name="vernam_xfer_optical_too_small">An optical pad needs at least %1$s of pad bytes. These are %2$s. Make more bytes first.</string>
+    <string name="vernam_xfer_optical_camera_needed">The camera is needed for the optical transfer.</string>
+    <string name="vernam_xfer_optical_sending">Sending %1$s. Keep the screens face to face.</string>
+    <string name="vernam_xfer_optical_receiving">Receiving. Keep the screens face to face.</string>
+    <string name="vernam_xfer_optical_progress">%1$d of %2$d frames, %3$d lost</string>
+    <string name="vernam_xfer_optical_phase_pairing">Pairing</string>
+    <string name="vernam_xfer_optical_phase_meta">Checking the pad details</string>
+    <string name="vernam_xfer_optical_phase_streaming">Streaming</string>
+    <string name="vernam_xfer_optical_phase_ending">Finishing</string>
+    <string name="vernam_xfer_optical_stalled">The other phone stopped answering. Nothing was saved. Check that both phones face each other, then try again.</string>
 
     <!-- Pad transfer: the verify-code compare (SPEC-v0 5.8) -->
     <string name="vernam_verify_compare">Compare these words with %1$s</string>
