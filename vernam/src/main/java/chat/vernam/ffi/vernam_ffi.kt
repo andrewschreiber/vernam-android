@@ -1385,9 +1385,9 @@ external fun uniffi_vernam_ffi_fn_func_read_courier_observed(`path`: RustBuffer.
 ): Long
 external fun uniffi_vernam_ffi_fn_func_read_device_courier(`path`: RustBuffer.ByValue,`pairing`: Long,`setup`: RustBuffer.ByValue,`options`: RustBuffer.ByValue,`vault`: Long,`observer`: Long,uniffi_out_err: UniffiRustCallStatus, 
 ): Long
-external fun uniffi_vernam_ffi_fn_func_send_device_code(`code`: RustBuffer.ByValue,`hints`: RustBuffer.ByValue,`pad`: Long,`device`: Int,`myIdentity`: RustBuffer.ByValue,`peerIdentity`: RustBuffer.ByValue,`options`: RustBuffer.ByValue,`progress`: Long,uniffi_out_err: UniffiRustCallStatus, 
+external fun uniffi_vernam_ffi_fn_func_send_device_code(`code`: RustBuffer.ByValue,`hints`: RustBuffer.ByValue,`pad`: Long,`device`: Int,`myIdentity`: RustBuffer.ByValue,`peerIdentity`: RustBuffer.ByValue,`options`: RustBuffer.ByValue,`progress`: Long,`existingPad`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
 ): RustBuffer.ByValue
-external fun uniffi_vernam_ffi_fn_func_send_device_qr(`qrText`: RustBuffer.ByValue,`pad`: Long,`device`: Int,`myIdentity`: RustBuffer.ByValue,`peerIdentity`: RustBuffer.ByValue,`options`: RustBuffer.ByValue,`progress`: Long,uniffi_out_err: UniffiRustCallStatus, 
+external fun uniffi_vernam_ffi_fn_func_send_device_qr(`qrText`: RustBuffer.ByValue,`pad`: Long,`device`: Int,`myIdentity`: RustBuffer.ByValue,`peerIdentity`: RustBuffer.ByValue,`options`: RustBuffer.ByValue,`progress`: Long,`existingPad`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
 ): RustBuffer.ByValue
 external fun uniffi_vernam_ffi_fn_func_send_pad_code(`code`: RustBuffer.ByValue,`hints`: RustBuffer.ByValue,`source`: Long,`setup`: RustBuffer.ByValue,`options`: RustBuffer.ByValue,`vault`: Long,`progress`: Long,uniffi_out_err: UniffiRustCallStatus, 
 ): Long
@@ -1609,10 +1609,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if (lib.uniffi_vernam_ffi_checksum_func_read_device_courier() != 62675) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_vernam_ffi_checksum_func_send_device_code() != 56271) {
+    if (lib.uniffi_vernam_ffi_checksum_func_send_device_code() != 58685) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_vernam_ffi_checksum_func_send_device_qr() != 23290) {
+    if (lib.uniffi_vernam_ffi_checksum_func_send_device_qr() != 42854) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_vernam_ffi_checksum_func_send_pad_code() != 35190) {
@@ -9207,12 +9207,33 @@ data class PadSetup (
     var `myIdentity`: kotlin.ByteArray
     , 
     var `peerIdentity`: kotlin.ByteArray
+    , 
+    /**
+     * Re-pairing (SPEC-v0 5.14): an open pad this device already shares with the other
+     * device, for the same two identity keys (a top-up with the same peer; on a new linked
+     * device, this account's pad it already holds). Pass it on **both** sides or on neither:
+     * one side alone fails with `ExistingPad`. `None` (a first meeting): unchanged. The
+     * transfer burns about 96 bytes of its control region on each side, whether it succeeds
+     * or fails. Not for the courier.
+     */
+    var `existingPad`: VernamPad? = null 
     
-){
+): Disposable{
     
 
     
 
+    
+    @Suppress("UNNECESSARY_SAFE_CALL") // codegen is much simpler if we unconditionally emit safe calls here
+    override fun destroy() {
+        
+    Disposable.destroy(
+        this.`dir`,
+        this.`myIdentity`,
+        this.`peerIdentity`,
+        this.`existingPad`
+    )
+    }
     
     companion object
 }
@@ -9226,19 +9247,22 @@ public object FfiConverterTypePadSetup: FfiConverterRustBuffer<PadSetup> {
             FfiConverterString.read(buf),
             FfiConverterByteArray.read(buf),
             FfiConverterByteArray.read(buf),
+            FfiConverterOptionalTypeVernamPad.read(buf),
         )
     }
 
     override fun allocationSize(value: PadSetup) = (
             FfiConverterString.allocationSize(value.`dir`) +
             FfiConverterByteArray.allocationSize(value.`myIdentity`) +
-            FfiConverterByteArray.allocationSize(value.`peerIdentity`)
+            FfiConverterByteArray.allocationSize(value.`peerIdentity`) +
+            FfiConverterOptionalTypeVernamPad.allocationSize(value.`existingPad`)
     )
 
     override fun write(value: PadSetup, buf: ByteBuffer) {
             FfiConverterString.write(value.`dir`, buf)
             FfiConverterByteArray.write(value.`myIdentity`, buf)
             FfiConverterByteArray.write(value.`peerIdentity`, buf)
+            FfiConverterOptionalTypeVernamPad.write(value.`existingPad`, buf)
     }
 }
 
@@ -12961,6 +12985,21 @@ sealed class TransferException: kotlin.Exception() {
             get() = "reason=${ `reason` }"
     }
     
+    /**
+     * Re-pairing with the existing pad (SPEC-v0 5.14) failed: one side passed no existing
+     * pad (or a different one), its bytes differ or were already used, the existing pad has
+     * no control block left, or the one-time tag on the new pad did not verify. Nothing was
+     * installed; the existing pad's bytes for this attempt are burned on each side that
+     * reached them.
+     */
+    class ExistingPad(
+        
+        val `reason`: kotlin.String
+        ) : TransferException() {
+        override val message
+            get() = "reason=${ `reason` }"
+    }
+    
     class Internal(
         
         val `reason`: kotlin.String
@@ -13025,7 +13064,10 @@ public object FfiConverterTypeTransferError : FfiConverterRustBuffer<TransferExc
             18 -> TransferException.Source(
                 FfiConverterString.read(buf),
                 )
-            19 -> TransferException.Internal(
+            19 -> TransferException.ExistingPad(
+                FfiConverterString.read(buf),
+                )
+            20 -> TransferException.Internal(
                 FfiConverterString.read(buf),
                 )
             else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
@@ -13112,6 +13154,11 @@ public object FfiConverterTypeTransferError : FfiConverterRustBuffer<TransferExc
                 + FfiConverterString.allocationSize(value.`error`)
             )
             is TransferException.Source -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterString.allocationSize(value.`reason`)
+            )
+            is TransferException.ExistingPad -> (
                 // Add the size for the Int that specifies the variant plus the size needed for all fields
                 4UL
                 + FfiConverterString.allocationSize(value.`reason`)
@@ -13208,8 +13255,13 @@ public object FfiConverterTypeTransferError : FfiConverterRustBuffer<TransferExc
                 FfiConverterString.write(value.`reason`, buf)
                 Unit
             }
-            is TransferException.Internal -> {
+            is TransferException.ExistingPad -> {
                 buf.putInt(19)
+                FfiConverterString.write(value.`reason`, buf)
+                Unit
+            }
+            is TransferException.Internal -> {
+                buf.putInt(20)
                 FfiConverterString.write(value.`reason`, buf)
                 Unit
             }
@@ -13695,6 +13747,38 @@ public object FfiConverterOptionalByteArray: FfiConverterRustBuffer<kotlin.ByteA
         } else {
             buf.put(1)
             FfiConverterByteArray.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeVernamPad: FfiConverterRustBuffer<VernamPad?> {
+    override fun read(buf: ByteBuffer): VernamPad? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeVernamPad.read(buf)
+    }
+
+    override fun allocationSize(value: VernamPad?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeVernamPad.allocationSize(value)
+        }
+    }
+
+    override fun write(value: VernamPad?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeVernamPad.write(value, buf)
         }
     }
 }
@@ -14906,14 +14990,14 @@ public object FfiConverterSequenceTypeColorPlane: FfiConverterRustBuffer<List<Co
 
         /**
          * Primary: sends linked device `device`'s copy with the 10-digit code the new device shows,
-         * to one of its `hints` (`ip:port`).
+         * to one of its `hints` (`ip:port`). `existing_pad`: as for [`send_device_qr`].
          */
-    @Throws(TransferException::class) fun `sendDeviceCode`(`code`: kotlin.String, `hints`: List<kotlin.String>, `pad`: VernamPad, `device`: kotlin.UInt, `myIdentity`: kotlin.ByteArray, `peerIdentity`: kotlin.ByteArray, `options`: TransferOptions, `progress`: TransferProgress): VerifyCode {
+    @Throws(TransferException::class) fun `sendDeviceCode`(`code`: kotlin.String, `hints`: List<kotlin.String>, `pad`: VernamPad, `device`: kotlin.UInt, `myIdentity`: kotlin.ByteArray, `peerIdentity`: kotlin.ByteArray, `options`: TransferOptions, `progress`: TransferProgress, `existingPad`: VernamPad? = null): VerifyCode {
             return FfiConverterTypeVerifyCode.lift(
     uniffiRustCallWithError(TransferException) { _status ->
     UniffiLib.uniffi_vernam_ffi_fn_func_send_device_code(
     
-        FfiConverterString.lower(`code`),FfiConverterSequenceString.lower(`hints`),FfiConverterTypeVernamPad.lower(`pad`),FfiConverterUInt.lower(`device`),FfiConverterByteArray.lower(`myIdentity`),FfiConverterByteArray.lower(`peerIdentity`),FfiConverterTypeTransferOptions.lower(`options`),FfiConverterTypeTransferProgress.lower(`progress`),_status)
+        FfiConverterString.lower(`code`),FfiConverterSequenceString.lower(`hints`),FfiConverterTypeVernamPad.lower(`pad`),FfiConverterUInt.lower(`device`),FfiConverterByteArray.lower(`myIdentity`),FfiConverterByteArray.lower(`peerIdentity`),FfiConverterTypeTransferOptions.lower(`options`),FfiConverterTypeTransferProgress.lower(`progress`),FfiConverterOptionalTypeVernamPad.lower(`existingPad`),_status)
 }
     )
     }
@@ -14923,13 +15007,15 @@ public object FfiConverterSequenceTypeColorPlane: FfiConverterRustBuffer<List<Co
          * Primary: sends linked device `device`'s copy (from `pad.add_device`) to the new device
          * whose QR code was scanned. `my_identity` / `peer_identity` are this pad's two 33-byte
          * Signal ACI keys. Both screens then show the verify code; the new device confirms.
+         * `existing_pad` (SPEC-v0 5.14): a pad of this account the new device already holds (often
+         * `pad` itself); the new device must pass its copy as `PadSetup.existing_pad`.
          */
-    @Throws(TransferException::class) fun `sendDeviceQr`(`qrText`: kotlin.String, `pad`: VernamPad, `device`: kotlin.UInt, `myIdentity`: kotlin.ByteArray, `peerIdentity`: kotlin.ByteArray, `options`: TransferOptions, `progress`: TransferProgress): VerifyCode {
+    @Throws(TransferException::class) fun `sendDeviceQr`(`qrText`: kotlin.String, `pad`: VernamPad, `device`: kotlin.UInt, `myIdentity`: kotlin.ByteArray, `peerIdentity`: kotlin.ByteArray, `options`: TransferOptions, `progress`: TransferProgress, `existingPad`: VernamPad? = null): VerifyCode {
             return FfiConverterTypeVerifyCode.lift(
     uniffiRustCallWithError(TransferException) { _status ->
     UniffiLib.uniffi_vernam_ffi_fn_func_send_device_qr(
     
-        FfiConverterString.lower(`qrText`),FfiConverterTypeVernamPad.lower(`pad`),FfiConverterUInt.lower(`device`),FfiConverterByteArray.lower(`myIdentity`),FfiConverterByteArray.lower(`peerIdentity`),FfiConverterTypeTransferOptions.lower(`options`),FfiConverterTypeTransferProgress.lower(`progress`),_status)
+        FfiConverterString.lower(`qrText`),FfiConverterTypeVernamPad.lower(`pad`),FfiConverterUInt.lower(`device`),FfiConverterByteArray.lower(`myIdentity`),FfiConverterByteArray.lower(`peerIdentity`),FfiConverterTypeTransferOptions.lower(`options`),FfiConverterTypeTransferProgress.lower(`progress`),FfiConverterOptionalTypeVernamPad.lower(`existingPad`),_status)
 }
     )
     }
