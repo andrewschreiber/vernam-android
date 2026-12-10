@@ -15,6 +15,13 @@
       android:name="chat.vernam.entropy.RawCaptureActivity"
       android:exported="true"
       tools:replace="android:exported" />
+    <!-- VERNAM: debug builds only. The optical pad-transfer screen with test keys and no account
+         (`adb shell am start -n chat.vernam.android/chat.vernam.pad.OpticalDebugActivity`). -->
+    <activity
+      android:name="chat.vernam.pad.OpticalDebugActivity"
+      android:exported="true"
+      android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
+      android:theme="@style/Theme.Signal.DayNight.NoActionBar" />
   </application>
 
 </manifest>

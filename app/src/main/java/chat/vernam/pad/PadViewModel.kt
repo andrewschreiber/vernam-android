@@ -20,7 +20,9 @@ import chat.vernam.ffi.VerifyCode
 import chat.vernam.ffi.VernamPad
 import chat.vernam.ffi.qrWifiHint
 import chat.vernam.pad.PadBudgets.Split
+import chat.vernam.ffi.opticalFrameBytes
 import chat.vernam.transfer.LocalNet
+import chat.vernam.transfer.OpticalTransfers
 import chat.vernam.transfer.PadTransfers
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -95,6 +97,9 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
 
     /** Device copy sent: the verify-code compare with the computer. */
     data class DeviceVerify(val name: String, val words: List<String>, val digits: String) : Stage
+
+    /** The full-screen optical transfer (SPEC-v0 5.13), sender or receiver. */
+    data class Optical(val loop: OpticalLoop, val title: String) : Stage
   }
 
   data class UiState(
@@ -128,6 +133,7 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
   /** The device copy whose verify code is shown: its pad device number, for a revoke on "They differ". */
   private var deviceInFlight: UInt? = null
   private var joined: LocalNet.Joined? = null
+  private var opticalLoop: OpticalLoop? = null
   private val cancelled = AtomicBoolean(false)
 
   private fun update(f: (UiState) -> UiState) {
@@ -277,6 +283,8 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
 
   private fun cancelTransport() {
     cancelled.set(true)
+    opticalLoop?.stop()
+    opticalLoop = null
     receiver?.cancel()
     receiver = null
     hotspot?.stop()
@@ -310,11 +318,26 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     is TransferException.PadTooLarge -> app.getString(VernamR.string.vernam_xfer_err_too_large)
     is TransferException.Spent -> app.getString(VernamR.string.vernam_xfer_err_spent)
     is TransferException.NotLocal -> app.getString(VernamR.string.vernam_xfer_err_not_local)
+    // SPEC-v0 5.14: never retried without the existing pad, which would drop the re-pairing guarantees.
+    is TransferException.ExistingPad -> app.getString(VernamR.string.vernam_xfer_err_existing_pad)
+    is OpticalTooSmall -> app.getString(VernamR.string.vernam_xfer_optical_too_small, PadBudgets.bytes(e.need), PadBudgets.bytes(e.have))
+    is OpticalLoop.Stalled -> app.getString(VernamR.string.vernam_xfer_optical_stalled)
     is PadTransfers.NoLocalLink -> app.getString(VernamR.string.vernam_xfer_err_no_local_link)
     is PadTransfers.VpnUp -> app.getString(VernamR.string.vernam_xfer_err_vpn)
     is PadTransfers.OffLink -> app.getString(VernamR.string.vernam_xfer_err_off_link)
     else -> app.getString(VernamR.string.vernam_xfer_err_failed, e.javaClass.simpleName)
   }
+
+  // ---- re-pairing (SPEC-v0 5.14) ---------------------------------------------------------
+
+  /**
+   * The live pad this phone shares with the peer, passed to every transfer as the existing pad
+   * (QR, code and optical; sender and receiver), or null at a first meeting. Both phones decide the
+   * same way from their own pad state, so a phone that lost or retired its copy makes the transfer
+   * fail with `ExistingPad`, never fall back to a plain transfer. Off the main thread.
+   */
+  private fun existingPad(peerAci: String): VernamPad? =
+    (VernamChats.padFor(app, peerAci) as? VernamChats.PadState.Active)?.pad
 
   // ---- receiver ------------------------------------------------------------------------
 
@@ -339,7 +362,7 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
   private fun listen(ids: PadTransfers.Identities, peerAci: String, code: Boolean, h: LocalNet.Hotspot?) {
     viewModelScope.launch {
       try {
-        val r = withContext(Dispatchers.IO) { PadTransfers.Receiver(app, ids, peerAci, h, code) }
+        val r = withContext(Dispatchers.IO) { PadTransfers.Receiver(app, ids, peerAci, h, code, existingPad(peerAci)) }
         receiver = r
         val wired = r.links.any { it.kind == LocalNet.Kind.WIRED }
         update { it.copy(stage = Stage.Receiving(if (code) null else r.qrText, if (code) r.code else null, r.hints, r.wifi, wired)) }
@@ -390,7 +413,7 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
           joined = j
         }
         update { it.copy(stage = Stage.Progress(app.getString(VernamR.string.vernam_xfer_sending))) }
-        val p = withContext(Dispatchers.IO) { PadTransfers.sendQr(app, qrText, src, ids, peerAci, progress(app.getString(VernamR.string.vernam_xfer_sending))) }
+        val p = withContext(Dispatchers.IO) { PadTransfers.sendQr(app, qrText, src, ids, peerAci, progress(app.getString(VernamR.string.vernam_xfer_sending)), existingPad(peerAci)) }
         src.destroy()
         toVerify(p)
       } catch (e: Exception) {
@@ -415,7 +438,7 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
     update { it.copy(stage = Stage.Progress(app.getString(VernamR.string.vernam_xfer_sending))) }
     viewModelScope.launch {
       try {
-        val p = withContext(Dispatchers.IO) { PadTransfers.sendCode(app, code, hints, src, ids, peerAci, progress(app.getString(VernamR.string.vernam_xfer_sending))) }
+        val p = withContext(Dispatchers.IO) { PadTransfers.sendCode(app, code, hints, src, ids, peerAci, progress(app.getString(VernamR.string.vernam_xfer_sending)), existingPad(peerAci)) }
         src.destroy()
         toVerify(p)
       } catch (e: Exception) {
@@ -423,6 +446,76 @@ class PadViewModel(application: Application, private val recipientId: RecipientI
         giveBack(src)
         if (!cancelled.get()) fail(describe(e))
       }
+    }
+  }
+
+  // ---- optical (SPEC-v0 5.13) -----------------------------------------------------------
+
+  /** The pad source is smaller than the smallest optical pad needs. Nothing was spent. */
+  class OpticalTooSmall(val need: ULong, val have: ULong) : Exception("optical source too small")
+
+  /**
+   * Sender, optical: this screen shows the frames. The pad is as long as the source allows
+   * (16 to 256 MiB, [OpticalTransfers.targetFrames]). [sidePx]: the screen's shorter side.
+   */
+  fun startOpticalSend(sidePx: Int) {
+    val ids = ids ?: return fail(app.getString(VernamR.string.vernam_pad_no_safety_number))
+    val peerAci = aci ?: return
+    val src = takeSource() ?: return
+    cancelled.set(false)
+    update { it.copy(stage = Stage.Progress(app.getString(VernamR.string.vernam_xfer_starting))) }
+    viewModelScope.launch {
+      val session = try {
+        withContext(Dispatchers.IO) {
+          val frames = OpticalTransfers.targetFrames(src.byteLen()) ?: throw OpticalTooSmall(OpticalTransfers.minSourceBytes(), src.byteLen())
+          OpticalTransfers.Send(app, src, ids, peerAci, existingPad(peerAci), frames)
+        }
+      } catch (e: Exception) {
+        Log.w(TAG, "optical send did not start: ${e.javaClass.simpleName}")
+        giveBack(src)
+        return@launch fail(describe(e))
+      }
+      src.destroy()
+      val size = PadBudgets.bytes(session.targetFrames * opticalFrameBytes().toULong())
+      runOptical(OpticalLoop(session, sidePx.toUInt()), app.getString(VernamR.string.vernam_xfer_optical_sending, size))
+    }
+  }
+
+  /** Receiver, optical: this camera reads the frames, this screen shows the acknowledgements. */
+  fun startOpticalReceive(sidePx: Int) {
+    val ids = ids ?: return fail(app.getString(VernamR.string.vernam_pad_no_safety_number))
+    val peerAci = aci ?: return
+    cancelled.set(false)
+    update { it.copy(stage = Stage.Progress(app.getString(VernamR.string.vernam_xfer_starting))) }
+    viewModelScope.launch {
+      val session = try {
+        withContext(Dispatchers.IO) { OpticalTransfers.Receive(app, ids, peerAci, existingPad(peerAci)) }
+      } catch (e: Exception) {
+        Log.w(TAG, "optical receive did not start: ${e.javaClass.simpleName}")
+        return@launch fail(describe(e))
+      }
+      runOptical(OpticalLoop(session, sidePx.toUInt()), app.getString(VernamR.string.vernam_xfer_optical_receiving))
+    }
+  }
+
+  private suspend fun runOptical(loop: OpticalLoop, title: String) {
+    if (cancelled.get()) {
+      // Back was pressed while the session started: close it without showing it.
+      loop.stop()
+      runCatching { loop.run() }
+      return
+    }
+    opticalLoop = loop
+    update { it.copy(stage = Stage.Optical(loop, title)) }
+    try {
+      toVerify(loop.run())
+    } catch (e: kotlinx.coroutines.CancellationException) {
+      throw e
+    } catch (e: Exception) {
+      Log.w(TAG, "optical transfer failed: ${e.javaClass.simpleName}")
+      if (!cancelled.get()) fail(describe(e))
+    } finally {
+      if (opticalLoop === loop) opticalLoop = null
     }
   }
 

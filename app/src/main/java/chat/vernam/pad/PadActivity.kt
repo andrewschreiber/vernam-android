@@ -1,11 +1,15 @@
 package chat.vernam.pad
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
@@ -46,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import chat.vernam.R as VernamR
@@ -86,6 +91,12 @@ class PadActivity : AppCompatActivity() {
 
   private var scanFor = ScanFor.NETWORK
 
+  /** The optical start that waits for the camera permission. */
+  private var afterCameraGrant: (() -> Unit)? = null
+
+  /** The square side for optical frames: the screen's shorter side, in pixels. */
+  private val sidePx: Int get() = resources.displayMetrics.let { minOf(it.widthPixels, it.heightPixels) }
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -99,11 +110,29 @@ class PadActivity : AppCompatActivity() {
       }
     }
     val capture = registerForActivityResult(RawCaptureActivity.Contract()) { vm.refresh() }
+    val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+      val next = afterCameraGrant
+      afterCameraGrant = null
+      if (granted) next?.invoke() else Toast.makeText(this, VernamR.string.vernam_xfer_optical_camera_needed, Toast.LENGTH_LONG).show()
+    }
+    val withCamera = { start: () -> Unit ->
+      if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+        start()
+      } else {
+        afterCameraGrant = start
+        cameraPermission.launch(Manifest.permission.CAMERA)
+      }
+    }
 
     setContent {
       SignalTheme(isDarkMode = DynamicTheme.isDarkTheme(LocalContext.current)) {
         val state by vm.state
         BackHandler(enabled = state.stage != Stage.Main) { vm.back() }
+        val optical = state.stage as? Stage.Optical
+        if (optical != null) {
+          OpticalScreen(loop = optical.loop, title = optical.title, onCancel = { vm.back() })
+          return@SignalTheme
+        }
         Scaffolds.Settings(
           title = stringResource(VernamR.string.vernam_pad_title),
           onNavigationClick = { if (state.stage != Stage.Main) vm.back() else finish() },
@@ -134,12 +163,14 @@ class PadActivity : AppCompatActivity() {
                 state = state,
                 onScan = { scanFor = ScanFor.NETWORK; scan.launch(Unit) },
                 onCode = { vm.enterCode() },
+                onOptical = { withCamera { vm.startOpticalSend(sidePx) } },
               )
               Stage.ChooseReceive -> ChooseReceive(
                 state = state,
                 onQr = { vm.startReceive(code = false, withHotspot = false) },
                 onQrHotspot = { vm.startReceive(code = false, withHotspot = true) },
                 onCode = { vm.startReceive(code = true, withHotspot = false) },
+                onOptical = { withCamera { vm.startOpticalReceive(sidePx) } },
               )
               Stage.EnterCode -> EnterCode(onSend = { code, address -> vm.sendWithCode(code, address) })
               is Stage.Receiving -> Receiving(stage)
@@ -156,6 +187,7 @@ class PadActivity : AppCompatActivity() {
                 onMatch = { vm.deviceCodesMatch() },
                 onNoMatch = { vm.deviceCodesDiffer() },
               )
+              is Stage.Optical -> Unit // shown full screen above
               is Stage.Verify -> VerifyStage(
                 stage = stage,
                 peer = state.name,
@@ -233,7 +265,8 @@ private fun MainStage(
   }
 
   // A stopped copy cannot send RETIRE or a device copy; it still receives. Offer the new pad below.
-  if (pad.status == PadView.Status.ACTIVE && !pad.stopped) {
+  val active = pad.status == PadView.Status.ACTIVE
+  if (active && !pad.stopped) {
     LinkedDevicesSection(state, onGiveShare, onRevokeShare)
     var confirmRetire by remember { mutableStateOf(false) }
     OutlinedButton(onClick = { confirmRetire = true }) { Text(stringResource(VernamR.string.vernam_pad_retire_button)) }
@@ -246,12 +279,18 @@ private fun MainStage(
         dismissButton = { TextButton(onClick = { confirmRetire = false }) { Text(stringResource(android.R.string.cancel)) } }
       )
     }
-    return
   }
 
-  // No live pad: make one.
-  Heading(stringResource(VernamR.string.vernam_pad_make_heading))
-  Body(stringResource(VernamR.string.vernam_pad_make_body))
+  if (active) {
+    // A new pad between the same two phones: the transfer re-pairs with the current pad (SPEC-v0 5.14).
+    Heading(stringResource(VernamR.string.vernam_pad_topup_heading))
+    Body(stringResource(VernamR.string.vernam_pad_topup_body))
+    Body(stringResource(VernamR.string.vernam_xfer_repair_note))
+  } else {
+    // No live pad: make one.
+    Heading(stringResource(VernamR.string.vernam_pad_make_heading))
+    Body(stringResource(VernamR.string.vernam_pad_make_body))
+  }
   val src = state.source
   if (src == null) {
     Button(onClick = onCamera, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_pad_make_camera)) }
@@ -323,40 +362,52 @@ private fun BudgetCard(title: String, d: PadBudgets.Direction) {
 }
 
 @Composable
-private fun ChooseSend(state: PadViewModel.UiState, onScan: () -> Unit, onCode: () -> Unit) {
+private fun ChooseSend(state: PadViewModel.UiState, onScan: () -> Unit, onCode: () -> Unit, onOptical: () -> Unit) {
   Heading(stringResource(VernamR.string.vernam_xfer_send_heading))
   Body(stringResource(VernamR.string.vernam_xfer_local_only))
-  WiredNote(state)
+  CableNote()
+  RepairNote(state)
   Body(stringResource(VernamR.string.vernam_xfer_send_first))
   Button(onClick = onScan, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_scan)) }
   OutlinedButton(onClick = onCode, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_code)) }
   Body(stringResource(VernamR.string.vernam_xfer_code_warning))
+  OutlinedButton(onClick = onOptical, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_send_optical)) }
+  OpticalNote(state)
 }
 
 @Composable
-private fun ChooseReceive(state: PadViewModel.UiState, onQr: () -> Unit, onQrHotspot: () -> Unit, onCode: () -> Unit) {
+private fun ChooseReceive(state: PadViewModel.UiState, onQr: () -> Unit, onQrHotspot: () -> Unit, onCode: () -> Unit, onOptical: () -> Unit) {
   Heading(stringResource(VernamR.string.vernam_xfer_receive_heading))
   Body(stringResource(VernamR.string.vernam_xfer_local_only))
-  WiredNote(state)
+  CableNote()
+  RepairNote(state)
   Button(onClick = onQr, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_qr)) }
   OutlinedButton(onClick = onQrHotspot, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_qr_hotspot)) }
   OutlinedButton(onClick = onCode, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_code)) }
   Body(stringResource(VernamR.string.vernam_xfer_code_warning))
+  OutlinedButton(onClick = onOptical, modifier = Modifier.fillMaxWidth()) { Text(stringResource(VernamR.string.vernam_xfer_receive_optical)) }
+  OpticalNote(state)
 }
 
-/** "Wired" when a cable link is up, and the airplane-mode hint while airplane mode is off (SPEC-v0 5.12). */
+/**
+ * How to use a cable. There is no "Wired" label (SPEC-v0 5.12): a wired claim in the UI waits for a
+ * test on real devices, so the cable state ([PadViewModel.UiState.wired]) is not shown.
+ */
 @Composable
-private fun WiredNote(state: PadViewModel.UiState) {
-  if (!state.wired) {
-    Body(stringResource(VernamR.string.vernam_xfer_cable_how))
-    return
-  }
-  WiredLabel()
-  if (!state.airplaneMode) Body(stringResource(VernamR.string.vernam_xfer_airplane_hint))
+private fun CableNote() = Body(stringResource(VernamR.string.vernam_xfer_cable_how))
+
+/** With a live pad, every transfer re-pairs with it (SPEC-v0 5.14). */
+@Composable
+private fun RepairNote(state: PadViewModel.UiState) {
+  if (state.pad.status == PadView.Status.ACTIVE) Body(stringResource(VernamR.string.vernam_xfer_repair_note))
 }
 
+/** The SPEC-v0 5.13 label: not quantum-safe if the sender's screen was recorded, unless the transfer re-pairs (5.14). */
 @Composable
-private fun WiredLabel() = Text(stringResource(VernamR.string.vernam_xfer_wired), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+private fun OpticalNote(state: PadViewModel.UiState) {
+  val repair = state.pad.status == PadView.Status.ACTIVE
+  Body(stringResource(if (repair) VernamR.string.vernam_xfer_optical_warning_repair else VernamR.string.vernam_xfer_optical_warning))
+}
 
 @Composable
 private fun QrBox(text: String) {
@@ -374,7 +425,6 @@ private fun QrBox(text: String) {
 
 @Composable
 private fun Receiving(stage: Stage.Receiving) {
-  if (stage.wired) WiredLabel()
   if (stage.qrText != null) {
     Heading(stringResource(VernamR.string.vernam_xfer_scan_this))
     QrBox(stage.qrText)
@@ -418,7 +468,6 @@ private fun ProgressStage(stage: Stage.Progress, onCancel: () -> Unit) {
 
 @Composable
 private fun VerifyStage(stage: Stage.Verify, peer: String, onMatch: () -> Unit, onNoMatch: () -> Unit) {
-  if (stage.wired) Body(stringResource(VernamR.string.vernam_xfer_went_wired))
   Heading(stringResource(VernamR.string.vernam_verify_compare, peer))
   Body(stringResource(VernamR.string.vernam_verify_how))
   Card(modifier = Modifier.fillMaxWidth()) {
