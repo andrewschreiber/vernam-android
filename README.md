@@ -8,7 +8,7 @@ Build notes, the push design and open items: [VERNAM.md](VERNAM.md).
 (https://github.com/signalapp/Signal-Android), forked at tag `v8.37.3`. It was changed by the
 Vernam project starting on 2026-12-09 (GNU AGPLv3, section 5a). Every change to an upstream
 file is marked `VERNAM:`; the one-time-pad code is in the `vernam/` module and
-`app/src/main/java/im/vernam/`.
+`app/src/main/java/chat/vernam/`.
 
 **Not affiliated.** Vernam is not affiliated with, endorsed by, or supported by Signal Messenger,
 LLC or the Signal Foundation. "Signal" is a trademark of Signal Messenger, LLC. Do not report

@@ -30,7 +30,7 @@ reference: `vernam/README.md`.
 All of it compiles and the module's unit tests pass (section 6). None of it ran on a device.
 
 - **`:vernam` module** (45 files, byte copies except comments): the generated UniFFI bindings
-  (`im/vernam/ffi/vernam_ffi.kt`, core `6aa0ac7` since 2026-12-09: local-only pad transfer and wire version 2, section 3c; before that `e8ea55a`, the push contract, section 4; ported at `d42d5e6`), `KeystoreKeyVault` and the counters,
+  (`chat/vernam/ffi/vernam_ffi.kt`, package `chat.vernam.ffi`, core `a352b55` since 2026-12-10: the package prefix im.vernam -> chat.vernam and the optical transfer objects, not used by the app yet; before that core `6aa0ac7` since 2026-12-09: local-only pad transfer and wire version 2, section 3c; before that `e8ea55a`, the push contract, section 4; ported at `d42d5e6`), `KeystoreKeyVault` and the counters,
   `VernamStorage` (`no_backup/vernam`), the carrier mapping (`VernamCarrier`, DataMessage field
   22094 and the `application/vnd.vernam.otp` file carrier), the pad-to-chat binding and linked
   shares, pad budgets and dirs, transfer helpers (QR, code, hotspot; the courier was removed on
@@ -39,11 +39,11 @@ All of it compiles and the module's unit tests pass (section 6). None of it ran 
   launcher icon, UI strings (English), and the unit tests.
 - **Build wiring:** `include(":vernam")`, `implementation(project(":vernam"))`, JNA `5.18.1@aar`
   with its checksum in `gradle/verification-metadata.xml`, `vernam/scripts/sync-ffi.sh` and the
-  `FFI_REV` pin (`6aa0ac7f6ce9bdccdd4643d4be2f0eb2acc1555a`), and the `preBuild` checks:
+  `FFI_REV` pin (`a352b55725c4c0fd165b6e57288a2a90126a51b8`), and the `preBuild` checks:
   `checkVernamNative` (the `.so` files exist and were built at the pin), `checkVernamHooks` (the
   `VERNAM:` hook lines in upstream files, 62 entries with the push hooks) and the new
   `checkVernamNoSignalFcm` (section 4).
-- **App glue** `app/src/main/java/im/vernam/` (byte copies except comments): send
+- **App glue** `app/src/main/java/chat/vernam/` (byte copies except comments): send
   (`VernamOutgoing`, `VernamAttachmentChoice`, `VernamMediaRoute`), receive (`VernamInbox`),
   pad files (`VernamFiles`), the pad text store (`VernamTexts`, `VernamMessageDatabase`, SQLCipher
   keyed by Signal's `DatabaseSecretProvider`), automatic controls (`VernamControls`,
@@ -68,13 +68,13 @@ All of it compiles and the module's unit tests pass (section 6). None of it ran 
 
 | Molly fork | Here | Why |
 |---|---|---|
-| Molly's UnifiedPush + MollySocket (`im/molly/unifiedpush/*`, `UnifiedPushRefreshJob`, `UnifiedPushValues`), Vernam push setup screen (`VernamPushSetupActivity`), hooks in `NotificationsSettingsEntry` and `UnifiedPushSettingsFragment` | Ported onto the core's `PushMachine` (section 4): `im/vernam/push/*` in the app and `:vernam`, one settings row, six hooks | The decisions (when to register, link, relink, clean up) live once in the Rust core for iOS and Android (research 15). Kotlin keeps the transport, the device link, the token sources and the UI. |
+| Molly's UnifiedPush + MollySocket (`im/molly/unifiedpush/*`, `UnifiedPushRefreshJob`, `UnifiedPushValues`), Vernam push setup screen (`VernamPushSetupActivity`), hooks in `NotificationsSettingsEntry` and `UnifiedPushSettingsFragment` | Ported onto the core's `PushMachine` (section 4): `chat/vernam/push/*` in the app and `:vernam`, one settings row, six hooks | The decisions (when to register, link, relink, clean up) live once in the Rust core for iOS and Android (research 15). Kotlin keeps the transport, the device link, the token sources and the UI. |
 | `VernamFcmPolicy`: FCM opt-in | `VernamFcmPolicy`: Signal's FCM sender never. Hooks in `FcmUtil.getToken`, `ApplicationContext.initializeFcmCheck`, `FcmRefreshJob.onRun`. Vernam's own sender only in the `fcm` flavor, through the push-gateway | Upstream's FCM is Signal's own Firebase sender (section 4). |
 | Molly's encrypted-database passphrase (the "locked" app state) | Nothing to replace | Upstream has no passphrase lock. The Vernam code only catches "database not ready" and retries; the comments now say that. `KeyCachingService.isLocked(context)` is upstream's screen-lock state, and the notification hook uses it as before. |
 | `VernamMessageDatabase` keyed by "Molly's database secret" | Same class, same call, `org.signal.storage.database.DatabaseSecretProvider` | Upstream has the identical API at the identical path. |
 | Rebrand overlay for "Molly" plus a short list of "Signal = this app" strings | Overlay for "Signal = this app" strings in every locale, from Molly's `mollyify="true"` list (227 names, `vernam/scripts/app-self-strings.txt`); `app_name` = Vernam | Upstream says "Signal" for both the app and the service; Molly already sorted which is which for this exact base. |
 | `website`/`store` flavors, `prodStoreDebug` | `github`/`website`/`play`/`nightly` flavors, **`githubProdDebug`** | Upstream's flavors. `github` has no updater and no Play billing. |
-| `basePackageId=im.vernam.android` in `app/gradle.properties` | `applicationId = "im.vernam.android"` in `app/build.gradle.kts` | Same id; upstream has no such property. `namespace` stays `org.thoughtcrime.securesms`. |
+| `basePackageId=im.vernam.android` in `app/gradle.properties` | `applicationId = "chat.vernam.android"` in `app/build.gradle.kts` (changed 2026-12-10: prefix im.vernam -> chat.vernam; the Kotlin packages and the `:vernam` namespace moved with it) | Same id until 2026-12-10, when Andrew chose the `chat.vernam` prefix (it reverses the domain `vernam.chat`); upstream has no such property. `namespace` stays `org.thoughtcrime.securesms`. |
 | Molly minSdk 27 | **minSdk 27** (upstream 23), in `gradle/libs.versions.toml` | The Vernam code and `libvernam_ffi.so` (built for API 27) were written for 27. Decision D4. |
 | Molly `licensee` allow-list entry for JNA | none | Upstream has no `licensee` plugin. |
 | Help legal line "Vernam is based on Molly and Signal." | "Vernam is a modified version of Signal for Android. It is not affiliated with Signal Messenger, LLC." | AGPL section 5a and the not-affiliated notice. |
@@ -131,7 +131,7 @@ manifest placeholder (Maps), flip the switch, and change the hook line; `check-r
 `SignalGifKeyboardRepository`, which is never reached with GIF search off.
 
 New in this fork (no Molly equivalent): donations off, MobileCoin payments off
-(`im.vernam.VernamFeatures`), the debuglogs.org upload off, the upstream GitHub workflows moved to
+(`chat.vernam.VernamFeatures`), the debuglogs.org upload off, the upstream GitHub workflows moved to
 `.github/workflows-upstream-disabled/` (all six: two need Signal's secrets, the others act on
 Signal's repository or issues), `FUNDING.yml` deleted, the website updater off, release signing
 from a properties file (section 5), and `README.md`, `LEGAL.md`, `SECURITY.md`.
@@ -146,7 +146,7 @@ flag comes back. Users who lose a phone lose their history unless they use a loc
 the site must say so. I did not run this on a device.
 
 **User agent:** `StandardUserAgentInterceptor.USER_AGENT` is `Signal-Android/<upstream version>
-Android/<sdk> Vernam/<version>` (`im.vernam.VernamUserAgent`, marker `Vernam/0.1.0`, a constant in
+Android/<sdk> Vernam/<version>` (`chat.vernam.VernamUserAgent`, marker `Vernam/0.1.0`, a constant in
 that object, to be raised with a Vernam release). It still matches the server pattern
 `^Signal-(Android|Desktop|iOS)/([^ ]+)( (.+))?$` (unit test `VernamUserAgentTest`). The libsignal
 `Network` object takes the same string. I did not test it against Signal's servers; test the
@@ -271,7 +271,7 @@ cp <Vernam's google-services.json> app/src/fcm/google-services.json     # gitign
 Add `-PvernamPushGatewayUrl=https://<gateway>` until `push.vernam.chat` is live (the gateway must hold
 that project's service account). Without values, `preFcm*Build` fails in `checkVernamFcmConfig` with
 the three ways above; with Signal's sender it fails too. The client in the file must be for
-`im.vernam.android`.
+`chat.vernam.android`.
 
 ```sh
 # 1. Native library at the pinned core (once per pin; outputs are gitignored)
@@ -319,7 +319,7 @@ upload, publish or install verb. **No release key exists and none was created.**
    not match `vernam/FFI_REV`), then `node vernam/scripts/release.mjs build`. It runs
    `check-rebrand.sh`, then `:Signal-Android:assembleGithubProdRelease` through
    `~/git/vernam/scripts/heavy.sh` with `--max-workers=4`, then inspects every APK: named `Vernam-*`,
-   application id `im.vernam.android`, label Vernam, not debuggable, no Maps key or Firebase id, has
+   application id `chat.vernam.android`, label Vernam, not debuggable, no Maps key or Firebase id, has
    `libvernam_ffi.so` and JNA, not signed with a debug key, versionCode above 178602, signed by the
    recorded signer (the first kept build records its SHA-256 in `release-cert.sha256`).
 4. **Kept build:** `<state>/builds/<versionCode>-<sha7>/` has the APKs, `mapping.txt` (to read a stack
@@ -353,6 +353,8 @@ Logs are in the session scratchpad, not in git.
 | `:Signal-Android:assembleFcmProdDebug` with a dummy `google-services.json` from the session scratchpad (never in the repo) and `-PvernamPushGatewayUrl=https://gateway.example.org` | `BUILD SUCCESSFUL in 3m 42s`. The APK has `VernamFcm`, `VernamFcmInit` and the init provider. Without values, `preFcmProdDebugBuild` fails with the "no Firebase configuration" message; with Signal's sender `312334754206`, `checkVernamFcmConfig` fails. |
 | Local-only transfer, 2026-12-09: `sync-ffi.sh --update` to core `6aa0ac7` | Exit 0. The bindings only add (address policy, `TransferRoute`, `PendingPad.route()`, `linkLocalScopes`, `NotLocal`); nothing was removed. `libvernam_ffi.so`: arm64-v8a 2,359,400 bytes, armeabi-v7a 1,790,264, x86_64 2,502,888. |
 | `:vernam:testDebugUnitTest :Signal-Android:assembleGithubProdDebug` (the courier removal, local-only, wired and `FLAG_SECURE` changes, before their commits; same tree as `9c7ec2cec5`) | `BUILD SUCCESSFUL in 1m 16s`. `checkVernamNative`, `checkVernamHooks` and `checkVernamNoSignalFcm` passed. `:vernam`: 27 tests in 11 classes, 0 failures, 0 errors, 0 skipped (new `LocalNetTest`, 3). APKs built (arm64-v8a, armeabi-v7a, x86_64, universal). `check-rebrand.sh`: `rebrand: ok`. Only this final tree was built, not each commit. |
+| Prefix change, 2026-12-10 (changed 2026-12-10: prefix im.vernam -> chat.vernam; the rows above record the old id `im.vernam.android`): `sync-ffi.sh --update` to core `a352b55` | Exit 0. The bindings move to package `chat.vernam.ffi` and only add the optical transfer objects (`OpticalSender`, `OpticalReceiver` and their records); nothing was removed. `libvernam_ffi.so`: arm64-v8a 2,570,048 bytes, armeabi-v7a 1,950,536, x86_64 2,751,552. |
+| `:vernam:testDebugUnitTest :Signal-Android:assembleGithubProdDebug`, `--max-workers=3` (commit `085c337efe`) | `BUILD SUCCESSFUL in 2m 20s` (729 tasks, 49 executed). `checkVernamNative`, `checkVernamHooks` and `checkVernamNoSignalFcm` passed. `:vernam`: 27 tests in 11 classes, 0 failures, 0 errors, 0 skipped. `check-rebrand.sh`: `rebrand: ok`. arm64-v8a APK (`aapt2 dump badging`): package `chat.vernam.android`, label `Vernam`, versionCode 178601, has `libvernam_ffi.so`, `libjnidispatch.so` and `libsignal_jni.so`. |
 
 Outputs: `app/build/outputs/apk/githubProd/debug/Vernam-github-prod-<abi>-debug-8.37.3.apk`
 (arm64-v8a, armeabi-v7a, x86_64 and universal; the rename task replaces the Gradle project name
@@ -397,7 +399,7 @@ release build (no key; the pipeline ran once with a throwaway key, above).
 - **O7. Upstream tracking:** a job that tries the next upstream merge and reports hook conflicts.
 - **O8. Google keys (done, section 3b):** Signal's Maps, Giphy and Stripe keys are removed; GIF
   search and the location picker are off. Open: whether Vernam wants its own Giphy and Maps keys
-  (each needs an account and a key restricted to `im.vernam.android`), and what a received location
+  (each needs an account and a key restricted to `chat.vernam.android`), and what a received location
   message shows on a device.
 
 - **O9. Pad transfer on hardware (code done 2026-12-09, section 3c; not run):** (a) a Wi-Fi and a

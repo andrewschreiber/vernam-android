@@ -9,7 +9,7 @@ Vernam for Android is a modified version of Signal for Android
 - Modified by the Vernam project, starting on 2026-12-09. The changes are the commits on the
   `vernam` branch after that tag. Each change to an upstream file carries a `VERNAM:` marker.
 - Main changes: the one-time-pad layer (the `vernam/` Gradle module and
-  `app/src/main/java/im/vernam/`), a separate application id (`im.vernam.android`) and name,
+  `app/src/main/java/chat/vernam/`), a separate application id (`chat.vernam.android`; changed 2026-12-10: prefix im.vernam -> chat.vernam) and name,
   no use of Signal's Firebase Cloud Messaging sender (push goes through MollySocket, to a
   UnifiedPush distributor or, in the `fcm` build only, Vernam's own Firebase project), no debug-log
   upload, and no donations or MobileCoin payments.
