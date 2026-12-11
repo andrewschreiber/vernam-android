@@ -35,7 +35,7 @@ All of it compiles and the module's unit tests pass (section 6). None of it ran 
   22094 and the `application/vnd.vernam.otp` file carrier), the pad-to-chat binding and linked
   shares, pad budgets and dirs, transfer helpers (QR, code, hotspot; the courier was removed on
   2026-12-09, section 3c), the RAW camera
-  entropy hub, the push consent text and its contract test, the backup-exclusion rules, the
+  entropy hub, the backup-exclusion rules, the
   launcher icon, UI strings (English), and the unit tests.
 - **Build wiring:** `include(":vernam")`, `implementation(project(":vernam"))`, JNA `5.18.1@aar`
   with its checksum in `gradle/verification-metadata.xml`, `vernam/scripts/sync-ffi.sh` and the
@@ -189,7 +189,7 @@ It compiles and its unit tests pass. Nothing ran on a phone, and no Vernam serve
 Design: `~/git/vernam/docs/research/15-push-architecture-2026-12-09.md`.
 
 ```
-Signal server <-wss- MollySocket (the user's own, or molly.vernam.chat later)
+Signal server <-wss- MollySocket (the user's own; Vernam runs no hosted one, 2026-12-11)
    --POST endpoint--> push-gateway (push.vernam.chat) --> FCM, Vernam's own sender   (fcm flavor)
                  \--> the user's UnifiedPush distributor (ntfy, Sunup)                (every flavor)
 Phone wakes -> upstream's fetch (FcmFetchManager) over its own websocket -> notification.
@@ -202,10 +202,10 @@ No push, or push not healthy -> upstream's websocket foreground service, as befo
 |---|---|
 | Every request and parser: MollySocket `/discover` and `POST /`, gateway `POST /v1/register` and `DELETE`, `mollysocket://link`, URL and VAPID checks, `is_hosted` | `VernamPushTransport`: OkHttp sends the core's `PushRequest` (no redirects, no cookies, no cache, 64 KB answer cap) |
 | `PushMachine`: when to register, link, relink after `forbidden`, post the connection, clean up replaced registrations and devices; the 24 h re-check; `Disable` | `PushDriver` (`:vernam`): the loop that feeds outcomes back and saves `stateJson()` after every `handle`, before acting |
-| The consent text (`hosted_consent_text()`, `deploy/hosted/CONSENT.md`) | `VernamMollySocketLinker`: the libsignal linked device (port of Molly's `createDevice`, `fetchesMessages = true`, no push token, name "MollySocket") and its removal |
+| | `VernamMollySocketLinker`: the libsignal linked device (port of Molly's `createDevice`, `fetchesMessages = true`, no push token, name "MollySocket") and its removal |
 | The state's shape (`PushState`, JSON) | `VernamPushStore`: the state JSON, the settings and the UnifiedPush endpoint in a `vernam_kv` table of `VernamMessageDatabase` (SQLCipher, Signal's database secret, `no_backup/vernam`: not in Signal backups, exports, device transfer or Android auto backup) |
 | | Token sources: `VernamUnifiedPushReceiver` (connector 3.3.6) and `VernamFcm` (fcm flavor); `VernamPushManager` picks one, runs the machine on one thread, and starts or stops the websocket service |
-| | `VernamPushSettingsActivity` (Settings, Notifications, Push server) and the consent screen, which shows the bundled copy of CONSENT.md (`VernamPushContractTest` checks it byte for byte against the core checkout) |
+| | `VernamPushSettingsActivity` (Settings, Notifications, Push server): no push, or the user's own MollySocket |
 
 **Delivery order** (`VernamPushManager.resolveProvider`): "Automatic" uses Vernam's FCM sender when the
 build is `fcm`, Play Services is present and a push-gateway is live; otherwise a UnifiedPush
@@ -229,10 +229,17 @@ Vernam FCM token goes only to the push-gateway. The account keeps `fetchesMessag
 message posts its own. MollySocket pushes only for urgent envelopes, so a wake almost always ends in a
 message notification. I did not measure FCM's deprioritisation on a device.
 
-**Hosted push is off.** `VernamPush.HOSTED_SERVERS_LIVE = false`: `https://molly.vernam.chat` and
-`https://push.vernam.chat` do not exist yet. While false, the hosted option is hidden, any spelling of
-the hosted host is refused, and FCM works only in a build with `-PvernamPushGatewayUrl=<own gateway>`.
-`HOSTED_VAPID_PUBLIC_KEY` is empty (TODO(andrew), needed for UnifiedPush with the hosted server).
+**No hosted MollySocket (Andrew, 2026-12-11).** Vernam does not offer one. It would hold every
+user's Signal linked-device credentials (a linked device can delete the account, change the recovery
+key and remove the registration lock), and Cloudflare ends TLS for Vernam's hosts, so it would see
+them too. The hosted option, its consent screen (`ConsentDocument`, the bundled CONSENT.md copy and
+`VernamPushContractTest`), `HOSTED_MOLLYSOCKET_URL` and `HOSTED_VAPID_PUBLIC_KEY` were removed. The
+user's own MollySocket stays, with FCM or UnifiedPush. A stored `push.mode` of `HOSTED` reads as off.
+The core's `PushTarget.hosted` stays in the FFI and is always `false` here.
+
+**The push-gateway is not live yet.** `VernamPush.GATEWAY_LIVE = false` (was `HOSTED_SERVERS_LIVE`):
+`https://push.vernam.chat` runs dry-run with no Firebase key. While false, FCM works only in a build
+with `-PvernamPushGatewayUrl=<own gateway>`.
 
 **Hooks** (all in `checkVernamHooks`): `ApplicationContext` (run at start), `SettingsValues` (fallback),
 `FcmReceiveService` (two: a wake, a new token), `NotificationsSettingsScreen` (the settings row,
@@ -368,7 +375,7 @@ release build (no key; the pipeline ran once with a throwaway key, above).
 ## 7. Open items (in order)
 
 - **O1. Push (code done 2026-12-09, section 4; not run):** MollySocket client on the core's
-  `PushMachine`, UnifiedPush, the `fcm` flavor, the settings and consent screen. Left: (a) a run on
+  `PushMachine`, UnifiedPush, the `fcm` flavor, the settings screen. Left: (a) a run on
   the moto g against a self-hosted MollySocket with ntfy or Sunup, and the websocket fallback when
   MollySocket stops; (b) Vernam's Firebase project and the push-gateway deploy (Andrew; research 15,
   section 10), then an `fcm` run in Doze; (c) the "no wake for a long time" fallback; (d) a
@@ -376,7 +383,7 @@ release build (no key; the pipeline ran once with a throwaway key, above).
   F-Droid build without the Firebase library (stubs for upstream's `FcmReceiveService` and
   `FcmUtil`); (f) `release.mjs` builds only `github`, not `fcm`; (g) a QR scanner for MollySocket
   links (the URL field takes a pasted `mollysocket://` link instead); (h) turn on
-  `HOSTED_SERVERS_LIVE` and set `HOSTED_VAPID_PUBLIC_KEY` after the production deploy.
+  `GATEWAY_LIVE` once the gateway's FCM key works.
 - **O2. Device run:** nothing ran on a phone or an emulator. Register, bind a pad, send and
   receive a pad text and a pad file between this build and the Molly build or iOS.
 - **O3. Rebrand depth (mostly done, section 3a):** guard script, channel name, status-bar and logo
@@ -420,14 +427,14 @@ the numbers D1 to D7 below are this file's own, doc 16 numbers differ):
   before the first push.
 - **D2. Push:** research 15's direction (Andrew, 2026-12-09): one push stack for iOS and Android,
   the client contract in the Rust core. Ported (O1). Still Andrew's: the Firebase project, the
-  hosting, and hosted push on or off at launch (research 15, section 10).
+  hosting (research 15, section 10). Hosted MollySocket: no (Andrew, 2026-12-11; section 4).
 - **D3. The Molly fork: frozen** (doc 16 section 6, 2026-12-09). `~/git/vernam-android` has a FROZEN
   note, its push URL is `no_push`. It is archived (tag `molly-final`, kept local) after O1 and O2.
 - **D4. minSdk 27: kept** (doc 16 section 5; upstream is 23). Drops Android 6.0-7.1, about 0.7% of
   devices; the native library is built for API 27.
 - **D5. URLs and addresses:** vernam.chat since 2026-12-09 (support@, security@, https://vernam.chat;
-  O4 lists what is still a placeholder). The hosted hosts are `molly.vernam.chat` and
-  `push.vernam.chat`, behind `HOSTED_SERVERS_LIVE = false`; the hosted VAPID key stays `TODO(andrew)`.
+  O4 lists what is still a placeholder). The hosted push-gateway is `push.vernam.chat`, behind
+  `GATEWAY_LIVE = false`. There is no hosted MollySocket (2026-12-11).
 - **D6. Release key:** doc 16 section 8: one self-made key (RSA 4096, PKCS12) for every channel, two
   offline encrypted copies, package and key registered with Google's developer verification. Andrew
   still has to make and hold the key.

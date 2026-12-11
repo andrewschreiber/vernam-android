@@ -7,8 +7,6 @@
     <string name="vernam_push_off_summary">Vernam keeps its own connection open, with a permanent notification. Uses more battery.</string>
     <string name="vernam_push_own_server">Use my own server</string>
     <string name="vernam_push_own_server_summary">Recommended. You, or someone you trust, runs MollySocket.</string>
-    <string name="vernam_push_hosted">Vernam hosted push</string>
-    <string name="vernam_push_hosted_summary">We run MollySocket for you. Read what that allows before you turn it on.</string>
     <string name="vernam_push_url">MollySocket URL or link</string>
     <string name="vernam_push_url_hint">https://molly.example.org</string>
     <string name="vernam_push_vapid">VAPID public key</string>
@@ -22,12 +20,10 @@
     <string name="vernam_push_save">Save</string>
     <string name="vernam_push_check_now">Check now</string>
     <string name="vernam_push_setup_guide">Self-host setup guide</string>
-    <string name="vernam_push_continue">Continue</string>
     <string name="vernam_push_error_bad_url">Enter a full URL, for example https://molly.example.org</string>
     <string name="vernam_push_error_not_https">The URL must start with https://</string>
     <string name="vernam_push_error_bad_vapid">The VAPID public key has 87 characters (letters, digits, - and _)</string>
     <string name="vernam_push_error_air_gapped">Air-gapped MollySocket links are not supported. Use a link with type=webserver.</string>
-    <string name="vernam_push_hosted_unavailable">Hosted push is not available in this build yet.</string>
     <string name="vernam_push_status">Status</string>
     <string name="vernam_push_status_off">Off. Vernam keeps its own connection open.</string>
     <string name="vernam_push_status_running">Checking the server…</string>

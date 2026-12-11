@@ -4,20 +4,19 @@ import chat.vernam.ffi.MollySocketLink
 import chat.vernam.ffi.PushInputException
 import chat.vernam.ffi.mollysocketLink
 import chat.vernam.ffi.parseMollysocketLink
-import chat.vernam.ffi.pushIsHosted
 import chat.vernam.ffi.pushParseServerUrl
 
 /**
  * Push configuration for Android (SPEC-v0 section 6; `~/git/vernam/docs/research/15-push-architecture-2026-12-09.md`).
  *
- * The push contract itself (every request, every parser, the state machine, the consent text) is
+ * The push contract itself (every request, every parser, the state machine) is
  * in the Vernam core (`crates/vernam-push`, through `vernam-ffi`: [chat.vernam.ffi.PushMachine] and
  * the free functions). This object holds only the Android constants and thin wrappers that turn
  * the core's errors into [InputError].
  *
- * Two server modes, both making the same MollySocket linked device (`fetchesMessages = true`):
- * 1. **Own server (default):** the user's MollySocket URL and VAPID public key.
- * 2. **Hosted (opt-in):** [HOSTED_MOLLYSOCKET_URL], only after the user accepts [ConsentDocument].
+ * One server mode: the user's own MollySocket URL and VAPID public key. Vernam runs no hosted
+ * MollySocket (Andrew, 2026-12-11): it would hold every user's Signal linked-device credentials,
+ * and Cloudflare, which ends TLS for Vernam's hosts, would see them too.
  *
  * Three wake paths: Vernam's own FCM sender through the push-gateway (the `fcm` flavor only), a
  * UnifiedPush distributor (every flavor), or none (the websocket foreground service).
@@ -25,23 +24,15 @@ import chat.vernam.ffi.pushParseServerUrl
 object VernamPush {
 
   /**
-   * Off until Vernam runs its servers. `molly.vernam.chat` (hosted MollySocket) and
-   * `push.vernam.chat` (push-gateway, the only sender for Vernam's FCM project) do not exist yet
-   * (research 15, section 10). While false, the app hides the hosted option and offers FCM only
-   * in a build that names its own gateway (`-PvernamPushGatewayUrl`). TODO(andrew): set true
-   * after the production deploy (research 15, section 8 step 9).
+   * Off until Vernam's push-gateway sends real pushes. `push.vernam.chat` (the only sender for
+   * Vernam's FCM project) runs dry-run since 2026-12-10, with no Firebase key yet. While false,
+   * the app offers FCM only in a build that names its own gateway (`-PvernamPushGatewayUrl`).
+   * TODO(andrew): set true once the FCM key works (`~/git/vernam/deploy/cloudflare/README.md`).
    */
-  const val HOSTED_SERVERS_LIVE = false
-
-  const val HOSTED_MOLLYSOCKET_URL = "https://molly.vernam.chat"
+  const val GATEWAY_LIVE = false
 
   /** The push-gateway that holds the service account of Vernam's Firebase project. */
   const val DEFAULT_GATEWAY_URL = "https://push.vernam.chat"
-
-  // TODO(andrew): the VAPID public key that matches the hosted MOLLY_VAPID_PRIVKEY
-  // (`mollysocket vapid test <endpoint>` prints `k=<key>`). UnifiedPush with the hosted server
-  // needs it; FCM does not.
-  const val HOSTED_VAPID_PUBLIC_KEY = ""
 
   // TODO(andrew): the Vernam source repo is not public yet. Point this at the published copy of
   // deploy/self-host/README.md.
@@ -80,16 +71,6 @@ object VernamPush {
       ParseResult.Error(e.toInputError())
     }
   }
-
-  /** The hosted server, or null while it is off or not configured. */
-  fun hostedServer(): Server? {
-    if (!HOSTED_SERVERS_LIVE) return null
-    return Server(HOSTED_MOLLYSOCKET_URL, HOSTED_VAPID_PUBLIC_KEY)
-  }
-
-  /** Any spelling of the hosted MollySocket's host counts as hosted (core `is_hosted`). */
-  fun isHosted(mollySocketUrl: String?): Boolean =
-    mollySocketUrl != null && pushIsHosted(mollySocketUrl, HOSTED_MOLLYSOCKET_URL)
 
   private fun PushInputException.toInputError(): InputError = when (this) {
     is PushInputException.BadUrl -> InputError.BAD_URL

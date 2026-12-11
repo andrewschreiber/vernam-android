@@ -59,9 +59,6 @@ object VernamPushManager {
     /** Firebase gave no token. */
     NO_FCM_TOKEN,
 
-    /** Hosted push is chosen but not available in this build. */
-    HOSTED_UNAVAILABLE,
-
     /** The Signal account is not registered on this phone yet. */
     NOT_REGISTERED,
   }
@@ -170,14 +167,10 @@ object VernamPushManager {
     }
   }
 
-  /** The settings screen saved [settings]; [hostedConsent] is true when the user just accepted the consent text. */
-  fun apply(settings: VernamPushStore.Settings, hostedConsent: Boolean) {
+  /** The settings screen saved [settings]. */
+  fun apply(settings: VernamPushStore.Settings) {
     executor.execute {
       store.settings = settings
-      if (hostedConsent) {
-        machine().recordHostedConsent(nowSecs())
-        store.stateJson = machine().stateJson()
-      }
       runRefresh(explicit = true)
     }
   }
@@ -229,13 +222,11 @@ object VernamPushManager {
       return
     }
 
-    val server = when (settings.mode) {
-      VernamPushStore.Mode.HOSTED -> VernamPush.hostedServer()
-      else -> settings.mollySocketUrl?.let { VernamPush.Server(it, settings.vapid.orEmpty()) }
-    }
+    // OWN with no URL cannot happen from the settings screen; treat it as not set up.
+    val server = settings.mollySocketUrl?.let { VernamPush.Server(it, settings.vapid.orEmpty()) }
     if (server == null) {
       setActive(false)
-      publish(running = false, provider = null, note = Note.HOSTED_UNAVAILABLE)
+      publish(running = false, provider = null, note = null)
       return
     }
 
@@ -248,7 +239,8 @@ object VernamPushManager {
       is Resolved.Ready -> {
         if (resolved.kind != ProviderKind.UNIFIED_PUSH) unregisterUnifiedPush()
         val target = PushTarget(
-          hosted = settings.mode == VernamPushStore.Mode.HOSTED,
+          // Always false: Vernam runs no hosted MollySocket (2026-12-11).
+          hosted = false,
           mollysocketUrl = server.url,
           gatewayUrl = resolved.gatewayUrl,
           provider = resolved.provider,
@@ -271,7 +263,7 @@ object VernamPushManager {
 
   private fun resolveProvider(settings: VernamPushStore.Settings, server: VernamPush.Server, explicit: Boolean): Resolved {
     val fcm = fcm
-    val fcmLive = fcm != null && (VernamPush.HOSTED_SERVERS_LIVE || fcm.gatewayUrl != VernamPush.DEFAULT_GATEWAY_URL)
+    val fcmLive = fcm != null && (VernamPush.GATEWAY_LIVE || fcm.gatewayUrl != VernamPush.DEFAULT_GATEWAY_URL)
     if (settings.provider == VernamPushStore.ProviderChoice.AUTO && fcm != null && fcmLive && fcm.isAvailable(app)) {
       val token = fcm.token(app) ?: return Resolved.NotReady(Note.NO_FCM_TOKEN)
       return Resolved.Ready(PushProvider.Fcm(token, BuildConfig.APPLICATION_ID), fcm.gatewayUrl, ProviderKind.FCM)

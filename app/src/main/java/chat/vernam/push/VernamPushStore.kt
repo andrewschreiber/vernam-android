@@ -15,7 +15,11 @@ import chat.vernam.chat.VernamMessageDatabase
  */
 class VernamPushStore(private val application: Application) {
 
-  enum class Mode { OFF, OWN, HOSTED }
+  /**
+   * No HOSTED: Vernam runs no hosted MollySocket (2026-12-11). A stored value that no longer
+   * parses reads as [OFF].
+   */
+  enum class Mode { OFF, OWN }
 
   /** AUTO: Vernam's FCM sender when this build and phone have it, else UnifiedPush, else none. */
   enum class ProviderChoice { AUTO, UNIFIED_PUSH }

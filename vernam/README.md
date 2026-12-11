@@ -115,9 +115,9 @@ Firebase project, which a fork with its own package id must not use. So:
   `ApplicationContext.initializeFcmCheck` and `FcmRefreshJob.onRun`: no token is ever fetched or sent.
 - Registration therefore stores `fcmEnabled = false`, the account reports `fetchesMessages = true`,
   and upstream keeps the websocket open in a foreground service (`IncomingMessageObserver`).
-- `VernamPush.kt`, `ConsentDocument.kt` and `assets/vernam/hosted-push-consent.md` (the hosted
-  MollySocket consent text and its contract test) stay in this module for the UnifiedPush +
-  MollySocket port, which is an open item (`../VERNAM.md`). The Molly fork's
+- `VernamPush.kt` stays in this module for the UnifiedPush + MollySocket port (`../VERNAM.md`).
+  The hosted-MollySocket consent text, `ConsentDocument.kt` and its contract test were removed on
+  2026-12-11: Vernam runs no hosted MollySocket. The Molly fork's
   `VernamPushSetupActivity` is not ported: it was a front end for Molly's UnifiedPush code.
 
 ## Carrier (SPEC-v0 section 3)
