@@ -23,7 +23,7 @@ import java.util.concurrent.ConcurrentHashMap
  * [padFor] keeps one open [VernamPad] per directory for the process: opening reads and checks the
  * state file, and the object is thread-safe. The core also takes an exclusive OS lock on the
  * directory (`pad.lock`) for the life of each open pad, so a second open of the same directory
- * fails at once ([isBusy]). Every open of a bound pad therefore goes through [padFor] (one open per
+ * fails at once (`PadException.PadBusy`). Every open of a bound pad therefore goes through [padFor] (one open per
  * directory, serialised per directory), and a pad opened elsewhere for a bound directory is handed
  * over with [adopt].
  */
@@ -42,14 +42,6 @@ object VernamChats {
 
   /** The stored reason of a pad that was busy (open in another handle). Retry later. */
   const val BUSY_REASON = "pad in use; retry"
-
-  /**
-   * True when [e], from `VernamPad.open` or `VernamPad.create`, means the directory is already
-   * open in another handle (the core's exclusive `pad.lock`). Not a broken pad: retry once that
-   * handle is closed. vernam-otp reports it as `Error::Io` with this text (vernam-otp `store.rs`).
-   */
-  @JvmStatic
-  fun isBusy(e: PadException): Boolean = e is PadException.Io && e.reason.contains("already open in another handle")
 
   /** What [padFor] found for a peer. */
   sealed interface PadState {
@@ -208,7 +200,9 @@ object VernamChats {
         val opened = try {
           VernamPad.open(dir.absolutePath, vault)
         } catch (e: PadException) {
-          if (isBusy(e)) {
+          // Open in another handle (the core's exclusive `pad.lock`): not a broken pad. Retry
+          // once that handle is closed.
+          if (e is PadException.PadBusy) {
             Log.w(TAG, "open failed: pad directory busy")
             return PadState.Unavailable(locked = false, reason = BUSY_REASON, busy = true)
           }

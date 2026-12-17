@@ -89,7 +89,7 @@ object PadDirs {
         if (vault.isDeviceLocked()) return
         // Open in another handle (a transfer this process still holds): not ours to remove. The
         // next call tries again.
-        if (VernamChats.isBusy(e)) {
+        if (e is PadException.PadBusy) {
           Log.w(TAG, "unconfirmed pad directory is busy; left for the next call")
           continue
         }
