@@ -215,7 +215,9 @@ object VernamInbox {
     val active = when (val state = VernamChats.padFor(app, aci)) {
       VernamChats.PadState.None -> return Opened.NoPad
       VernamChats.PadState.Retired -> return Opened.Failed("pad retired")
-      is VernamChats.PadState.Unavailable -> return if (state.locked) Opened.Locked else Opened.Failed(state.reason)
+      // A busy pad (open in another handle) waits like a locked one: the envelope stays PENDING
+      // and retryPending opens it at the next launch or unlock. It never fails the message.
+      is VernamChats.PadState.Unavailable -> return if (state.locked || state.busy) Opened.Locked else Opened.Failed(state.reason)
       is VernamChats.PadState.Active -> state
     }
     if (VernamChats.vault(app).isDeviceLocked()) return Opened.Locked

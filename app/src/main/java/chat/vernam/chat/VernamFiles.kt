@@ -356,7 +356,11 @@ object VernamFiles {
       VernamChats.PadState.None -> return finish(Status.NO_PAD, NO_PAD_BODY, null)
       VernamChats.PadState.Retired -> return finish(Status.FAILED, failedBody("pad retired"), "pad retired")
       is VernamChats.PadState.Unavailable ->
-        return if (state.locked) waitForUnlock(record) else finish(Status.FAILED, failedBody(state.reason), state.reason)
+        return when {
+          state.locked -> waitForUnlock(record)
+          state.busy -> retryLater(record) // open in another handle: not a broken pad
+          else -> finish(Status.FAILED, failedBody(state.reason), state.reason)
+        }
       is VernamChats.PadState.Active -> state
     }
     if (VernamChats.vault(app).isDeviceLocked()) return waitForUnlock(record)

@@ -21,7 +21,11 @@ import java.util.concurrent.ConcurrentHashMap
  * `PendingPad.confirm()`. Nothing unbinds: a retired pad stays bound ([PadState.Retired]).
  *
  * [padFor] keeps one open [VernamPad] per directory for the process: opening reads and checks the
- * state file, and the object is thread-safe.
+ * state file, and the object is thread-safe. The core also takes an exclusive OS lock on the
+ * directory (`pad.lock`) for the life of each open pad, so a second open of the same directory
+ * fails at once ([isBusy]). Every open of a bound pad therefore goes through [padFor] (one open per
+ * directory, serialised per directory), and a pad opened elsewhere for a bound directory is handed
+ * over with [adopt].
  */
 object VernamChats {
   private const val TAG = "VernamChats"
@@ -30,7 +34,22 @@ object VernamChats {
 
   @Volatile
   private var vaultInstance: KeystoreKeyVault? = null
+  /** Guarded by `this`. */
   private val openPads = HashMap<String, VernamPad>()
+
+  /** One lock object per pad directory: [padFor] opens a directory under its lock only. */
+  private val openLocks = ConcurrentHashMap<String, Any>()
+
+  /** The stored reason of a pad that was busy (open in another handle). Retry later. */
+  const val BUSY_REASON = "pad in use; retry"
+
+  /**
+   * True when [e], from `VernamPad.open` or `VernamPad.create`, means the directory is already
+   * open in another handle (the core's exclusive `pad.lock`). Not a broken pad: retry once that
+   * handle is closed. vernam-otp reports it as `Error::Io` with this text (vernam-otp `store.rs`).
+   */
+  @JvmStatic
+  fun isBusy(e: PadException): Boolean = e is PadException.Io && e.reason.contains("already open in another handle")
 
   /** What [padFor] found for a peer. */
   sealed interface PadState {
@@ -47,7 +66,7 @@ object VernamChats {
      * A pad is bound but cannot be used now: the device is locked (the wrap keys need an unlocked
      * device), or the pad failed to open. Callers fail closed: never send plaintext instead.
      */
-    class Unavailable(val locked: Boolean, val reason: String) : PadState
+    class Unavailable(val locked: Boolean, val reason: String, val busy: Boolean = false) : PadState
   }
 
   /** The process-wide [KeystoreKeyVault]. Call off the UI thread. */
@@ -171,21 +190,35 @@ object VernamChats {
     return stopped
   }
 
-  /** The pad of the chat with [peerAci]. Blocks: call it off the UI thread. */
+  /**
+   * The pad of the chat with [peerAci]. Blocks: call it off the UI thread.
+   *
+   * The open is atomic per directory: two callers never both open it (the second would fail on
+   * the core's directory lock). A pad that is open in another handle (a transfer, an unconfirmed
+   * shred) gives [PadState.Unavailable] with `busy` set and [BUSY_REASON]: retry later.
+   */
   @JvmStatic
   fun padFor(context: Context, peerAci: String): PadState {
     val dirName = synchronized(this) { load(context).getProperty(peerAci) } ?: return PadState.None
     val vault = vault(context)
-    val pad = synchronized(this) { openPads[dirName] } ?: run {
-      if (vault.isDeviceLocked()) return PadState.Unavailable(locked = true, reason = "device locked")
-      val dir = File(VernamStorage.padsDir(context), dirName)
-      try {
-        val opened = VernamPad.open(dir.absolutePath, vault)
+    val pad = synchronized(this) { openPads[dirName] } ?: synchronized(openLocks.getOrPut(dirName) { Any() }) {
+      synchronized(this) { openPads[dirName] } ?: run {
+        if (vault.isDeviceLocked()) return PadState.Unavailable(locked = true, reason = "device locked")
+        val dir = File(VernamStorage.padsDir(context), dirName)
+        val opened = try {
+          VernamPad.open(dir.absolutePath, vault)
+        } catch (e: PadException) {
+          if (isBusy(e)) {
+            Log.w(TAG, "open failed: pad directory busy")
+            return PadState.Unavailable(locked = false, reason = BUSY_REASON, busy = true)
+          }
+          Log.w(TAG, "open failed: ${e.javaClass.simpleName}")
+          return PadState.Unavailable(locked = vault.isDeviceLocked(), reason = e.javaClass.simpleName)
+        }
+        // Kept before anything else can throw: a dropped handle would hold the lock until GC.
+        synchronized(this) { openPads[dirName] = opened }
         record(context, dirName, opened)
-        synchronized(this) { openPads.getOrPut(dirName) { opened } }
-      } catch (e: PadException) {
-        Log.w(TAG, "open failed: ${e.javaClass.simpleName}")
-        return PadState.Unavailable(locked = vault.isDeviceLocked(), reason = e.javaClass.simpleName)
+        opened
       }
     }
     return try {
@@ -195,6 +228,23 @@ object VernamChats {
       PadState.Unavailable(locked = vault.isDeviceLocked(), reason = e.javaClass.simpleName)
     }
   }
+
+  /**
+   * Hands [pad], opened outside [padFor] for pad directory [dirName] (`PendingPad.confirm()`), to
+   * [padFor]. It holds the directory lock, so [padFor] could not open the directory again while it
+   * lives. A handle already kept for [dirName] is closed and replaced.
+   */
+  @JvmStatic
+  fun adopt(dirName: String, pad: VernamPad) {
+    val old = synchronized(openLocks.getOrPut(dirName) { Any() }) {
+      synchronized(this) { openPads.put(dirName, pad) }
+    }
+    if (old != null && old !== pad) old.close()
+  }
+
+  /** True when this process keeps [dirName] open ([padFor] or [adopt]). */
+  @JvmStatic
+  fun isOpen(dirName: String): Boolean = synchronized(this) { dirName in openPads }
 
   private fun file(context: Context) = File(VernamStorage.root(context), FILE)
 

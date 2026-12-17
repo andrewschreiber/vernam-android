@@ -3,6 +3,7 @@ package chat.vernam.pad
 import android.content.Context
 import android.util.Log
 import chat.vernam.VernamStorage
+import chat.vernam.chat.VernamChats
 import chat.vernam.ffi.PadException
 import chat.vernam.ffi.VernamPad
 import chat.vernam.vault.KeystoreKeyVault
@@ -72,16 +73,26 @@ object PadDirs {
         mark.delete()
         continue
       }
+      // A directory this process keeps open is a live pad, whatever its marker says.
+      if (VernamChats.isOpen(name)) continue
       try {
-        val pad = VernamPad.open(dir.absolutePath, vault)
-        val padId = pad.info().padId
-        pad.shred()
-        vault.forgetPad(padId)
+        // Closed at once: an open pad holds the directory's exclusive lock until it is closed.
+        VernamPad.open(dir.absolutePath, vault).use { pad ->
+          val padId = pad.info().padId
+          pad.shred()
+          vault.forgetPad(padId)
+        }
         dir.deleteRecursively()
         mark.delete()
         Log.i(TAG, "shredded an unconfirmed pad directory")
       } catch (e: PadException) {
         if (vault.isDeviceLocked()) return
+        // Open in another handle (a transfer this process still holds): not ours to remove. The
+        // next call tries again.
+        if (VernamChats.isBusy(e)) {
+          Log.w(TAG, "unconfirmed pad directory is busy; left for the next call")
+          continue
+        }
         // No usable state (the transfer died before the pad was complete): nothing to shred
         // through the library. The files hold only encrypted chunks under keys we may not have.
         Log.w(TAG, "unconfirmed pad did not open (${e.javaClass.simpleName}); removing its files")

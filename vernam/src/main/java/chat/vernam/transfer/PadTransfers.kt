@@ -57,6 +57,8 @@ object PadTransfers {
     /** The users said the codes match: make the pad live and bind it to the chat. */
     fun confirm(): VernamPad {
       val pad = pending.confirm()
+      // The confirmed pad holds the directory lock: padFor must reuse it, never open the directory again.
+      VernamChats.adopt(dirName, pad)
       PadDirs.markConfirmed(context, dirName)
       VernamChats.bind(context, peerAci, dirName)
       return pad
