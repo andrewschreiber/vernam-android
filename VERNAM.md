@@ -2,8 +2,8 @@
 
 This repository is Vernam's Android app: a fork of upstream Signal-Android
 (https://github.com/signalapp/Signal-Android), with the Vernam one-time-pad layer ported from the
-earlier Molly fork (`~/git/vernam-android`, kept unchanged as the reference). Andrew decided the
-move to a direct Signal fork on 2026-12-09. The iOS app (`~/git/vernam-ios`, a Signal-iOS fork) is
+earlier Molly-based fork (not published, kept unchanged as the reference). Andrew decided the
+move to a direct Signal fork on 2026-12-09. The iOS app (https://github.com/andrewschreiber/vernam-ios, a Signal-iOS fork) is
 the model for push, rebrand guards and the carrier.
 
 Contract: `~/git/vernam/docs/SPEC-v0.md`. Integration map (written against the Molly fork, but the
@@ -19,8 +19,8 @@ reference: `vernam/README.md`.
   code. The Molly fork's hook diff applied with `patch` as it was, except one hunk each in
   `ApplicationContext.java` and `NotificationItem.kt` (Molly-changed context lines), which I
   applied by hand, and the two Molly push hooks, which are not ported (section 3).
-- Remotes: `upstream` = signalapp/Signal-Android, fetch only (push URL `no_push`). There is no
-  Vernam remote yet (decision D1).
+- Remotes: `upstream` = signalapp/Signal-Android, fetch only (push URL `no_push`). The Vernam remote
+  is https://github.com/andrewschreiber/vernam-android (decision D1).
 - Upstream merges: merge an upstream release tag into `vernam` (never rebase), then run
   `vernam/scripts/rebrand-strings.py` and `./gradlew :vernam:checkVernamHooks
   :vernam:checkVernamNoSignalFcm`.
@@ -30,7 +30,7 @@ reference: `vernam/README.md`.
 All of it compiles and the module's unit tests pass (section 6). None of it ran on a device.
 
 - **`:vernam` module** (45 files, byte copies except comments): the generated UniFFI bindings
-  (`chat/vernam/ffi/vernam_ffi.kt`, package `chat.vernam.ffi`, core `a352b55` since 2026-12-10: the package prefix im.vernam -> chat.vernam and the optical transfer objects, not used by the app yet; before that core `6aa0ac7` since 2026-12-09: local-only pad transfer and wire version 2, section 3c; before that `e8ea55a`, the push contract, section 4; ported at `d42d5e6`), `KeystoreKeyVault` and the counters,
+  (`chat/vernam/ffi/vernam_ffi.kt`, package `chat.vernam.ffi`, public core `ccfa4da` since 2026-12-17; core revisions named before that are from the core's history before publication, which is not public; before that core `a352b55` since 2026-12-10: the package prefix im.vernam -> chat.vernam and the optical transfer objects, not used by the app yet; before that core `6aa0ac7` since 2026-12-09: local-only pad transfer and wire version 2, section 3c; before that `e8ea55a`, the push contract, section 4; ported at `d42d5e6`), `KeystoreKeyVault` and the counters,
   `VernamStorage` (`no_backup/vernam`), the carrier mapping (`VernamCarrier`, DataMessage field
   22094 and the `application/vnd.vernam.otp` file carrier), the pad-to-chat binding and linked
   shares, pad budgets and dirs, transfer helpers (QR, code, hotspot; the courier was removed on
@@ -287,13 +287,14 @@ the three ways above; with Signal's sender it fails too. The client in the file 
 #    checkouts (../vernam-otp, ../camera-entropy beside the core; vernam-ffi depends on them by
 #    path) whose src or Cargo.toml differ from vernam/FFI_SIBLINGS. When they have moved on, clone
 #    all three at their pins side by side instead of moving the shared checkouts:
-mkdir -p /tmp/vernam-pin && git clone -q ~/git/vernam /tmp/vernam-pin/vernam && git -C /tmp/vernam-pin/vernam checkout -q $(cat vernam/FFI_REV)
-while read -r name rev; do git clone -q ~/git/$name /tmp/vernam-pin/$name && git -C /tmp/vernam-pin/$name checkout -q $rev; done < vernam/FFI_SIBLINGS
+#    (the directory names vernam, vernam-otp and camera-entropy matter: the Cargo path dependencies use them)
+mkdir -p /tmp/vernam-pin && git clone -q https://github.com/andrewschreiber/vernam /tmp/vernam-pin/vernam && git -C /tmp/vernam-pin/vernam checkout -q $(cat vernam/FFI_REV)
+while read -r name rev; do git clone -q https://github.com/andrewschreiber/$name /tmp/vernam-pin/$name && git -C /tmp/vernam-pin/$name checkout -q $rev; done < vernam/FFI_SIBLINGS
 VERNAM_REPO=/tmp/vernam-pin/vernam vernam/scripts/sync-ffi.sh
 
-# 2. Tests and the debug APK (JDK 21; JDK 17 fails)
-export JAVA_HOME=/opt/homebrew/opt/openjdk@21 ANDROID_HOME=$HOME/Library/Android/sdk
-~/git/vernam/scripts/heavy.sh ./gradlew --max-workers=4 --console=plain \
+# 2. Tests and the debug APK (JDK 21; JDK 17 fails). Set JAVA_HOME to a JDK 21, ANDROID_HOME to
+#    the SDK, and ANDROID_NDK_HOME to NDK 27.0.12077973. Rust per the core's rust-toolchain.toml.
+./gradlew --max-workers=4 --console=plain \
   :vernam:testDebugUnitTest :Signal-Android:assembleGithubProdDebug
 ```
 
@@ -303,8 +304,7 @@ installed and not needed: no Gradle module compiles native code.
 
 ### Release
 
-`node vernam/scripts/release.mjs` (plan; changes nothing), `build`, `inspect <apk>`, `ledger`. It
-follows Mes (`<mes>/scripts/android/build.mjs`, `<mes>/docs/release/android.md`). It has no
+`node vernam/scripts/release.mjs` (plan; changes nothing), `build`, `inspect <apk>`, `ledger`. It has no
 upload, publish or install verb. **No release key exists and none was created.**
 
 1. **Make the key (once, by hand, when Andrew decides D6).** In a directory outside the repo, for
@@ -341,7 +341,7 @@ Version codes: releases start at **1000001** and rise by one per kept build (`-P
 `app/build.gradle.kts` uses it when set). Upstream's scheme (`canonicalVersionCode * 100 + hotfix slot`,
 178601 for 8.37.3) is below the old Molly fork's 178602 under the same application id, so Android would
 refuse to update it. Debug builds keep upstream's value. `versionName` stays upstream's, because the
-Signal server reads the version from the user agent. Unlike Mes, this script builds in the main
+Signal server reads the version from the user agent. This script builds in the main
 checkout (not a fresh worktree): the gitignored `.so` files live there.
 
 ## 6. Build and test results
@@ -357,7 +357,7 @@ Logs are in the session scratchpad, not in git.
 | The same command at `7cce9e5b77` (the last code commit) | `BUILD SUCCESSFUL in 1m`. |
 | `VERNAM_REPO=~/git/vernam vernam/scripts/sync-ffi.sh --update` (core `4e5e57f`, 2026-12-09, later session) | Exit 0. The generated `vernam_ffi.kt` is byte-identical to the one pinned at `d42d5e6` (the core's formatting, SPDX, serde and doc commits do not touch the bindings). `libvernam_ffi.so`: arm64-v8a 1,749,384 bytes, armeabi-v7a 1,328,636, x86_64 1,860,904. |
 | Same command as above with the rebrand, key, APK-name and pin commits (`004150a03a`, then the GIF hook rework below), `--max-workers=4`, `:vernam:testDebugUnitTest --rerun`, plus `:feature:media-keyboard:testDebugUnitTest` | `BUILD SUCCESSFUL in 30s` (729 tasks, 11 executed; the first run after the edits was `1m 16s`). `checkVernamNative`, `checkVernamHooks` and `checkVernamNoSignalFcm` ran and passed. `:vernam` tests: 20 tests in 8 result files, 0 failures, 0 errors, 0 skipped. `:feature:media-keyboard` tests: 65, 0 failures (they mock `RemoteConfig.gifSearchAvailable`, which is why that property stays upstream's). `vernam/scripts/check-rebrand.sh`: `rebrand: ok`. APKs are named `Vernam-github-prod-<abi>-debug-8.37.3.apk` (arm64-v8a 233 MB, armeabi-v7a 231 MB, x86_64 235 MB, universal 421 MB); the first run's `Signal-Android-*` files from before the rename are still in the directory until `app/build` is cleaned. arm64-v8a: package `im.vernam.android`, label `Vernam`, versionCode 178601, minSdk 27, targetSdk 36, no `geo.API_KEY` in the manifest, has `libvernam_ffi.so`, `libjnidispatch.so`, `libsignal_jni.so`. |
-| `node vernam/scripts/release.mjs build` at `29795f3e35`, with a throwaway key made for this test (30 days, `CN=throwaway-test`, deleted afterwards) and a scratch state directory | `BUILD SUCCESSFUL in 24m 2s` on a box at load 15 to 17 (R8 took most of it). Four APKs passed the inspection and were kept as versionCode 1000001: `Vernam-github-prod-<abi>-release-8.37.3.apk` (arm64-v8a, armeabi-v7a, x86_64, universal), with `mapping.txt`, `build.json` and one ledger line; the signer was recorded. Nothing from this run was installed, and its key is not a Vernam release key. The state in `~/.vernam-android/` is untouched (no `version-code`, no signer pin). |
+| `node vernam/scripts/release.mjs build` at `29795f3e35`, with a throwaway key made for this test (30 days, `CN=throwaway-test`, deleted afterwards) and a scratch state directory | `BUILD SUCCESSFUL in 24m 2s` on a box at load 15 to 17 (R8 took most of it). Four APKs passed the inspection and were kept as versionCode 1000001: `Vernam-github-prod-<abi>-release-8.37.3.apk` (arm64-v8a, armeabi-v7a, x86_64, universal), with `mapping.txt`, `build.json` and one ledger line; the signer was recorded. Nothing from this run was installed, and its key is not a Vernam release key. The real state directory was untouched (no `version-code`, no signer pin). |
 | APK check (`aapt2 dump badging`, arm64-v8a split) | package `im.vernam.android`, label `Vernam`, versionCode 178601, versionName 8.37.3, minSdk 27, targetSdk 36. Contains `libvernam_ffi.so`, `libjnidispatch.so` and `libsignal_jni.so`. No `google_app_id` or `gcm_defaultSenderId` resource and no `FirebaseInitProvider` in the manifest. |
 | Push port, 2026-12-09: `sync-ffi.sh --update` to core `e8ea55a` | Exit 0. The new bindings add `PushMachine` and the push functions. `libvernam_ffi.so`: arm64-v8a 2,339,192 bytes, armeabi-v7a 1,775,268, x86_64 2,480,112. |
 | `:vernam:testDebugUnitTest --rerun :feature:app-settings:testDebugUnitTest :Signal-Android:assembleGithubProdDebug` (the push commits) | APK built; `checkVernamHooks` (62 entries), `checkVernamNative`, `checkVernamNoSignalFcm` passed. `:vernam`: 24 tests, 0 failures (new `PushDriverTest`, 3). `:feature:app-settings`: 651 tests, 2 failures, both in `AppSettingsScreenTest` looking for the donate row that `1fced979e6` hid (the push change does not touch that screen; I did not rerun them without it); the notification-screen tests (34) pass with the new row. `check-rebrand.sh`: `rebrand: ok`. The github APK has no `google_app_id`/`gcm_defaultSenderId`, no `VernamFcm` or `VernamFcmInit` class, and has the receiver and the settings activity. |
@@ -427,12 +427,12 @@ release build (no key; the pipeline ran once with a throwaway key, above).
 Andrew decided these on 2026-12-09 (`~/git/vernam/docs/research/16-launch-decisions-2026-12-09.md`;
 the numbers D1 to D7 below are this file's own, doc 16 numbers differ):
 
-- **D1. GitHub repo:** still open. Nothing was pushed. Doc 16 section 4: rewrite history once
-  before the first push.
+- **D1. GitHub repo:** done 2026-12-17. History rewritten once (doc 16 section 4) and published
+  at https://github.com/andrewschreiber/vernam-android.
 - **D2. Push:** research 15's direction (Andrew, 2026-12-09): one push stack for iOS and Android,
   the client contract in the Rust core. Ported (O1). Still Andrew's: the Firebase project, the
   hosting (research 15, section 10). Hosted MollySocket: no (Andrew, 2026-12-11; section 4).
-- **D3. The Molly fork: frozen** (doc 16 section 6, 2026-12-09). `~/git/vernam-android` has a FROZEN
+- **D3. The Molly fork: frozen** (doc 16 section 6, 2026-12-09). The Molly-based fork (not published) has a FROZEN
   note, its push URL is `no_push`. It is archived (tag `molly-final`, kept local) after O1 and O2.
 - **D4. minSdk 27: kept** (doc 16 section 5; upstream is 23). Drops Android 6.0-7.1, about 0.7% of
   devices; the native library is built for API 27.

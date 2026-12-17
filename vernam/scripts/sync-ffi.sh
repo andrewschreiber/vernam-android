@@ -83,7 +83,7 @@ done
 export VERNAM_JNILIBS="$MODULE_DIR/src/main/jniLibs"
 mkdir -p "$VERNAM_JNILIBS"
 rm -f "$VERNAM_JNILIBS/VERNAM_FFI_REV" "$VERNAM_JNILIBS/VERNAM_FFI_SIBLINGS"
-if [ -x "$CORE/scripts/heavy.sh" ]; then
+if [ "${VERNAM_HEAVY:-0}" = 1 ] && [ -x "$CORE/scripts/heavy.sh" ]; then
   "$CORE/scripts/heavy.sh" "$BUILD"
 else
   "$BUILD"

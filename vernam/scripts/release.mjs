@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// release.mjs: the way to make a signed Vernam Android release APK. Modelled on Mes's
-// scripts/android/build.mjs (<mes>/docs/release/android.md). It has no upload, publish or install
+// release.mjs: the way to make a signed Vernam Android release APK. It has no upload, publish or install
 // verb. What it makes stays under the state directory, outside the repository.
 //
 //   node vernam/scripts/release.mjs                  plan: commit, next versionCode, signing state; changes nothing

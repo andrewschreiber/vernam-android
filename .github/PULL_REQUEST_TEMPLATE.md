@@ -1,23 +1,15 @@
-<!-- You can remove this first section if you have contributed before -->
-### First time contributor checklist
-<!-- replace the empty checkboxes [ ] below with checked ones [x] accordingly -->
-- [ ] I have read [how to contribute](https://github.com/signalapp/Signal-Android/blob/main/CONTRIBUTING.md) to this project
-- [ ] I have signed the [Contributor License Agreement](https://signal.org/cla/)
+<!--
+Thanks for contributing to Vernam for Android.
+This is a fork of Signal-Android. Do not file Vernam pull requests or issues with Signal.
+There is no Signal CLA for this repository: contributions are under the AGPL-3.0, like the code.
+-->
 
-### Contributor checklist
-<!-- replace the empty checkboxes [ ] below with checked ones [x] accordingly -->
-- [ ] I am following the [Code Style Guidelines](https://github.com/signalapp/Signal-Android/wiki/Code-Style-Guidelines)
-- [ ] I have tested my contribution on these devices:
- * Device A, Android X.Y.Z
- * Device B, Android Z.Y
- * Virtual device W, Android Y.Y.Z
-- [ ] My contribution is fully baked and ready to be merged as is
-- [ ] I ensure that all the open issues my contribution fixes are mentioned in the commit message of my first commit using the `Fixes #1234` [syntax](https://help.github.com/articles/closing-issues-via-commit-messages/)
+### Checklist
 
-----------
+- [ ] My change is based on the `vernam` branch, not on Signal's `main`.
+- [ ] Hooks into upstream files are marked `VERNAM:` and listed in `checkVernamHooks`.
+- [ ] `./gradlew :vernam:testDebugUnitTest :Signal-Android:assembleGithubProdDebug` passes.
 
 ### Description
-<!--
-Describe briefly what your pull request proposes to fix. Especially if you have more than one commit, it is helpful to give a summary of what your contribution as a whole is trying to solve.
-Also, please describe shortly how you tested that your fix actually works.
--->
+
+<!-- What does this change, and how did you test it (device and Android version)? -->

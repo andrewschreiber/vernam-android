@@ -1,7 +1,7 @@
 # Vernam for Android
 
 Vernam is an open-source Signal client with a one-time-pad layer. The pads come from a camera
-true random number generator, through the Rust core in `vernam` (`crates/vernam-ffi`).
+true random number generator, through the Rust core (https://github.com/andrewschreiber/vernam, `crates/vernam-ffi`).
 Build notes, the push design and open items: [VERNAM.md](VERNAM.md).
 
 **Modified version.** This is a modified version of Signal for Android
@@ -18,8 +18,8 @@ Vernam problems to Signal.
 - Support: support@vernam.chat
 - Security issues: see [SECURITY.md](SECURITY.md) (security@vernam.chat).
 - Legal notices: [LEGAL.md](LEGAL.md).
-- Source: TODO(andrew): the public repository is not published yet (decision D1 in VERNAM.md);
-  https://vernam.chat/source is a placeholder.
+- Source: https://github.com/andrewschreiber/vernam-android (branch `vernam`). The Rust core:
+  https://github.com/andrewschreiber/vernam.
 - F-Droid: TODO(andrew): Vernam's own F-Droid repository does not exist yet;
   https://vernam.chat/fdroid/repo is a placeholder.
 

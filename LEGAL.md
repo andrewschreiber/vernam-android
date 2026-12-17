@@ -33,6 +33,17 @@ The upstream notices in `NOTICE` and in each module still apply. Vernam adds:
   Apache-2.0 OR LGPL-2.1-or-later).
 - The UnifiedPush Android connector (`org.unifiedpush.android:connector`), Apache License 2.0,
   and its dependency Tink (`com.google.crypto.tink:tink`), Apache License 2.0.
+- Portions derived from Molly (https://github.com/mollyim/mollyim-android), AGPL-3.0-only,
+  copyright Molly Instant Messenger contributors: the MollySocket device linking
+  (`chat/vernam/push/VernamMollySocketLinker.kt`) and the app-name list in
+  `vernam/scripts/app-self-strings.txt`.
+- Generated UniFFI bindings (`vernam/src/main/java/chat/vernam/ffi/vernam_ffi.kt`): much of their
+  text comes from UniFFI's binding templates (https://github.com/mozilla/uniffi-rs), licensed
+  under the Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/). Those parts stay under
+  MPL-2.0; the parts generated from Vernam's own interface are under AGPL-3.0-only.
+- The native library statically links the Vernam core (https://github.com/andrewschreiber/vernam,
+  AGPL-3.0-only) and the Apache-2.0 crates vernam-otp and camera-entropy, at the revisions in
+  `vernam/FFI_REV` and `vernam/FFI_SIBLINGS`.
 
 ## Cryptography notice
 

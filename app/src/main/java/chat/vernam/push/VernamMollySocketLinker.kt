@@ -28,7 +28,7 @@ import org.whispersystems.signalservice.api.push.SignalServiceAddress
 /**
  * Creates and removes the MollySocket linked device from this phone (the primary), headless: no
  * QR code, no second phone. A port of the Molly fork's `MollySocketRepository.createDevice`
- * (`~/git/vernam-android`, `im/molly/unifiedpush/MollySocketRepository.kt`), the same flow as
+ * (Molly, https://github.com/mollyim/mollyim-android, `im/molly/unifiedpush/MollySocketRepository.kt`, AGPL-3.0-only), the same flow as
  * iOS `VernamMollySocketLinker`. The core asks for it with `PushAction.LinkDevice` and
  * `PushAction.UnlinkDevice`; this answers with the matching [PushEvent].
  *

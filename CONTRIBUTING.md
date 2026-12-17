@@ -1,5 +1,11 @@
 # Contributing to Signal Android
 
+> **Vernam fork.** This repository is Vernam for Android, a fork of Signal-Android. Base your
+> changes on the `vernam` branch. There is no Signal CLA here: contributions are under the
+> AGPL-3.0, like the code. Do not file Vernam issues or pull requests with Signal, and do not
+> contact Signal support about Vernam. Security issues: `SECURITY.md`. The rest of this file is
+> Signal's guide and applies where it does not conflict with this note.
+
 Thank you for supporting Signal and looking for ways to help. Please note that some conventions here might be a bit different than what you are used to, even if you have contributed to other open source projects before. Reading this document will help you save time and work effectively with the developers and other contributors.
 
 

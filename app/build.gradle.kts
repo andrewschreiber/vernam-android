@@ -42,7 +42,7 @@ val possibleHotfixVersions = (0 until maxHotfixVersions).toList().filter { it % 
 // Nightly tags look like v8.33.0-nightly-1767-3: the canonical version code of the tagged commit, then a build number from 0 to 9 that resets with it.
 val nightlyTagRegex = Regex("^v\\d+\\.\\d+\\.\\d+-nightly-(\\d+)-(\\d)$")
 
-// VERNAM: release signing as in Mes (<mes>/docs/release/android.md). VERNAM_ANDROID_SIGNING names a
+// VERNAM: release signing. VERNAM_ANDROID_SIGNING names a
 // properties file outside the repo (storeFile, storePassword, keyAlias, keyPassword), kept under
 // ~/.vernam-android/ and never committed. Without it a release build has no signing
 // config and stays unsigned; there is no fallback to the debug key.

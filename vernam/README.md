@@ -1,8 +1,8 @@
 # :vernam
 
 The Vernam one-time-pad layer for this Signal-Android fork (base `v8.37.3`; the fork notes are in
-`../VERNAM.md`). It was ported from the Molly fork `~/git/vernam-android` on 2026-12-09. Contract: `~/git/vernam/docs/SPEC-v0.md`.
-Integration map: `~/git/vernam/docs/integration/android.md`. All Vernam code lives here; upstream
+`../VERNAM.md`). It was ported from the earlier Molly-based fork (not published) on 2026-12-09. Core: https://github.com/andrewschreiber/vernam.
+Contract: the core's `docs/SPEC-v0.md`. Integration map: the core's `docs/integration/android.md`. All Vernam code lives here; upstream
 files get only small hooks marked `VERNAM:` (`git grep -n VERNAM:` lists them).
 
 ## Contents
@@ -23,14 +23,14 @@ files get only small hooks marked `VERNAM:` (`git grep -n VERNAM:` lists them).
 | `src/main/res/drawable/vernam_launcher_*.xml`, `src/main/res/values/vernam_colors.xml` | The launcher icon from `~/git/vernam/design/icon.svg`: a `#0961FE` background colour, and one white silhouette (notepad, rings, dashed V cut out) for the foreground and monochrome layers, scaled 0.72 into the safe circle. Also the splash icon. |
 
 Dependency: `net.java.dev.jna:jna:5.18.1@aar` (Apache-2.0 OR LGPL-2.1-or-later). Its checksum is in
-`gradle/verification-metadata.xml`, and `app/build.gradle.kts` allows it in `licensee`.
+`gradle/verification-metadata.xml`. This repository has no `licensee` plugin.
 
 ## Build
 
 ```sh
-vernam/scripts/sync-ffi.sh   # ~/git/vernam -> jniLibs + vernam_ffi.kt (through scripts/heavy.sh)
-export JAVA_HOME=/opt/homebrew/opt/openjdk@21 ANDROID_HOME=$HOME/Library/Android/sdk
-~/git/vernam/scripts/heavy.sh ./gradlew --max-workers=4 :vernam:testDebugUnitTest :Signal-Android:assembleGithubProdDebug
+vernam/scripts/sync-ffi.sh   # ../vernam (or $VERNAM_REPO) -> jniLibs + vernam_ffi.kt; VERNAM_HEAVY=1 wraps it in the core's heavy.sh
+# JAVA_HOME = a JDK 21, ANDROID_HOME = the SDK, ANDROID_NDK_HOME = NDK 27.0.12077973
+./gradlew --max-workers=4 :vernam:testDebugUnitTest :Signal-Android:assembleGithubProdDebug
 ```
 
 `sync-ffi.sh` needs the core checkout at the pinned revision, with its sibling checkouts beside it

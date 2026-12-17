@@ -7,9 +7,9 @@ body:
       value: |
         Before we begin, please note that this tracker is only for issues. It is not for questions, comments, or feature requests.
         
-        If you would like to discuss a new feature or submit suggestions, please visit the [community forum](https://community.signalusers.org).
+        This is the tracker for Vernam for Android, a fork of Signal. Do not report Vernam problems to Signal.
 
-        If you are looking for support, please visit our [support center](https://support.signal.org/) or email support@signal.org.
+        For support, email support@vernam.chat. Security issues go to security@vernam.chat, not here.
         
   - type: checkboxes
     id: guidelines
