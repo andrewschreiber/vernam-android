@@ -11440,6 +11440,17 @@ sealed class PadException: kotlin.Exception() {
             get() = "reason=${ `reason` }"
     }
     
+    /**
+     * The pad directory is already open in another handle, in this process or another one
+     * (an app and its extension, for example). Nothing was changed: retry later, after the
+     * other handle is closed.
+     */
+    class PadBusy(
+        ) : PadException() {
+        override val message
+            get() = ""
+    }
+    
 
     
 
@@ -11495,6 +11506,7 @@ public object FfiConverterTypePadError : FfiConverterRustBuffer<PadException> {
             21 -> PadException.Internal(
                 FfiConverterString.read(buf),
                 )
+            22 -> PadException.PadBusy()
             else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
         }
     }
@@ -11593,6 +11605,10 @@ public object FfiConverterTypePadError : FfiConverterRustBuffer<PadException> {
                 4UL
                 + FfiConverterString.allocationSize(value.`reason`)
             )
+            is PadException.PadBusy -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+            )
         }
     }
 
@@ -11688,6 +11704,10 @@ public object FfiConverterTypePadError : FfiConverterRustBuffer<PadException> {
             is PadException.Internal -> {
                 buf.putInt(21)
                 FfiConverterString.write(value.`reason`, buf)
+                Unit
+            }
+            is PadException.PadBusy -> {
+                buf.putInt(22)
                 Unit
             }
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
