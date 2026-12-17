@@ -39,8 +39,9 @@ All of it compiles and the module's unit tests pass (section 6). None of it ran 
   launcher icon, UI strings (English), and the unit tests.
 - **Build wiring:** `include(":vernam")`, `implementation(project(":vernam"))`, JNA `5.18.1@aar`
   with its checksum in `gradle/verification-metadata.xml`, `vernam/scripts/sync-ffi.sh` and the
-  `FFI_REV` pin (`a352b55725c4c0fd165b6e57288a2a90126a51b8`), and the `preBuild` checks:
-  `checkVernamNative` (the `.so` files exist and were built at the pin), `checkVernamHooks` (the
+  `FFI_REV` pin (the core) with `FFI_SIBLINGS` (its sibling checkouts `vernam-otp` and
+  `camera-entropy`, since 2026-12-16), and the `preBuild` checks:
+  `checkVernamNative` (the `.so` files exist and were built at the pins), `checkVernamHooks` (the
   `VERNAM:` hook lines in upstream files, 62 entries with the push hooks) and the new
   `checkVernamNoSignalFcm` (section 4).
 - **App glue** `app/src/main/java/chat/vernam/` (byte copies except comments): send
@@ -282,10 +283,13 @@ the three ways above; with Signal's sender it fails too. The client in the file 
 
 ```sh
 # 1. Native library at the pinned core (once per pin; outputs are gitignored)
-#    sync-ffi.sh refuses a core checkout whose crates differ from vernam/FFI_REV. When ~/git/vernam
-#    has moved on, clone it at the pin instead of moving the shared checkout:
-git clone -q ~/git/vernam /tmp/vernam-core-pin && git -C /tmp/vernam-core-pin checkout -q $(cat vernam/FFI_REV)
-VERNAM_REPO=/tmp/vernam-core-pin vernam/scripts/sync-ffi.sh
+#    sync-ffi.sh refuses a core checkout whose crates differ from vernam/FFI_REV, and sibling
+#    checkouts (../vernam-otp, ../camera-entropy beside the core; vernam-ffi depends on them by
+#    path) whose src or Cargo.toml differ from vernam/FFI_SIBLINGS. When they have moved on, clone
+#    all three at their pins side by side instead of moving the shared checkouts:
+mkdir -p /tmp/vernam-pin && git clone -q ~/git/vernam /tmp/vernam-pin/vernam && git -C /tmp/vernam-pin/vernam checkout -q $(cat vernam/FFI_REV)
+while read -r name rev; do git clone -q ~/git/$name /tmp/vernam-pin/$name && git -C /tmp/vernam-pin/$name checkout -q $rev; done < vernam/FFI_SIBLINGS
+VERNAM_REPO=/tmp/vernam-pin/vernam vernam/scripts/sync-ffi.sh
 
 # 2. Tests and the debug APK (JDK 21; JDK 17 fails)
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21 ANDROID_HOME=$HOME/Library/Android/sdk

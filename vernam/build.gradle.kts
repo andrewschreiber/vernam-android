@@ -24,9 +24,11 @@ val vernamAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
 val checkVernamNative = tasks.register("checkVernamNative") {
   val jniLibs = layout.projectDirectory.dir("src/main/jniLibs").asFile
   val revFile = layout.projectDirectory.file("FFI_REV").asFile
+  val siblingsFile = layout.projectDirectory.file("FFI_SIBLINGS").asFile
   val abis = vernamAbis
   inputs.dir(jniLibs).optional()
   inputs.file(revFile)
+  inputs.file(siblingsFile)
   doLast {
     val missing = abis.filter { !jniLibs.resolve("$it/libvernam_ffi.so").isFile }
     if (missing.isNotEmpty()) {
@@ -41,6 +43,15 @@ val checkVernamNative = tasks.register("checkVernamNative") {
       throw GradleException(
         "libvernam_ffi.so was built from core ${stamp ?: "(unknown revision)"}, but vernam/FFI_REV pins $pinned. " +
           "Run vernam/scripts/sync-ffi.sh to rebuild it at the pinned revision."
+      )
+    }
+    // The core builds against sibling checkouts (vernam-otp, camera-entropy) that FFI_REV does not cover.
+    val siblings = siblingsFile.readText().trim()
+    val siblingStamp = jniLibs.resolve("VERNAM_FFI_SIBLINGS").takeIf { it.isFile }?.readText()?.trim()
+    if (siblingStamp != siblings) {
+      throw GradleException(
+        "libvernam_ffi.so was built against siblings [${siblingStamp?.replace('\n', ',') ?: "unknown"}], but vernam/FFI_SIBLINGS pins " +
+          "[${siblings.replace('\n', ',')}]. Run vernam/scripts/sync-ffi.sh to rebuild it at the pinned revisions."
       )
     }
   }

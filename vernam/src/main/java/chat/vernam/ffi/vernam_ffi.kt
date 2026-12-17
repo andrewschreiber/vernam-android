@@ -10575,7 +10575,7 @@ public object FfiConverterTypeDecryptedMessage : FfiConverterRustBuffer<Decrypte
 
 
 /**
- * Errors from the camera TRNG (`vernam-entropy`, SPEC-v0 section 4).
+ * Errors from the camera TRNG (`camera-entropy`, SPEC-v0 section 4).
  */
 sealed class EntropyException: kotlin.Exception() {
     

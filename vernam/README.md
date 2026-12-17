@@ -12,6 +12,7 @@ files get only small hooks marked `VERNAM:` (`git grep -n VERNAM:` lists them).
 | `src/main/java/chat/vernam/ffi/vernam_ffi.kt` | Generated UniFFI bindings of `vernam-ffi`. Do not edit. Refresh with `scripts/sync-ffi.sh`. |
 | `src/main/jniLibs/<abi>/libvernam_ffi.so` | Native library, gitignored. `scripts/sync-ffi.sh` builds and copies it, and writes the core revision it built to `src/main/jniLibs/VERNAM_FFI_REV`. |
 | `FFI_REV` | The `~/git/vernam` revision the committed bindings belong to. `preBuild` (`checkVernamNative`) fails when the `.so` files are missing or their stamp differs. `sync-ffi.sh` builds only that revision (or an identical later one); `sync-ffi.sh --update` moves the pin to the core's HEAD. |
+| `FFI_SIBLINGS` | The revisions of the sibling checkouts the core builds against by path (`vernam-otp`, `camera-entropy`, beside `~/git/vernam`), one `<name> <sha>` per line. `FFI_REV` does not cover them. `sync-ffi.sh` refuses a sibling whose `src` or `Cargo.toml` differ from its pin, `--update` pins their HEADs too, and `checkVernamNative` compares the `VERNAM_FFI_SIBLINGS` stamp. |
 | `src/main/java/chat/vernam/vault/` | `KeystoreKeyVault`, the `KeyVault` over Android Keystore (below). |
 | `src/main/java/chat/vernam/VernamStorage.kt` | Pad, state, vault and tmp directories, all under `no_backup/vernam`. |
 | `src/main/java/chat/vernam/carrier/VernamCarrier.kt` | The SPEC-v0 section 3 wire mapping (below), inline field and file carrier. Pure, tested by `VernamCarrierTest`. |
@@ -32,8 +33,9 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@21 ANDROID_HOME=$HOME/Library/Android
 ~/git/vernam/scripts/heavy.sh ./gradlew --max-workers=4 :vernam:testDebugUnitTest :Signal-Android:assembleGithubProdDebug
 ```
 
-`sync-ffi.sh` needs the core checkout at the pinned revision. When `~/git/vernam` has moved on, clone
-it at the pin and point `VERNAM_REPO` at the clone (`../VERNAM.md`, Build).
+`sync-ffi.sh` needs the core checkout at the pinned revision, with its sibling checkouts beside it
+at theirs. When they have moved on, clone all three at their pins side by side and point
+`VERNAM_REPO` at the core clone (`../VERNAM.md`, Build).
 
 `github` is the default distribution: no updater and no Play. The `website` flavor's updater is off
 (`MANAGES_APP_UPDATES = false`, no manifest URL) until a Vernam update manifest exists
