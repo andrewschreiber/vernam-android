@@ -151,4 +151,13 @@ class VernamCarrierTest {
   fun carrierLimitHoldsTheLargestLegalCarrier() {
     assertEquals(16_842_801L, VernamCarrier.CARRIER_LIMIT)
   }
+
+  @Test
+  fun textLimitCountsUtf8Bytes() {
+    assertTrue(VernamCarrier.textFits("a".repeat(16_380)))
+    assertTrue(!VernamCarrier.textFits("a".repeat(16_381)))
+    // A 3-byte character: 5,460 of them are 16,380 bytes, one more is over.
+    assertTrue(VernamCarrier.textFits("\u20ac".repeat(5_460)))
+    assertTrue(!VernamCarrier.textFits("\u20ac".repeat(5_461)))
+  }
 }

@@ -205,6 +205,17 @@ object VernamCarrier {
   fun withFile(message: DataMessage, pointer: AttachmentPointer, body: String): DataMessage =
     withBody(message, body).copy(attachments = listOf(carrierPointer(pointer)))
 
+  /**
+   * The largest text a pad message holds, in UTF-8 bytes: the largest text bucket (16,384) less the
+   * 4-byte block length (vernam-otp `MAX_TEXT_LEN`). The core has no compression since 2026-12-16,
+   * so a longer text gets `MessageTooLarge`. Send it as a pad-protected file instead.
+   */
+  const val TEXT_LIMIT = 16380
+
+  /** True when [text] fits in one pad text message ([TEXT_LIMIT]). */
+  @JvmStatic
+  fun textFits(text: String): Boolean = text.toByteArray(Charsets.UTF_8).size <= TEXT_LIMIT
+
   /** The largest file a pad protects (SPEC-v0 2.9). Above it, files are Signal-only. */
   const val FILE_LIMIT = 16L * 1024 * 1024
 

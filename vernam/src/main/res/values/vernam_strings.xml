@@ -40,6 +40,9 @@
     <string name="vernam_pad_stopped_title">Pad stopped sending</string>
     <string name="vernam_pad_stopped_body">This device\'s copy of the pad was restored from an older state, so it can no longer send safely. You can still read new messages. Make a new pad in person.</string>
     <string name="vernam_pad_stopped_open">Pad settings</string>
+    <string name="vernam_text_too_long_title">Too long for one pad message</string>
+    <string name="vernam_text_too_long_body">This text is %1$s bytes. One pad message holds at most %2$s bytes. Send it as a pad-protected text file, or shorten it.</string>
+    <string name="vernam_text_too_long_send_file">Send as file</string>
     <string name="vernam_pad_you_can_send">You can send</string>
     <string name="vernam_pad_peer_can_send">%1$s can send</string>
     <string name="vernam_pad_reserve">Reserve: %1$s slabs owned, %2$s left. The reserve extends text and notices when a region runs low.</string>

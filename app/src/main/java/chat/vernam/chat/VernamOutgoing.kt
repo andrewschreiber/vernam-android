@@ -257,10 +257,18 @@ object VernamOutgoing {
       val text = VernamTexts.read(app, peerId, ts, true)
         ?: message.body.takeIf { it != VernamCarrier.STUB }
         ?: return fail("text missing")
+      // Checked before the core so no pad is touched; the core's MessageTooLarge is the backstop.
+      if (!VernamCarrier.textFits(text)) return fail(TOO_LONG_REASON)
       try {
         active.pad.encryptText(text)
       } catch (e: PadException) {
-        return fail(if (stoppedSending(app, aci, active.pad, e)) STOPPED_REASON else e.javaClass.simpleName)
+        return fail(
+          when {
+            e is PadException.MessageTooLarge -> TOO_LONG_REASON
+            stoppedSending(app, aci, active.pad, e) -> STOPPED_REASON
+            else -> e.javaClass.simpleName
+          }
+        )
       }.also {
         // Stored before the message leaves, so every retry reuses it.
         db.put(peerId, ts, true, Label.PAD_PROTECTED, Status.OK, it, null)
@@ -269,6 +277,13 @@ object VernamOutgoing {
     }
     return VernamCarrier.wrap(dataMessage, envelope)
   }
+
+  /**
+   * The stored failure reason of a text over [VernamCarrier.TEXT_LIMIT] bytes (no compression in
+   * the core since 2026-12-16). The composer offers a pad-protected file first
+   * ([VernamAttachmentChoice.blocksTooLongText]); this covers the sends it does not see.
+   */
+  const val TOO_LONG_REASON = "Text too long for one pad message (over 16380 bytes); send it as a file"
 
   /** The stored failure reason of a send refused by a burned copy. Stored reasons stay English. */
   const val STOPPED_REASON = "Pad stopped sending"

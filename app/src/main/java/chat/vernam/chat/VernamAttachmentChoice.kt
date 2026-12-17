@@ -92,6 +92,42 @@ object VernamAttachmentChoice {
     return true
   }
 
+  /**
+   * Hook (`ConversationFragment.sendMessage`): true when the send stops here because [body] is
+   * longer than one pad text message ([VernamCarrier.TEXT_LIMIT] bytes of UTF-8) in a chat with a
+   * bound pad. Offers to send the text as a pad-protected `text/plain` file ([VernamFiles.send]);
+   * [clear] empties the composer after that send. Cancel keeps the text in the composer. A send
+   * this misses (a share or a scheduled message) fails at `VernamOutgoing.seal` with
+   * [VernamOutgoing.TOO_LONG_REASON]; it is never sent in plaintext or dropped.
+   */
+  @JvmStatic
+  fun blocksTooLongText(fragment: Fragment, recipient: Recipient?, body: String, clear: () -> Unit): Boolean {
+    val r = recipient ?: return false
+    if (body.isBlank() || VernamCarrier.textFits(body)) return false
+    if (!r.isIndividual || r.isSelf) return false
+    val aci = r.aci.orElse(null)?.toString() ?: return false
+    val context = fragment.requireContext()
+    val bound = try {
+      VernamChats.isBound(context, aci)
+    } catch (e: Exception) {
+      Log.w(TAG, "pad lookup failed: treated as bound", e)
+      true
+    }
+    if (!bound) return false
+    val bytes = body.toByteArray(Charsets.UTF_8)
+    val fmt = java.text.NumberFormat.getIntegerInstance()
+    MaterialAlertDialogBuilder(context)
+      .setTitle(VernamR.string.vernam_text_too_long_title)
+      .setMessage(context.getString(VernamR.string.vernam_text_too_long_body, fmt.format(bytes.size), fmt.format(VernamCarrier.TEXT_LIMIT)))
+      .setPositiveButton(VernamR.string.vernam_text_too_long_send_file) { _, _ ->
+        val item = Item(context.getString(VernamR.string.vernam_files_label_file), bytes.size.toLong(), "text/plain", null, null)
+        sendPad(fragment, r, listOf(item), clear) { java.io.ByteArrayInputStream(bytes) }
+      }
+      .setNegativeButton(android.R.string.cancel, null)
+      .show()
+    return true
+  }
+
   private class Item(val name: String, val size: Long, val type: String?, val slide: Slide?, val pre: MessageSender.PreUploadResult?)
 
   /**
@@ -154,7 +190,7 @@ object VernamAttachmentChoice {
   }
 
   /** Seals and sends the [pad] files off the main thread, then [then] on the main thread, or shows why not. */
-  private fun sendPad(fragment: Fragment, recipient: Recipient, pad: List<Item>, then: () -> Unit) {
+  private fun sendPad(fragment: Fragment, recipient: Recipient, pad: List<Item>, then: () -> Unit, inline: (() -> java.io.InputStream)? = null) {
     val context = fragment.requireContext()
     val progress = MaterialAlertDialogBuilder(context)
       .setMessage(context.resources.getQuantityString(VernamR.plurals.vernam_files_sealing, pad.size, pad.size))
@@ -165,10 +201,11 @@ object VernamAttachmentChoice {
       val slide = item.slide
       val pre = item.pre
       VernamFiles.Item(
-        name = slide?.fileName?.orElse(null) ?: pre?.media?.fileName,
+        name = slide?.fileName?.orElse(null) ?: pre?.media?.fileName ?: if (inline != null) "message.txt" else null,
         contentType = item.type ?: "application/octet-stream",
         open = {
           when {
+            inline != null -> inline()
             slide != null -> PartAuthority.getAttachmentStream(app, slide.uri ?: throw java.io.IOException("no data"))
             pre != null -> SignalDatabase.attachments.getAttachmentStream(pre.attachmentId, 0)
             else -> throw java.io.IOException("no data")

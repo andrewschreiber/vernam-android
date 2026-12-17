@@ -3071,6 +3071,8 @@ class ConversationFragment :
 
     if (chat.vernam.chat.VernamAttachmentChoice.blocksStoppedPad(this, viewModel.recipientSnapshot, body.isNotBlank())) return // VERNAM: this copy of the pad stopped sending
 
+    if (slideDeck == null && preUploadResults.isEmpty() && chat.vernam.chat.VernamAttachmentChoice.blocksTooLongText(this, viewModel.recipientSnapshot, body) { composeText.setText(""); inputPanel.clearQuote(); afterSendComplete() }) return // VERNAM: text over one pad message goes as a pad file
+
     if (chat.vernam.chat.VernamAttachmentChoice.ask(this, viewModel.recipientSnapshot, slideDeck, preUploadResults, body.isNotBlank(), { deck, pre -> sendMessage(body, mentions, bodyRanges, messageToEdit, quote, scheduledDate, deck, contacts, clearCompose, linkPreviews, pre, bypassPreSendSafetyNumberCheck, isViewOnce, afterSendComplete) }, { composeText.setText(""); attachmentManager.clear(Glide.with(this), false); inputPanel.clearQuote(); afterSendComplete() })) return // VERNAM: pad-protected or Signal-only, per file
 
     val metricId = viewModel.recipientSnapshot?.let { if (it.isGroup) SignalLocalMetrics.GroupMessageSend.start() else SignalLocalMetrics.IndividualMessageSend.start() }

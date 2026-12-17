@@ -117,6 +117,7 @@ val vernamHooks = listOf(
   "app/src/main/java/org/thoughtcrime/securesms/mediasend/v2/MediaSelectionRepository.kt" to "VernamMediaRoute.routeOf(",
   "app/src/main/java/org/thoughtcrime/securesms/sharing/MultiShareSender.java" to "VernamMediaRoute.refusesMultiShare(",
   "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationFragment.kt" to "VernamAttachmentChoice.blocksStoppedPad(",
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationFragment.kt" to "VernamAttachmentChoice.blocksTooLongText(",
   // Push (VERNAM.md, Push): start, websocket fallback, FCM token and wake, the settings row, the UnifiedPush receiver.
   "app/src/main/java/org/thoughtcrime/securesms/ApplicationContext.java" to "chat.vernam.push.VernamPushManager::onAppStart",
   "app/src/main/java/org/thoughtcrime/securesms/keyvalue/SettingsValues.kt" to "SignalStore.account.fcmEnabled || chat.vernam.push.VernamPushManager.isActive()",
